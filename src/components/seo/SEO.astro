@@ -16,7 +16,7 @@
  *
  * OG Image:
  *   - Pass ogImage (root-relative or absolute URL).
- *   - Falls back to /images/brand/og-farm.png on farm-produce pages, else
+ *   - Falls back to /images/brand/og-farm.png on the farm-produce page, else
  *     /images/brand/og-default.png from site-settings.
  *
  * Props:
@@ -77,7 +77,7 @@ const canonical = canonicalUrl
   : String(new URL(Astro.url.pathname, SITE_BASE));
 
 // ── OG Image — must be absolute URL; farm-produce pages default to the farm card ──
-const PRODUCE_PATH = /^\/(rice|spices|turmeric|produce|shop|recipes|learn|our-process|international)(\/|$)/;
+const PRODUCE_PATH = /^\/produce(\/|$)/;
 const FARM_OG = '/images/brand/og-farm.png';
 const resolveImage = (img: string | URL | undefined): string => {
   if (!img) return `${SITE_BASE}${PRODUCE_PATH.test(Astro.url.pathname) ? FARM_OG : DEFAULT_OG}`;
@@ -88,7 +88,7 @@ const ogImageUrl = resolveImage(ogImage);
 
 // ── Keywords — the farm-produce pages get produce terms, the rest the agritech ones ──
 const pageKeywords = keywords ?? (PRODUCE_PATH.test(Astro.url.pathname)
-  ? 'heritage rice, unpolished rice, red rice, Karjat 3 rice, Kolam rice, stone-ground turmeric, PGS-certified turmeric, turmeric fingers, hay-ripened Kesar mango, carbide-free mango, pesticide-free, farm direct, Wada Palghar, India'
+  ? 'bulk farm produce, wholesale fruit and vegetables, B2B produce supply, farm direct, Wada Palghar, Maharashtra, India'
   : 'precision agriculture, agritech, smart farming, soil sensors, IoT farming, sustainable agriculture, drip irrigation, crop monitoring, farm intelligence, India agritech');
 ---
 
