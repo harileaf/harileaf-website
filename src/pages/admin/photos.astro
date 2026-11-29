@@ -4,7 +4,7 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
 ---
 
 <AdminLayout title="Photos" active="photos">
-  <p class="muted" style="margin-bottom:1.5rem;">Farm photos shown on the produce, rice and spices pages.</p>
+  <p class="muted" style="margin-bottom:1.5rem;">Farm photos shown on the produce page.</p>
   <div id="panel"></div>
 </AdminLayout>
 
@@ -22,14 +22,7 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
           <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" style="display:none;" />
           <div style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;max-width:480px;margin:0 auto;">
             <input type="text" id="photo-label" placeholder="Crop name (e.g. Alphonso Mango)" style="flex:1;min-width:200px;" />
-            <select id="photo-category" style="min-width:200px;padding:0.5rem;border-radius:8px;border:1px solid #ccc;">
-              <option value="">Farm (uncategorised)</option>
-              <option value="rice:karjat">Rice — Karjat 3</option>
-              <option value="rice:wada">Rice — Kolam from Wada</option>
-              <option value="rice:red">Rice — Red Rice</option>
-              <option value="spice:turmeric">Spice — Turmeric</option>
-              <option value="spice:chili">Spice — Red Chili</option>
-            </select>
+            <input type="hidden" id="photo-category" value="" />
             <button id="browse-btn" class="brand-btn" style="padding:0.625rem 1.25rem;white-space:nowrap;">Choose File</button>
           </div>
           <p id="selected-file" class="muted" style="margin-top:0.75rem;font-size:0.75rem;"></p>
@@ -145,7 +138,7 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
 
     document.getElementById('upload-btn')?.addEventListener('click', async () => {
       const label = (document.getElementById('photo-label') as HTMLInputElement).value.trim();
-      const category = (document.getElementById('photo-category') as HTMLSelectElement).value;
+      const category = (document.getElementById('photo-category') as HTMLInputElement).value;
       const errEl = document.getElementById('upload-error')!;
       if (!selectedFile || !label) {
         errEl.textContent = 'Please select a file and enter a crop name.';
@@ -172,7 +165,7 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
         if (xhr.status === 201) {
           selectedFile = null;
           (document.getElementById('photo-label') as HTMLInputElement).value = '';
-          (document.getElementById('photo-category') as HTMLSelectElement).value = '';
+          (document.getElementById('photo-category') as HTMLInputElement).value = '';
           document.getElementById('selected-file')!.textContent = '';
           (document.getElementById('upload-btn') as HTMLElement).style.display = 'none';
           (document.getElementById('file-input') as HTMLInputElement).value = '';

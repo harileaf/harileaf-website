@@ -25,7 +25,6 @@
  *   logoSize    — 'sm' (default, h-10) | 'md' (h-12)
  */
 import navJson  from '../../content/navigation.json';
-import CartIcon from '../store/CartIcon.astro';
 import siteJson from '../../content/site-settings.json';
 
 interface Props {
@@ -44,7 +43,9 @@ const ctaClass = ctaVariant === 'container'
 
 const logoSizeClass = logoSize === 'md' ? 'h-12' : 'h-10';
 
-const items = navJson.items ?? [
+// Typed explicitly: when no item has children, JSON inference makes `children` never[].
+type NavItem = { label: string; url: string; children?: Array<{ label: string; url: string }> };
+const items: NavItem[] = navJson.items ?? [
   { label: 'Technology',        url: '/technology', children: [] },
   { label: 'Solutions & Farms', url: '/solutions',  children: [] },
   { label: 'About',             url: '/about',      children: [] },
@@ -59,7 +60,7 @@ const cta = {
 const logoSrc  = siteJson.logo  ?? '/images/brand/logo-color.png';
 const siteName = siteJson.title ?? 'HariLeaf';
 
-// Compare without trailing slashes: nav links use the canonical /shop/ form, visitors may arrive at /shop.
+// Compare without trailing slashes: nav links use the canonical /produce/ form, visitors may arrive at /produce.
 const trim = (p: string) => p.replace(/\/+$/, '') || '/';
 const currentPath = trim(Astro.url.pathname);
 const isActive = (url: string) => {
@@ -149,12 +150,11 @@ const isItemActive = (item: { url: string; children?: { url: string }[] }) =>
       ))}
     </div>
 
-    <!-- Right: cart + CTA + mobile hamburger -->
+    <!-- Right: CTA + mobile hamburger -->
     <div class="flex items-center gap-3">
-      <CartIcon />
       <a
         href={cta.url}
-        class:list={[ctaClass, 'hidden sm:inline-block whitespace-nowrap']}
+        class={ctaClass}
       >
         {cta.label}
       </a>

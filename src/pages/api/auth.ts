@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
 import { verifyPassphrase, createSession, deleteSession, setSessionCookie, clearSessionCookie } from '../../lib/auth';
-import { checkLoginAllowed, clearLoginFailures, recordLoginFailure } from '../../lib/store/throttle';
+import { checkLoginAllowed, clearLoginFailures, recordLoginFailure } from '../../lib/auth-throttle';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });

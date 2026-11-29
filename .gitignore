@@ -56,8 +56,3 @@ pnpm-debug.log*
 .dev.vars
 .dev.vars.*
 .playwright-mcp/
-
-# Local test/CI reports (Playwright, Lighthouse)
-playwright-report/
-test-results/
-.lighthouseci/

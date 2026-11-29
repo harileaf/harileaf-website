@@ -1,6 +1,5 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
-import { r2Response } from '../../../lib/store/r2';
 
 // Serves a photo from R2. The object key (e.g. "photos/1699-mango.png") is passed
 // as a query parameter — NOT a path segment — because the key contains a slash.
@@ -19,5 +18,10 @@ export const GET: APIRoute = async ({ url }) => {
     return new Response('Not found', { status: 404 });
   }
 
-  return r2Response(object);
+  const headers = new Headers();
+  object.writeHttpMetadata(headers as unknown as Parameters<typeof object.writeHttpMetadata>[0]);
+  headers.set('ETag', object.httpEtag);
+  headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+  headers.set('X-Content-Type-Options', 'nosniff');
+  return new Response(object.body as unknown as BodyInit, { headers });
 };
