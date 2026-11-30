@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HariBhari product range cards</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Six cards, each 1080 x 1350. Text lives in the HTML below; render.mjs turns each card into a PNG. */
+  :root {
+    --leaf: #196a5e;
+    --soil: #2e2118;
+    --husk: #f1e8d0;
+    --shell: #dfc59a;
+    --turmeric: #e0a53a;
+    --chilli: #b5432b;
+    --orchard: #d5e0b4;
+    --cream: #f8f2e2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #8a8578; font-family: 'Manrope', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .deck { display: grid; grid-template-columns: 1080px; gap: 40px; padding: 40px; justify-content: center; }
+  body.sheet { background: #fff; }
+  body.sheet .deck { grid-template-columns: repeat(3, 1080px); gap: 0; padding: 0; width: 3240px; }
+
+  .card {
+    position: relative; width: 1080px; height: 1350px; overflow: hidden;
+    padding: 56px 64px 48px; display: flex; flex-direction: column;
+    background: var(--ground); color: var(--ink);
+  }
+  .card.oils    { --ground: var(--shell);   --ink: var(--soil);  --panel: rgba(255, 252, 240, .62); --rule: var(--soil);  --soft: rgba(46, 33, 24, .72); }
+  .card.rice    { --ground: var(--husk);    --ink: var(--soil);  --panel: rgba(255, 255, 255, .7);   --rule: var(--leaf);  --soft: rgba(46, 33, 24, .72); }
+  .card.dals    { --ground: var(--leaf);    --ink: var(--cream); --panel: rgba(255, 255, 255, .1);   --rule: var(--turmeric); --soft: rgba(248, 242, 226, .8); }
+  .card.spices  { --ground: #3a2418;        --ink: var(--cream); --panel: rgba(255, 255, 255, .08);  --rule: var(--turmeric); --soft: rgba(248, 242, 226, .78); }
+  .card.fruits  { --ground: var(--orchard); --ink: #24301c;      --panel: rgba(255, 255, 255, .6);   --rule: #3f6b2a;      --soft: rgba(36, 48, 28, .75); }
+  .card.range   { --ground: var(--cream);   --ink: var(--soil);  --soft: rgba(46, 33, 24, .72); padding-bottom: 40px; }
+
+  /* nothing may shrink to make room: if a card is too full, render.mjs reports it */
+  .card > * { flex-shrink: 0; }
+  .top { display: flex; justify-content: space-between; align-items: center; height: 64px; flex: none; }
+  .tab { background: #fffdf6; border-radius: 0 0 18px 18px; margin-top: -56px; padding: 30px 22px 16px; }
+  .tab img { display: block; height: 46px; width: auto; }
+  .count { font-size: 26px; font-weight: 700; color: var(--soft); }
+
+  .art { position: absolute; top: 96px; right: 28px; width: 420px; height: 420px; }
+  .art svg { width: 100%; height: 100%; display: block; }
+
+  h1 { font-size: 86px; line-height: .98; font-weight: 800; letter-spacing: -0.03em; max-width: 560px; margin-top: 44px; }
+
+  .products { list-style: none; margin-top: 34px; max-width: 600px; }
+  .products.wide { max-width: none; columns: 2; column-gap: 44px; margin-top: 52px; }
+  .products.pair { columns: 2; column-gap: 30px; }
+  .fruits .art { width: 300px; height: 300px; top: 84px; right: 96px; }
+  .products li { display: flex; gap: 16px; align-items: baseline; break-inside: avoid; padding: 6px 0; }
+  .products b { font-size: 34px; line-height: 1.12; font-weight: 700; letter-spacing: -0.01em; display: block; }
+  .products span { font-size: 23px; line-height: 1.25; font-weight: 500; color: var(--soft); display: block; margin-top: 2px; }
+  .mark { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--ink); transform: translateY(1px); }
+  .mark.now { background: var(--ink); }
+  .mark.season { background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); }
+  .later { font-size: 23px; line-height: 1.35; color: var(--soft); margin-top: 10px; max-width: 940px; }
+
+  .panel { margin-top: auto; background: var(--panel); border-top: 8px solid var(--rule); padding: 18px 26px 12px; }
+  .panel h2 { font-size: 30px; font-weight: 800; letter-spacing: -0.01em; }
+  .panel h2 small { font-size: 22px; font-weight: 500; color: var(--soft); margin-left: 10px; letter-spacing: 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 5px 0 5px 14px; font-size: 28px; line-height: 1.1; white-space: nowrap; }
+  thead th { font-size: 22px; font-weight: 700; color: var(--soft); padding-bottom: 6px; }
+  tbody th { text-align: left; font-weight: 500; padding-left: 0; }
+  tbody th.sub { padding-left: 46px; }
+  tbody td { font-weight: 800; }
+  tbody tr { border-top: 2px solid color-mix(in srgb, var(--ink) 16%, transparent); }
+  .units { font-weight: 500; font-size: 21px; color: var(--soft); margin-left: 5px; }
+  /* small round mark before each nutrient: a symbol for minerals and vitamins, a drawing for the rest */
+  .ic { display: inline-flex; width: 34px; height: 34px; border-radius: 50%; background: var(--rule); color: var(--ground);
+        align-items: center; justify-content: center; font-size: 15px; font-weight: 800; font-style: normal;
+        margin-right: 12px; vertical-align: middle; position: relative; top: -2px; letter-spacing: -0.02em; }
+  .ic svg { width: 20px; height: 20px; fill: currentColor; stroke: currentColor; stroke-width: 0; }
+  .ic svg.line { fill: none; stroke-width: 2.4; stroke-linecap: round; }
+  .note { font-size: 23px; line-height: 1.3; font-weight: 600; padding: 10px 0 4px; border-top: 2px solid color-mix(in srgb, var(--ink) 16%, transparent); }
+
+  .made { margin-top: 20px; font-size: 26px; line-height: 1.32; font-weight: 500; max-width: 950px; }
+  .made b { font-weight: 800; }
+
+  .foot { margin-top: 20px; display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; font-size: 18.5px; line-height: 1.35; color: var(--soft); flex: none; }
+  .foot p { max-width: 640px; }
+  .foot .key { display: flex; gap: 20px; align-items: center; margin-bottom: 6px; font-weight: 600; }
+  .foot .key i { display: inline-flex; align-items: center; gap: 8px; font-style: normal; }
+  .foot .key .mark { width: 15px; height: 15px; border-width: 2.5px; transform: none; }
+  .foot strong { font-size: 30px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; white-space: nowrap; }
+
+  /* overview card */
+  .range h1 { max-width: none; font-size: 104px; min-height: 0; margin-top: 46px; }
+  .range .lead { font-size: 29px; line-height: 1.32; font-weight: 500; margin-top: 36px; max-width: 900px; color: var(--soft); }
+  .card > .bands { margin: 30px -64px 0; display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; }
+  .band { flex: 1 1 0; min-height: 0; display: flex; align-items: center; gap: 28px; padding: 0 64px; background: var(--ground); color: var(--ink); }
+  .band .n { font-size: 74px; font-weight: 800; letter-spacing: -0.04em; width: 62px; flex: none; opacity: .9; }
+  .band h3 { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+  .band p { font-size: 24.5px; line-height: 1.28; font-weight: 500; margin-top: 6px; color: var(--soft); max-width: 640px; }
+  .band .mini { margin-left: auto; width: 146px; height: 146px; flex: none; }
+  .band .mini svg { width: 100%; height: 100%; display: block; }
+  .range .foot { margin-top: 22px; }
+</style>
+</head>
+<body>
+
+<!-- Drawings, defined once and reused on the cards and on the overview -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="lentil" width="24" height="18" patternUnits="userSpaceOnUse">
+      <ellipse cx="7" cy="5" rx="5.5" ry="3.2" fill="#fff" opacity=".34"/>
+      <ellipse cx="18" cy="13" rx="5.5" ry="3.2" fill="#000" opacity=".13"/>
+    </pattern>
+    <pattern id="powder" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#fff" opacity=".3"/>
+      <circle cx="6.5" cy="6" r="1.1" fill="#000" opacity=".14"/>
+    </pattern>
+    <pattern id="seed" width="20" height="16" patternUnits="userSpaceOnUse">
+      <ellipse cx="6" cy="5" rx="5.5" ry="1.9" fill="#fff" opacity=".3" transform="rotate(-25 6 5)"/>
+      <ellipse cx="15" cy="12" rx="5.5" ry="1.9" fill="#000" opacity=".2" transform="rotate(30 15 12)"/>
+    </pattern>
+    <pattern id="net" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+      <path d="M0 11 H22 M11 0 V22" stroke="#f4ecc9" stroke-width="2.2" opacity=".85" fill="none"/>
+    </pattern>
+    <linearGradient id="mangoSkin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6c443"/><stop offset=".55" stop-color="#f29a2c"/><stop offset="1" stop-color="#e2672a"/>
+    </linearGradient>
+    <g id="pod">
+      <path d="M-56 0 C-56 -32 -20 -34 -4 -19 C12 -33 54 -34 56 0 C54 34 12 33 -4 19 C-20 34 -56 32 -56 0 Z" fill="#cfa468" stroke="#96703c" stroke-width="3"/>
+      <path d="M-36 -22 Q-28 0 -36 22 M-20 -24 Q-13 0 -20 24 M14 -25 Q22 0 14 25 M33 -22 Q41 0 33 22 M-50 0 Q0 -9 50 0" fill="none" stroke="#96703c" stroke-width="2" opacity=".55"/>
+    </g>
+    <g id="grain"><ellipse rx="10" ry="3.8" fill="#fffaf0" stroke="#cdbb8c" stroke-width="1.2"/></g>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2 C13 7 19 9 19 15 A7 7 0 0 1 5 15 C5 11 8 10 8.5 6 C10 8 11.5 7 12 2 Z"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3 C16 9 19 12 19 16 A7 7 0 0 1 5 16 C5 12 8 9 12 3 Z"/></symbol>
+    <symbol id="i-bean" viewBox="0 0 24 24"><path d="M8 3.5 C13 2 17.5 6 16 10.5 C15.2 13 15.5 14 16.5 16 C18.5 20 13 23 9 20.5 C4 17.5 3 6 8 3.5 Z"/></symbol>
+    <symbol id="i-ear" viewBox="0 0 24 24"><path d="M12 22 V7 M12 17 l-5 -4 M12 17 l5 -4 M12 12.5 l-5 -4 M12 12.5 l5 -4 M12 8 l-3.5 -4 M12 8 l3.5 -4"/></symbol>
+    <g id="paddy"><ellipse rx="6.5" ry="15" fill="#d6b245" stroke="#a88524" stroke-width="1.4"/></g>
+  </defs>
+
+  <symbol id="art-oils" viewBox="0 0 400 400">
+    <ellipse cx="200" cy="372" rx="170" ry="16" fill="#000" opacity=".1"/>
+    <rect x="146" y="30" width="62" height="32" rx="8" fill="#5b3a1e"/>
+    <rect x="156" y="58" width="42" height="60" fill="#f6ead0"/>
+    <path d="M156 114 C156 148 112 150 112 198 L112 338 Q112 368 142 368 L212 368 Q242 368 242 338 L242 198 C242 150 198 148 198 114 Z" fill="#f6ead0"/>
+    <path d="M112 206 L242 206 L242 338 Q242 368 212 368 L142 368 Q112 368 112 338 Z" fill="#d98f1f"/>
+    <path d="M112 206 Q145 194 177 206 T242 206 L242 220 Q210 208 177 220 T112 220 Z" fill="#efb443"/>
+    <rect x="128" y="232" width="13" height="112" rx="6.5" fill="#fff" opacity=".4"/>
+    <rect x="160" y="250" width="66" height="74" rx="6" fill="#fbf5e2"/>
+    <path d="M172 272 H214 M172 288 H214 M172 304 H198" stroke="#196a5e" stroke-width="5" stroke-linecap="round"/>
+    <use href="#pod" transform="translate(306 300) rotate(-22)"/>
+    <use href="#pod" transform="translate(322 356) rotate(10) scale(.86)"/>
+    <ellipse cx="246" cy="382" rx="17" ry="11" fill="#a4512c" transform="rotate(-18 246 382)"/>
+    <ellipse cx="62" cy="372" rx="17" ry="11" fill="#a4512c" transform="rotate(22 62 372)"/>
+    <ellipse cx="88" cy="352" rx="15" ry="10" fill="#b9633a" transform="rotate(-30 88 352)"/>
+  </symbol>
+
+  <symbol id="art-rice" viewBox="0 0 400 400">
+    <ellipse cx="190" cy="366" rx="170" ry="16" fill="#000" opacity=".1"/>
+    <path d="M272 26 Q352 70 356 196" fill="none" stroke="#7d9440" stroke-width="5" stroke-linecap="round"/>
+    <use href="#paddy" transform="translate(292 46) rotate(-58)"/>
+    <use href="#paddy" transform="translate(304 34) rotate(-20)"/>
+    <use href="#paddy" transform="translate(322 66) rotate(-48)"/>
+    <use href="#paddy" transform="translate(334 52) rotate(-12)"/>
+    <use href="#paddy" transform="translate(342 96) rotate(-38)"/>
+    <use href="#paddy" transform="translate(356 84) rotate(-4)"/>
+    <use href="#paddy" transform="translate(350 130) rotate(-26)"/>
+    <use href="#paddy" transform="translate(368 124) rotate(6)"/>
+    <use href="#paddy" transform="translate(354 166) rotate(-14)"/>
+    <use href="#paddy" transform="translate(372 164) rotate(14)"/>
+    <use href="#paddy" transform="translate(358 202) rotate(2)"/>
+    <path d="M56 232 Q190 256 324 232 Q316 342 190 348 Q64 342 56 232 Z" fill="#8a5730"/>
+    <path d="M70 262 Q190 286 310 262" fill="none" stroke="#6f431f" stroke-width="5" opacity=".6"/>
+    <ellipse cx="190" cy="232" rx="134" ry="24" fill="#a66d3f"/>
+    <path d="M70 232 Q190 112 310 232 Q190 252 70 232 Z" fill="#f7eeda"/>
+    <g>
+      <use href="#grain" transform="translate(150 176) rotate(-28)"/><use href="#grain" transform="translate(190 158) rotate(12)"/>
+      <use href="#grain" transform="translate(228 178) rotate(40)"/><use href="#grain" transform="translate(172 204) rotate(22)"/>
+      <use href="#grain" transform="translate(210 204) rotate(-16)"/><use href="#grain" transform="translate(126 212) rotate(8)"/>
+      <use href="#grain" transform="translate(252 212) rotate(-34)"/><use href="#grain" transform="translate(190 226) rotate(4)"/>
+      <use href="#grain" transform="translate(148 228) rotate(-12)"/><use href="#grain" transform="translate(236 230) rotate(18)"/>
+      <use href="#grain" transform="translate(104 228) rotate(30)"/><use href="#grain" transform="translate(280 228) rotate(-8)"/>
+      <use href="#grain" transform="translate(34 368) rotate(-20)"/><use href="#grain" transform="translate(64 380) rotate(24)"/>
+      <use href="#grain" transform="translate(336 372) rotate(14)"/><use href="#grain" transform="translate(310 386) rotate(-30)"/>
+    </g>
+  </symbol>
+
+  <symbol id="art-dals" viewBox="0 0 400 400">
+    <g font-family="Manrope, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#f8f2e2">
+      <ellipse cx="104" cy="150" rx="88" ry="17" fill="#0e4a42"/>
+      <path d="M26 148 C40 62 168 62 182 148 Z" fill="#efe6cf"/><path d="M26 148 C40 62 168 62 182 148 Z" fill="url(#lentil)"/>
+      <text x="104" y="198">Urad</text>
+      <ellipse cx="296" cy="150" rx="88" ry="17" fill="#0e4a42"/>
+      <path d="M218 148 C232 62 360 62 374 148 Z" fill="#e8b42a"/><path d="M218 148 C232 62 360 62 374 148 Z" fill="url(#lentil)"/>
+      <text x="296" y="198">Tur</text>
+      <ellipse cx="104" cy="336" rx="88" ry="17" fill="#0e4a42"/>
+      <path d="M26 334 C40 248 168 248 182 334 Z" fill="#d9cb58"/><path d="M26 334 C40 248 168 248 182 334 Z" fill="url(#lentil)"/>
+      <text x="104" y="384">Moong</text>
+      <ellipse cx="296" cy="336" rx="88" ry="17" fill="#0e4a42"/>
+      <path d="M218 334 C232 248 360 248 374 334 Z" fill="#e2683a"/><path d="M218 334 C232 248 360 248 374 334 Z" fill="url(#lentil)"/>
+      <text x="296" y="384">Masoor</text>
+    </g>
+  </symbol>
+
+  <symbol id="art-spices" viewBox="0 0 400 400">
+    <g font-family="Manrope, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#f8f2e2">
+      <ellipse cx="104" cy="150" rx="90" ry="16" fill="#1f120a"/>
+      <path d="M22 148 C44 58 164 58 186 148 Z" fill="#e3a52c"/><path d="M22 148 C44 58 164 58 186 148 Z" fill="url(#powder)"/>
+      <text x="104" y="196">Turmeric</text>
+      <ellipse cx="296" cy="150" rx="90" ry="16" fill="#1f120a"/>
+      <path d="M214 148 C236 58 356 58 378 148 Z" fill="#bf3f24"/><path d="M214 148 C236 58 356 58 378 148 Z" fill="url(#powder)"/>
+      <text x="296" y="196">Red chilli</text>
+      <ellipse cx="200" cy="336" rx="90" ry="16" fill="#1f120a"/>
+      <path d="M118 334 C140 244 260 244 282 334 Z" fill="#9a7440"/><path d="M118 334 C140 244 260 244 282 334 Z" fill="url(#seed)"/>
+      <text x="200" y="382">Cumin</text>
+    </g>
+    <path d="M316 262 C352 250 384 270 390 312 C372 290 346 284 322 292 C308 296 304 268 316 262 Z" fill="#b5321c"/>
+    <path d="M318 264 C308 254 304 244 308 236" fill="none" stroke="#6f8a3a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M18 300 C14 280 34 268 52 276 C60 262 84 262 90 280 C104 282 108 302 96 312 C84 324 40 326 26 316 C20 312 18 306 18 300 Z" fill="#c9842a"/>
+    <path d="M36 290 Q44 300 38 312 M62 284 Q70 298 64 314" fill="none" stroke="#8f5a18" stroke-width="2.5" opacity=".7"/>
+  </symbol>
+
+  <symbol id="art-fruits" viewBox="0 0 400 400">
+    <ellipse cx="200" cy="376" rx="176" ry="15" fill="#000" opacity=".1"/>
+    <!-- muskmelon -->
+    <circle cx="302" cy="290" r="82" fill="#d9c98f"/>
+    <circle cx="302" cy="290" r="82" fill="url(#net)"/>
+    <path d="M302 208 C330 240 330 340 302 372 M302 208 C274 240 274 340 302 372 M302 208 C366 250 366 330 302 372 M302 208 C238 250 238 330 302 372" fill="none" stroke="#b7a868" stroke-width="3" opacity=".7"/>
+    <!-- mango -->
+    <path d="M168 34 C214 2 268 12 292 34 C258 64 208 64 168 34 Z" fill="#4c7a33"/>
+    <path d="M176 36 Q232 26 284 34" fill="none" stroke="#2f5a20" stroke-width="2.5"/>
+    <path d="M158 40 Q160 28 170 22" fill="none" stroke="#5b3a1e" stroke-width="7" stroke-linecap="round"/>
+    <path d="M156 42 C232 42 262 126 240 196 C222 256 164 286 114 264 C54 238 44 152 84 94 C100 70 126 42 156 42 Z" fill="url(#mangoSkin)"/>
+    <path d="M156 42 C196 44 224 70 236 106 C200 78 150 74 104 96 C116 74 134 44 156 42 Z" fill="#8fae3c" opacity=".55"/>
+    <ellipse cx="108" cy="150" rx="13" ry="38" fill="#fff" opacity=".26" transform="rotate(18 108 150)"/>
+    <!-- chikoo, whole and cut -->
+    <circle cx="74" cy="318" r="50" fill="#a47648"/>
+    <ellipse cx="60" cy="300" rx="12" ry="18" fill="#fff" opacity=".16" transform="rotate(28 60 300)"/>
+    <ellipse cx="168" cy="330" rx="52" ry="46" fill="#96693d"/>
+    <ellipse cx="168" cy="328" rx="44" ry="38" fill="#d9a066"/>
+    <ellipse cx="168" cy="328" rx="16" ry="14" fill="#e9c08e"/>
+    <ellipse cx="150" cy="328" rx="5" ry="13" fill="#241710" transform="rotate(-62 150 328)"/>
+    <ellipse cx="186" cy="328" rx="5" ry="13" fill="#241710" transform="rotate(62 186 328)"/>
+    <ellipse cx="168" cy="310" rx="5" ry="12" fill="#241710"/>
+  </symbol>
+</svg>
+
+<main class="deck">
+
+  <!-- Overview: the product tree at a glance -->
+  <section class="card range" id="card-0">
+    <div class="top"><div class="tab"><img src="haribhari-logo.png" alt="HariBhari"></div><div class="count">Product range</div></div>
+    <h1>What we sell</h1>
+    <p class="lead">Five kinds of food from HariBhari, a brand of Harileaf Agri Tech LLP. Our farm is at Pinjal, Wada, in Palghar district.</p>
+    <div class="bands">
+      <div class="band card oils" style="height:auto;width:auto;flex-direction:row;padding:0 64px;overflow:visible">
+        <div class="n">1</div>
+        <div><h3>Edible oils and oilseeds</h3><p>Groundnut oil, cold-pressed, and wood-pressed to order. Raw Girnar 4 groundnuts.</p></div>
+        <div class="mini"><svg><use href="#art-oils"/></svg></div>
+      </div>
+      <div class="band card rice" style="height:auto;width:auto;flex-direction:row;padding:0 64px;overflow:visible">
+        <div class="n">2</div>
+        <div><h3>Rice and grains</h3><p>Karjat 3, Kolam rice from Wada, red rice, Indrayani and Suvarna.</p></div>
+        <div class="mini"><svg><use href="#art-rice"/></svg></div>
+      </div>
+      <div class="band card dals" style="height:auto;width:auto;flex-direction:row;padding:0 64px;overflow:visible">
+        <div class="n">3</div>
+        <div><h3 data-organic="Organic dals and pulses">Dals and pulses</h3><p>Urad dal, tur dal, moong dal and masoor dal.</p></div>
+        <div class="mini"><svg><use href="#art-dals"/></svg></div>
+      </div>
+      <div class="band card spices" style="height:auto;width:auto;flex-direction:row;padding:0 64px;overflow:visible">
+        <div class="n">4</div>
+        <div><h3>Spices and masalas</h3><p>Turmeric powder and whole turmeric, cumin powder, red chilli powder.</p></div>
+        <div class="mini"><svg><use href="#art-spices"/></svg></div>
+      </div>
+      <div class="band card fruits" style="height:auto;width:auto;flex-direction:row;padding:0 64px;overflow:visible">
+        <div class="n">5</div>
+        <div><h3>Seasonal fruits</h3><p>Kesar, Alphonso, Paayri, Bitki, Badami and Rajapuri mangoes. Chikoo and muskmelon.</p></div>
+        <div class="mini"><svg><use href="#art-fruits"/></svg></div>
+      </div>
+    </div>
+    <div class="foot">
+      <p>Some products are on sale now and others are coming. Fruit is sold only in season. The five cards that follow give the details.</p>
+      <strong>haribhari.com</strong>
+    </div>
+  </section>
+
+  <!-- 1. Edible oils and oilseeds -->
+  <section class="card oils" id="card-1">
+    <div class="top"><div class="tab"><img src="haribhari-logo.png" alt="HariBhari"></div><div class="count">1 of 5</div></div>
+    <div class="art"><svg><use href="#art-oils"/></svg></div>
+    <h1>Edible oils and oilseeds</h1>
+    <ul class="products">
+      <li><i class="mark"></i><div><b>Groundnut oil, cold-pressed</b><span>1 kg, 5 kg and 15 kg containers</span></div></li>
+      <li><i class="mark"></i><div><b>Groundnut oil, wood-pressed</b><span>Made when you ask for it</span></div></li>
+      <li><i class="mark now"></i><div><b>Raw groundnuts</b><span>Girnar 4 variety, 200 kg this season</span></div></li>
+    </ul>
+    <div class="panel">
+      <h2>In 100 g <small>standard reference values</small></h2>
+      <table>
+        <thead><tr><th></th><th>Raw groundnuts</th><th>Groundnut oil</th></tr></thead>
+        <tbody>
+          <tr><th><i class="ic"><svg><use href="#i-bean"/></svg></i>Protein</th><td>23.6<span class="units">g</span></td><td>0<span class="units">g</span></td></tr>
+          <tr><th><i class="ic"><svg><use href="#i-drop"/></svg></i>Total fat</th><td>39.6<span class="units">g</span></td><td>100<span class="units">g</span></td></tr>
+          <tr><th class="sub">of which monounsaturated</th><td>18.3<span class="units">g</span></td><td>53.9<span class="units">g</span></td></tr>
+          <tr><th><i class="ic"><svg class="line"><use href="#i-ear"/></svg></i>Dietary fibre</th><td>10.4<span class="units">g</span></td><td>0<span class="units">g</span></td></tr>
+          <tr><th><i class="ic">Mg</i>Magnesium</th><td>197<span class="units">mg</span></td><td>0<span class="units">mg</span></td></tr>
+        </tbody>
+      </table>
+      <p class="note">Raw groundnuts are about 24% protein and 40% fat.</p>
+    </div>
+    <p class="made"><b>How it is made.</b> The oil is pressed cold from Girnar 4 groundnuts. Girnar 4 is a high-oleic variety bred by ICAR's groundnut research centre at Junagadh.</p>
+    <div class="foot">
+      <div>
+        <div class="key"><i><span class="mark now"></span>In stock now</i><i><span class="mark"></span>Coming</i></div>
+        <p>Figures are from the Indian Food Composition Tables 2017 (ICMR-NIN) for ordinary groundnut and its oil. They are not tests of our batches. Contains peanuts.</p>
+      </div>
+      <strong>haribhari.com</strong>
+    </div>
+  </section>
+
+  <!-- 2. Rice and grains -->
+  <section class="card rice" id="card-2">
+    <div class="top"><div class="tab"><img src="haribhari-logo.png" alt="HariBhari"></div><div class="count">2 of 5</div></div>
+    <div class="art"><svg><use href="#art-rice"/></svg></div>
+    <h1>Rice and grains</h1>
+    <ul class="products">
+      <li><i class="mark now"></i><div><b>Karjat 3 rice</b><span>1 kg and 5 kg. 3,500 kg this season</span></div></li>
+      <li><i class="mark now"></i><div><b>Kolam rice from Wada</b><span>1 kg and 5 kg. Only 150 kg this season</span></div></li>
+      <li><i class="mark now"></i><div><b>Red rice</b><span>1 kg and 5 kg</span></div></li>
+      <li><i class="mark"></i><div><b>Indrayani rice, Suvarna rice</b></div></li>
+    </ul>
+    <div class="panel">
+      <h2>In 100 g of raw rice <small>standard reference values</small></h2>
+      <table>
+        <thead><tr><th></th><th>Bran left on</th><th>Milled white</th></tr></thead>
+        <tbody>
+          <tr><th><i class="ic"><svg><use href="#i-flame"/></svg></i>Energy</th><td>354<span class="units">kcal</span></td><td>356<span class="units">kcal</span></td></tr>
+          <tr><th><i class="ic"><svg><use href="#i-bean"/></svg></i>Protein</th><td>9.2<span class="units">g</span></td><td>7.9<span class="units">g</span></td></tr>
+          <tr><th><i class="ic"><svg class="line"><use href="#i-ear"/></svg></i>Dietary fibre</th><td>4.4<span class="units">g</span></td><td>2.8<span class="units">g</span></td></tr>
+          <tr><th><i class="ic">Mg</i>Magnesium</th><td>94<span class="units">mg</span></td><td>19<span class="units">mg</span></td></tr>
+          <tr><th><i class="ic">B3</i>Niacin (vitamin B3)</th><td>3.4<span class="units">mg</span></td><td>1.7<span class="units">mg</span></td></tr>
+        </tbody>
+      </table>
+      <p class="note">Rice with the bran left on has more fibre, magnesium and B vitamins.</p>
+    </div>
+    <p class="made"><b>How it is made.</b> Karjat 3, Kolam and red rice are cut by hand, dried in the sun and milled once. Karjat 3 was bred for the Konkan by the rice station at Karjat.</p>
+    <div class="foot">
+      <div>
+        <div class="key"><i><span class="mark now"></span>In stock now</i><i><span class="mark"></span>Coming</i></div>
+        <p>Figures are from the Indian Food Composition Tables 2017 (ICMR-NIN). The tables list rice by milling, not by variety. They are not tests of our batches.</p>
+      </div>
+      <strong>haribhari.com</strong>
+    </div>
+  </section>
+
+  <!-- 3. Dals and pulses -->
+  <section class="card dals" id="card-3">
+    <div class="top"><div class="tab"><img src="haribhari-logo.png" alt="HariBhari"></div><div class="count">3 of 5</div></div>
+    <div class="art"><svg><use href="#art-dals"/></svg></div>
+    <h1 data-organic="Organic dals and pulses">Dals and pulses</h1>
+    <ul class="products pair">
+      <li><i class="mark"></i><div><b>Urad dal</b><span>Black gram</span></div></li>
+      <li><i class="mark"></i><div><b>Tur dal</b><span>Pigeon pea</span></div></li>
+      <li><i class="mark"></i><div><b>Moong dal</b><span>Green gram</span></div></li>
+      <li><i class="mark"></i><div><b>Masoor dal</b><span>Red lentil</span></div></li>
+    </ul>
+    <div class="panel">
+      <h2>In 100 g of raw dal <small>standard reference values</small></h2>
+      <table>
+        <thead><tr><th></th><th>Urad</th><th>Tur</th><th>Moong</th><th>Masoor</th></tr></thead>
+        <tbody>
+          <tr><th><i class="ic"><svg><use href="#i-bean"/></svg></i>Protein <span class="units">g</span></th><td>23.1</td><td>21.7</td><td>23.9</td><td>24.4</td></tr>
+          <tr><th><i class="ic"><svg class="line"><use href="#i-ear"/></svg></i>Dietary fibre <span class="units">g</span></th><td>11.9</td><td>9.1</td><td>9.4</td><td>10.4</td></tr>
+          <tr><th><i class="ic">Fe</i>Iron <span class="units">mg</span></th><td>4.7</td><td>3.9</td><td>3.9</td><td>7.1</td></tr>
+          <tr><th><i class="ic">K</i>Potassium <span class="units">mg</span></th><td>1,157</td><td>1,395</td><td>1,268</td><td>786</td></tr>
+          <tr><th><i class="ic">B9</i>Folate <span class="units">µg</span></th><td>89</td><td>108</td><td>92</td><td>50</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Each dal has 22 to 24 g of protein and 9 to 12 g of fibre in 100 g.</p>
+    </div>
+    <p class="made" data-organic-html="<b>How it is made.</b> Organically grown, then cleaned and packed. Each product page names where the dal was grown."><b>How it is made.</b> Harvested, cleaned and packed. Each product page names where the dal was grown.</p>
+    <div class="foot">
+      <div>
+        <div class="key"><i><span class="mark now"></span>In stock now</i><i><span class="mark"></span>Coming</i></div>
+        <p>Figures are from the Indian Food Composition Tables 2017 (ICMR-NIN) for split dal. They are not tests of our batches.</p>
+      </div>
+      <strong>haribhari.com</strong>
+    </div>
+  </section>
+
+  <!-- 4. Spices and masalas -->
+  <section class="card spices" id="card-4">
+    <div class="top"><div class="tab"><img src="haribhari-logo.png" alt="HariBhari"></div><div class="count">4 of 5</div></div>
+    <div class="art"><svg><use href="#art-spices"/></svg></div>
+    <h1>Spices and masalas</h1>
+    <ul class="products">
+      <li><i class="mark now"></i><div><b>Turmeric powder</b><span>Salem variety. 100 g, 250 g and 500 g</span></div></li>
+      <li><i class="mark now"></i><div><b>Whole turmeric fingers</b><span>250 g and 500 g</span></div></li>
+      <li><i class="mark"></i><div><b>Cumin powder</b></div></li>
+      <li><i class="mark"></i><div><b>Red chilli powder</b></div></li>
+    </ul>
+    <p class="later">Planned for later: black pepper, hing, elaichi, dalchini, lavang, dhania, saunf, methi, rai, ajwain, tej patta, jaiphal, sonth and chakra phool.</p>
+    <div class="panel">
+      <h2>In 100 g <small>standard reference values</small></h2>
+      <table>
+        <thead><tr><th></th><th>Turmeric</th><th>Cumin</th><th>Red chilli</th></tr></thead>
+        <tbody>
+          <tr><th><i class="ic"><svg class="line"><use href="#i-ear"/></svg></i>Dietary fibre <span class="units">g</span></th><td>21.4</td><td>30.4</td><td>31.1</td></tr>
+          <tr><th><i class="ic">Fe</i>Iron <span class="units">mg</span></th><td>46.1</td><td>20.6</td><td>6.2</td></tr>
+          <tr><th><i class="ic">Ca</i>Calcium <span class="units">mg</span></th><td>122</td><td>878</td><td>100</td></tr>
+          <tr><th><i class="ic">K</i>Potassium <span class="units">mg</span></th><td>2,374</td><td>1,886</td><td>2,245</td></tr>
+        </tbody>
+      </table>
+      <p class="note">A dish uses only a few grams, so one serving gives a small part of this.</p>
+    </div>
+    <p class="made"><b>How it is made.</b> Turmeric is boiled, dried in the sun and ground slowly on a stone chakki in small lots.</p>
+    <div class="foot">
+      <div>
+        <div class="key"><i><span class="mark now"></span>In stock now</i><i><span class="mark"></span>Coming</i></div>
+        <p>Figures are from the Indian Food Composition Tables 2017 (ICMR-NIN). A dish uses only a few grams of a spice. They are not tests of our batches.</p>
+      </div>
+      <strong>haribhari.com</strong>
+    </div>
+  </section>
+
+  <!-- 5. Seasonal fruits -->
+  <section class="card fruits" id="card-5">
+    <div class="top"><div class="tab"><img src="haribhari-logo.png" alt="HariBhari"></div><div class="count">5 of 5</div></div>
+    <div class="art"><svg><use href="#art-fruits"/></svg></div>
+    <h1>Seasonal fruits</h1>
+    <ul class="products wide">
+      <li><i class="mark season"></i><div><b>Kesar mango</b><span>350 trees at our farm in Wada</span></div></li>
+      <li><i class="mark season"></i><div><b>Chikoo (sapota)</b><span>More than 250 trees in Wada</span></div></li>
+      <li><i class="mark season"></i><div><b>Alphonso mango</b><span>Ratnagiri and Wada</span></div></li>
+      <li><i class="mark season"></i><div><b>Paayri mango</b><span>Ratnagiri and Wada</span></div></li>
+      <li><i class="mark season"></i><div><b>Bitki mango</b><span>Ratnagiri</span></div></li>
+      <li><i class="mark season"></i><div><b>Badami mango</b></div></li>
+      <li><i class="mark season"></i><div><b>Rajapuri mango</b><span>For pickles</span></div></li>
+      <li><i class="mark"></i><div><b>Muskmelon</b><span>Kharbuja</span></div></li>
+    </ul>
+    <div class="panel">
+      <h2>In 100 g of ripe fruit <small>standard reference values</small></h2>
+      <table>
+        <thead><tr><th></th><th>Kesar mango</th><th>Chikoo</th><th>Muskmelon</th></tr></thead>
+        <tbody>
+          <tr><th><i class="ic"><svg><use href="#i-flame"/></svg></i>Energy <span class="units">kcal</span></th><td>55</td><td>73</td><td>23</td></tr>
+          <tr><th><i class="ic"><svg class="line"><use href="#i-ear"/></svg></i>Dietary fibre <span class="units">g</span></th><td>2.0</td><td>9.6</td><td>1.5</td></tr>
+          <tr><th><i class="ic">C</i>Vitamin C <span class="units">mg</span></th><td>29</td><td>21</td><td>23</td></tr>
+          <tr><th><i class="ic">β</i>Beta-carotene <span class="units">µg</span></th><td>1,264</td><td>81</td><td>771</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Ripe mango is about 85% water. Chikoo has nearly 10 g of fibre in 100 g.</p>
+    </div>
+    <p class="made"><b>How it is made.</b> Kesar mangoes are picked by hand and ripened in hay, without carbide.</p>
+    <div class="foot">
+      <div>
+        <div class="key"><i><span class="mark season"></span>In season only</i><i><span class="mark"></span>Coming</i></div>
+        <p>Figures are from the Indian Food Composition Tables 2017 (ICMR-NIN). Muskmelon is the orange-fleshed kind. They are not tests of our fruit.</p>
+      </div>
+      <strong>haribhari.com</strong>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // ?organic=1 switches the dals wording. Use it only when the certificate covers the dals.
+  // ?sheet=1 lays the six cards out on one sheet.
+  const q = new URLSearchParams(location.search);
+  if (q.get('organic') === '1') {
+    document.querySelectorAll('[data-organic]').forEach((el) => { el.textContent = el.dataset.organic; });
+    document.querySelectorAll('[data-organic-html]').forEach((el) => { el.innerHTML = el.dataset.organicHtml; });
+  }
+  if (q.get('sheet') === '1') document.body.classList.add('sheet');
+</script>
+</body>
+</html>
