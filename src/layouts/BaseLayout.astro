@@ -11,6 +11,9 @@
  */
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
+import { gaMeasurementId } from '../lib/analytics';
+
+const gaId = gaMeasurementId(Astro.url.hostname, Astro.url.pathname);
 
 interface Props {
   noIndex?: boolean;
@@ -46,6 +49,22 @@ interface Props {
       DO NOT add <title> or <meta> SEO tags to this layout.
     -->
     <slot name="head" />
+
+    {/* Google Analytics 4. Left off cart/checkout/order/review (their CSP blocks it) and off
+        local/preview hosts; see src/lib/analytics.ts. Page views after a view-transition
+        navigation are counted by GA's "page changes based on browser history" setting. */}
+    {gaId && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+        <script is:inline define:vars={{ gaId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          window.gtag = gtag;
+          gtag('js', new Date());
+          gtag('config', gaId);
+        </script>
+      </>
+    )}
 
     <!-- Astro View Transitions — smooth cross-page animations -->
     <ClientRouter />
