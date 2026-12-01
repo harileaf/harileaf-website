@@ -1,4 +1,6 @@
-import { isStoreTransactionalPath } from './store/csp';
+// The store moved to haribhari.com and these paths now redirect there, but keep the
+// check so a stray render never tags a page whose CSP blocks outside scripts.
+const isStoreTransactionalPath = (pathname: string) => /^\/(cart|checkout|review)\/?$|^\/order(\/|$)/.test(pathname);
 
 /**
  * Google Analytics 4 Measurement IDs, one per site, all in the company's
