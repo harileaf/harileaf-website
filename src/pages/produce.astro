@@ -1,36 +1,22 @@
 ---
-// SSR + edge cache (v2): the live grid shows which produce can be ordered now.
-export const prerender = false;
-import { env } from 'cloudflare:workers';
+// Bulk / B2B farm-produce showcase. Static: the catalogue hydrates from /api/produce (admin-editable).
+// Retail (home delivery) lives on haribhari.com.
+export const prerender = true;
 import SiteLayout from '../layouts/SiteLayout.astro';
-import ProductGrid from '../components/store/ProductGrid.astro';
-import { listProducts, type ProductCard } from '../lib/store/catalog';
-import { PAGE_CACHE_CONTROL } from '../lib/store/edge-cache';
-import { PRODUCE_SEASON } from '../content/store/produce-season';
 import FadeIn from '../components/animations/FadeIn.astro';
 import SEO from '../components/seo/SEO.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
 import contactJson from '../content/contact-page.json';
 import PhotoStrip from '../components/produce/PhotoStrip.astro';
-import { breadcrumbJsonLd, jsonLdString } from '../lib/store/seo';
 
 const web3formsKey = contactJson.form.web3formsKey;
 // One canonical for /produce and /produce/ (same form as the sitemap and navigation).
 const canonicalURL = new URL('/produce/', Astro.site ?? 'https://harileaf.org');
-const pageTitle = 'Hay-Ripened Kesar Mangoes & Farm-Fresh Produce | HariLeaf';
-const pageDesc  = 'Kesar mangoes ripened on hay at our farm in Wada — no carbide — delivered fresh across Mumbai. Plus dragon fruit, vegetables and flowers, farm direct.';
+const pageTitle = 'Bulk Farm Produce | HariLeaf Farm — Fruits, Vegetables & Flowers';
+const pageDesc  = 'Fruits, vegetables, herbs and flowers grown on HariLeaf Farm in Wada, Palghar. Mangoes, dragon fruit, roses and more — available in bulk for wholesale and business buyers, farm direct.';
+const RETAIL_URL = 'https://haribhari.com/produce/';
 
 const mangoVarieties = ['Alphonso', 'Kesar Gir', 'Payri', 'Langda', 'Rajapuri', 'Badami'];
-
-// Produce products (edge-cached). Only products whose delivery zone is enabled can be bought;
-// the rest show "out of season" (or "not delivering yet" when in season) with "notify me" on their page.
-let cards: ProductCard[] = [];
-try {
-  cards = await listProducts(env.STORE_DB, { categorySlug: 'produce', today: new Date() });
-  Astro.response.headers.set('Cache-Control', PAGE_CACHE_CONTROL);
-} catch (err) {
-  Astro.response.headers.set('Cache-Control', 'no-store');
-  console.error(JSON.stringify({ msg: 'produce grid failed', error: String(err) }));
-}
 ---
 
 <style>
@@ -70,7 +56,15 @@ try {
 
   <slot name="head" slot="head">
     <SEO title={pageTitle} description={pageDesc} canonicalUrl={canonicalURL} />
-    <script type="application/ld+json" is:inline set:html={jsonLdString(breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Fresh produce', path: '/produce/' }]))} />
+    <JsonLd
+      type="BreadcrumbList"
+      data={{
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', canonicalURL).href },
+          { '@type': 'ListItem', position: 2, name: 'Bulk produce', item: canonicalURL.href },
+        ],
+      }}
+    />
   </slot>
 
   <!-- ══════════════════════════════════════════════════════
@@ -127,24 +121,6 @@ try {
   <!-- ══════════════════════════════════════════════════════
        BENTO CATALOGUE — dark section
        ══════════════════════════════════════════════════════ -->
-  {cards.length > 0 && (
-    <section style="background:#0c110c;" class="pt-16 px-6" aria-labelledby="season-heading">
-      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-10 items-start">
-        <div>
-          <p class="text-xs uppercase tracking-widest font-bold mb-2" style="color:rgba(255,180,80,0.85);">{PRODUCE_SEASON.eyebrow}</p>
-          <h2 id="season-heading" class="text-3xl font-extrabold tracking-tight mb-4" style="color:#f0f0ee;">{PRODUCE_SEASON.heading}</h2>
-          <p class="leading-relaxed" style="color:rgba(240,240,238,0.78);">{PRODUCE_SEASON.intro}</p>
-          <h3 class="mt-6 font-extrabold" style="color:#f0f0ee;">{PRODUCE_SEASON.howToTellHeading}</h3>
-          <ul class="mt-2 flex flex-col gap-2 text-sm list-disc pl-5" style="color:rgba(240,240,238,0.75);">
-            {PRODUCE_SEASON.howToTell.map((t) => <li>{t}</li>)}
-          </ul>
-          <p class="mt-4 text-sm" style="color:rgba(240,240,238,0.6);">{PRODUCE_SEASON.storage} {PRODUCE_SEASON.outOfSeason}</p>
-        </div>
-        <ProductGrid cards={cards} tone="dark" />
-      </div>
-    </section>
-  )}
-
   <section style="background: #0c110c;" class="py-16 px-6">
     <div class="max-w-7xl mx-auto">
 
@@ -307,9 +283,9 @@ try {
             style="background:linear-gradient(135deg,rgba(25,106,94,0.25),rgba(84,100,55,0.15)); border-color:rgba(127,200,186,0.18);"
           >
             <div>
-              <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest mb-2 px-3 py-1 rounded-full" style="color:#ffc878;background:rgba(255,180,80,.14);border:1px solid rgba(255,180,80,.3);">🛒 Fresh produce delivery — coming soon</span>
               <p class="text-xs font-bold uppercase tracking-wider mb-1" style="color:#9fb17d;">Grown on our farm · Farm direct · Bulk orders welcome</p>
               <p class="text-base font-bold" style="color:#f0f0ee;">Interested in placing a bulk order?</p>
+              <p class="text-xs mt-1" style="color:rgba(240,240,238,0.5);">Buying for your home? <a href={RETAIL_URL} class="underline underline-offset-2 hover:text-white">Visit haribhari.com →</a></p>
             </div>
             <a
               href="#bulk-request"
@@ -325,38 +301,6 @@ try {
     </div>
   </section>
 
-  <!-- OUR RANGES -->
-  <section style="background:#0c110c;" class="pb-16 px-6">
-    <div class="max-w-7xl mx-auto">
-      <FadeIn>
-        <p class="text-xs uppercase tracking-widest font-extrabold mb-2" style="color:rgba(159,177,125,.7);">Explore more of the farm</p>
-        <h2 class="text-3xl font-extrabold tracking-tight mb-2 text-white">Our ranges</h2>
-        <p class="mb-8 max-w-xl" style="color:rgba(240,240,238,.55);">Beyond fresh produce, HariLeaf grows and makes two more ranges — each with its own story, and both available to order online.</p>
-      </FadeIn>
-      <div class="grid md:grid-cols-2 gap-4">
-        <FadeIn>
-          <a href="/rice/" class="block relative overflow-hidden rounded-3xl p-9 border transition-transform duration-200 hover:-translate-y-1" style="background:linear-gradient(145deg,#1a2a1a 0%,#0e1a0e 100%);border-color:rgba(139,212,198,.22);min-height:210px;">
-            <div class="absolute top-3.5 right-4 text-[5.5rem] opacity-[0.14] pointer-events-none leading-none" aria-hidden="true">🌾</div>
-            <div class="relative z-10 flex flex-col justify-end h-full" style="min-height:150px;">
-              <h3 class="text-2xl font-extrabold text-white mb-2">HariLeaf Rice</h3>
-              <p class="text-sm mb-4 max-w-sm" style="color:rgba(240,240,238,.6);">Three heritage varieties — Karjat 3, Kolam from Wada and Red Rice. Grown on our farm, milled just enough to remove the husk.</p>
-              <span class="text-[13px] font-extrabold" style="color:#8bd4c6;">Explore our rice →</span>
-            </div>
-          </a>
-        </FadeIn>
-        <FadeIn delay={80}>
-          <a href="/spices/" class="block relative overflow-hidden rounded-3xl p-9 border transition-transform duration-200 hover:-translate-y-1" style="background:linear-gradient(145deg,#1a140b 0%,#1a0a08 100%);border-color:rgba(224,165,58,.24);min-height:210px;">
-            <div class="absolute top-3.5 right-4 text-[5.5rem] opacity-[0.14] pointer-events-none leading-none" aria-hidden="true">🌶️</div>
-            <div class="relative z-10 flex flex-col justify-end h-full" style="min-height:150px;">
-              <h3 class="text-2xl font-extrabold text-white mb-2">Stone-Ground Spices</h3>
-              <p class="text-sm mb-4 max-w-sm" style="color:rgba(240,240,238,.6);">Turmeric &amp; red chili, sun-dried and slowly stone-ground so more of the aroma and colour stays in the powder.</p>
-              <span class="text-[13px] font-extrabold" style="color:#e8b84a;">Explore our spices →</span>
-            </div>
-          </a>
-        </FadeIn>
-      </div>
-    </div>
-  </section>
 
 <PhotoStrip />
 

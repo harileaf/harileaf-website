@@ -1,5 +1,7 @@
 # SEO and traffic playbook
 
+> **2026-11 split:** the retail store (products, recipes, guides, feeds, `/international/`, policies) moved to haribhari.com; see `docs/haribhari-split.md`. Store-specific items below now apply to that site, not harileaf.org.
+
 What the code does for search, and what the owner does outside it. Audience: people worldwide looking for heritage rice, spices and fruit that are grown and processed with care, who want the bran, oils and aroma kept in. Sales: India only for now (fresh mangoes: Mumbai MMR). Overseas demand is collected at `/international/`.
 
 ## Already in the code

@@ -5,11 +5,7 @@
     "**/*"
   ],
   "exclude": [
-    "dist",
-    "tests",
-    "vitest.config.ts",
-    "e2e",
-    "playwright.config.ts"
+    "dist"
   ],
   "compilerOptions": {
     "jsx": "react-jsx",

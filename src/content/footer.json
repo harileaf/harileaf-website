@@ -8,22 +8,6 @@
     {
       "label": "Terms of Service",
       "url": "/terms/"
-    },
-    {
-      "label": "Shipping Policy",
-      "url": "/shipping-policy/"
-    },
-    {
-      "label": "Refund Policy",
-      "url": "/refund-policy/"
-    },
-    {
-      "label": "Grievance Officer",
-      "url": "/grievance/"
-    },
-    {
-      "label": "Buying from outside India",
-      "url": "/international/"
     }
   ],
   "columns": []

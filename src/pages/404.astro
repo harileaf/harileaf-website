@@ -1,5 +1,5 @@
 ---
-export const prerender = false; // on-demand so product routes can Astro.rewrite("/404")
+export const prerender = false; // on-demand, so unmatched URLs run through middleware (legacy store redirects to haribhari.com)
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FadeIn from '../components/animations/FadeIn.astro';
 import SEO from '../components/seo/SEO.astro';
