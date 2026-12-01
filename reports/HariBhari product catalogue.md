@@ -539,6 +539,68 @@ Fill in the months. The shop uses them to open and close each fruit page by itse
 9. Lab reports, in this order of usefulness: fatty acids in the groundnut oil, curcumin in the turmeric, and a basic nutrition test for the rice.
 10. The exact legal name. The brief writes "HariLeaf AgriTech LLP". The product pages on the site print "Harileaf Agri Tech LLP". This file uses the name printed on the site.
 
+## Part 5: Crops by place, and the season sheet
+
+Added on 1 December 2026 from the owners' list. This part feeds both the shop (haribhari.com) and the trade pages on harileaf.org (`HariLeaf bulk supply and B2B pages.md`).
+
+### Certificates, as of 1 December 2026
+
+| Certificate | Status | What it means for the pages |
+|---|---|---|
+| FSSAI | Applied for, under process | Show "FSSAI licence: applied for" on the certifications page. Put the number on both sites once issued |
+| PGS-India organic | Applied for, under process | Do not use "organic" anywhere until issued. After that, only for fields past conversion, and only for sale inside India |
+| NPOP organic (for export) | Not applied for | Needed before anything can be exported as organic |
+
+### Where each crop can be grown
+
+Status key: **Now** = grown or in stock today. **Can grow** = the owners can grow it if a buyer books it; not in stock today. The owners will change "Can grow" to "Now" as crops are planted.
+
+| Crop | Wada, Palghar (own farm) | Gujarat (partner farms) |
+|---|---|---|
+| Karjat 3 rice | Now | |
+| Wada Kolam rice | Now | |
+| Red rice | Now | |
+| Other rice | Can grow | |
+| Jowar, bajra, ragi and other millets | Can grow | |
+| Tur, moong, urad | Can grow | Can grow |
+| Turmeric (haldi) | Now | Can grow |
+| Cumin (jeeru) | Can grow `[OWNER: confirm]` | Can grow |
+| Black pepper | Can grow | Can grow `[OWNER: confirm]` |
+| Red chilli | Can grow | Can grow |
+| Cinnamon | Can grow | Can grow `[OWNER: confirm]` |
+| Other spices | `[OWNER: list]` | `[OWNER: list]` |
+| Groundnut (Girnar 4) | Now | Can grow |
+| Kesar mango | Now (350 trees) | Can grow |
+| Chikoo | Now (250+ trees) | |
+| Pomegranate | | Can grow |
+| Patasha muskmelon | | Can grow |
+| Muskmelon, watermelon | Can grow | |
+| Avocado | Can grow | |
+| Strawberry | Can grow | |
+| Moringa (pods, leaves) | | Can grow |
+| Suran (elephant foot yam) | Can grow | |
+| Green chilli (Gauri variety) | Can grow | |
+| Bhindi (okra) | Can grow | |
+| Broccoli | Can grow | |
+| Gourds (bottle, bitter, ridge and others) | Can grow `[OWNER: list]` | |
+| Fruit powders | | Now, in bulk `[OWNER: list fruits]` |
+
+### Season sheet, for the owners to fill in
+
+One row per crop and place. The website's season calendar, the trade pages and the shop's "in season" labels are all built from this sheet.
+
+| Crop | Place | Sowing or flowering months | Harvest months | Quantity per season (kg or tonnes) | Sold as (fresh, dried, powder, pack sizes) | Ready for trade buyers? (yes/no) |
+|---|---|---|---|---|---|---|
+| Karjat 3 rice | Wada | | | | | |
+| Wada Kolam rice | Wada | | | | | |
+| Red rice | Wada | | | | | |
+| Turmeric | Wada | | | | | |
+| Groundnut | Wada | | | | | |
+| Kesar mango | Wada | | | | | |
+| Chikoo | Wada | | | | | |
+| Fruit powders | Gujarat | | | | | |
+| *(add a row for every other crop above)* | | | | | | |
+
 ## Sources
 
 - Nutrition, Indian foods: Longvah T, Ananthan R, Bhaskarachary K, Venkaiah K. Indian Food Composition Tables 2017. National Institute of Nutrition, Indian Council of Medical Research, Hyderabad. Values read from the open data copy at [ifct2017.github.io](https://ifct2017.github.io).

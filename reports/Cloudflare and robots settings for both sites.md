@@ -186,3 +186,11 @@ Notes for harileaf.org:
 - Cloudflare: [Block AI bots](https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots), [managed robots.txt](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt), [AI Crawl Control](https://developers.cloudflare.com/ai-crawl-control/features/manage-ai-crawlers/index.md), [new AI traffic options](https://blog.cloudflare.com/content-independence-day-ai-options/), [Content Signals Policy](https://blog.cloudflare.com/content-signals-policy)
 - Crawler names: [OpenAI](https://developers.openai.com/api/docs/bots), [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Perplexity](https://docs.perplexity.ai/guides/bots), [Google](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers), [Meta](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers), [Search Engine Journal list](https://www.searchenginejournal.com/ai-crawler-user-agents-list/)
 - The state of both sites: read from the live `robots.txt` files and from test requests on 30 November 2026.
+
+## Status on 1 December 2026
+
+- harileaf.org: in Cloudflare, Security, Settings, "AI Crawler and Agent access policies", Training was changed from Disallow to Allow and saved. Search and Agents were already Allow. Bot Fight Mode and AI Labyrinth are off.
+- After the change, GPTBot, ClaudeBot, PerplexityBot, CCBot, Bytespider, OAI-SearchBot and Googlebot all get the page (200) on harileaf.org. Before, five of them got 403.
+- The Cloudflare block list is gone from harileaf.org/robots.txt. It now matches haribhari.com: everything open except admin, cart, checkout and similar private paths.
+- haribhari.com was already open to all of these crawlers, with the same settings.
+- Nothing for Nishit to change here. If the site's own robots.txt is edited later, keep AI crawlers allowed.
