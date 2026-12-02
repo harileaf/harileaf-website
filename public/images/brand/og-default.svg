@@ -29,7 +29,7 @@
   <text x="600" y="420" font-family="'Manrope', 'Helvetica Neue', sans-serif" font-size="28" font-weight="400" fill="white" fill-opacity="0.8" text-anchor="middle" letter-spacing="2">AGRITECH</text>
 
   <!-- Tagline -->
-  <text x="600" y="490" font-family="'Manrope', 'Helvetica Neue', sans-serif" font-size="20" font-weight="400" fill="white" fill-opacity="0.65" text-anchor="middle">Open-field farming reimagined</text>
+  <text x="600" y="490" font-family="'Manrope', 'Helvetica Neue', sans-serif" font-size="24" font-weight="400" fill="white" fill-opacity="0.8" text-anchor="middle">Soil science, precision and natural farming at Pinjal, Wada, Maharashtra</text>
 
   <!-- URL strip at bottom -->
   <rect y="570" width="1200" height="60" fill="black" fill-opacity="0.25"/>

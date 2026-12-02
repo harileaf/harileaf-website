@@ -35,24 +35,38 @@ export async function deletePhoto(kv: KVNamespace, r2: R2Bucket, key: string): P
   await kv.put('photos:index', JSON.stringify(updated));
 }
 
+// Crops the owners confirmed as grown at Pinjal (2 December 2026). Shown until the owners save
+// their own list at /admin/produce.
 export const DEFAULT_PRODUCE: ProduceItem[] = [
-  { emoji: '🥭', name: 'Heritage Mangoes', category: 'Fruit', seasonal: true },
+  { emoji: '🌾', name: 'Rice', category: 'Grain', seasonal: false },
+  { emoji: '🌾', name: 'Red Rice', category: 'Grain', seasonal: false },
+  { emoji: '🌾', name: 'Other Rice Varieties', category: 'Grain', seasonal: false },
+  { emoji: '🌾', name: 'Millets', category: 'Grain', seasonal: false },
+  { emoji: '🌽', name: 'Corn', category: 'Grain', seasonal: false },
+  { emoji: '🫘', name: 'Dals', category: 'Pulse', seasonal: false },
+  { emoji: '🫘', name: 'Pulses', category: 'Pulse', seasonal: false },
+  { emoji: '🫘', name: 'Chavli (Cow Pea)', category: 'Pulse', seasonal: false },
+  { emoji: '🥭', name: 'Kesar Mango', category: 'Fruit', seasonal: true },
+  { emoji: '🥭', name: 'Alphonso Mango', category: 'Fruit', seasonal: true },
+  { emoji: '🥭', name: 'Payri Mango', category: 'Fruit', seasonal: true },
+  { emoji: '🥭', name: 'Langda Mango', category: 'Fruit', seasonal: true },
+  { emoji: '🥭', name: 'Rajapuri Mango', category: 'Fruit', seasonal: true },
+  { emoji: '🥭', name: 'Badami Mango', category: 'Fruit', seasonal: true },
+  { emoji: '🟤', name: 'Chikoo', category: 'Fruit', seasonal: false },
+  { emoji: '🍈', name: 'Patasha Muskmelon', category: 'Fruit', seasonal: true },
   { emoji: '🍉', name: 'Watermelon', category: 'Fruit', seasonal: true },
-  { emoji: '🍈', name: 'Chicoo', category: 'Fruit', seasonal: false },
+  { emoji: '🐉', name: 'Dragon Fruit', category: 'Fruit', seasonal: false },
   { emoji: '🍈', name: 'Papaya', category: 'Fruit', seasonal: false },
   { emoji: '🍋', name: 'Lemon', category: 'Fruit', seasonal: false },
-  { emoji: '🐉', name: 'Dragon Fruit', category: 'Fruit', seasonal: false },
   { emoji: '🫐', name: 'Black Jamun', category: 'Fruit', seasonal: true },
-  { emoji: '🍈', name: 'Muskmelon', category: 'Fruit', seasonal: true },
-  { emoji: '🍈', name: 'Laxman Fruit', category: 'Fruit', seasonal: false },
+  { emoji: '🌳', name: 'Laxman Fruit', category: 'Fruit', seasonal: false },
+  { emoji: '🌿', name: 'Methi', category: 'Vegetable', seasonal: false },
+  { emoji: '🥬', name: 'Leafy Vegetables', category: 'Vegetable', seasonal: false },
   { emoji: '🫛', name: 'Okra', category: 'Vegetable', seasonal: false },
-  { emoji: '🌿', name: 'Methi', category: 'Herb', seasonal: false },
-  { emoji: '🌱', name: 'Cilantro', category: 'Herb', seasonal: false },
-  { emoji: '🎋', name: 'Red Amaranth', category: 'Vegetable', seasonal: false },
-  { emoji: '🫘', name: 'Chavli (Cow Pea)', category: 'Vegetable', seasonal: false },
   { emoji: '🥔', name: 'Suran (Elephant Foot)', category: 'Vegetable', seasonal: false },
-  { emoji: '🌻', name: 'Marigold', category: 'Flower', seasonal: true },
+  { emoji: '🌿', name: 'Moringa', category: 'Vegetable', seasonal: false },
   { emoji: '🌹', name: 'Roses', category: 'Flower', seasonal: false },
+  { emoji: '🌻', name: 'Marigold', category: 'Flower', seasonal: true },
   { emoji: '🪷', name: 'Lilies', category: 'Flower', seasonal: true },
 ];
 
@@ -66,13 +80,13 @@ export async function putProduce(kv: KVNamespace, items: ProduceItem[]): Promise
 }
 
 export const DEFAULT_CONTENT: ContentFields = {
-  heroBadge: 'HariLeaf Farm · Fresh Produce',
-  heroLine1: 'From the earth,',
-  heroLine2: 'directly to you.',
-  heroSubtitle: '18 varieties of fruits, vegetables, herbs and flowers — grown on our farm and available for bulk orders.',
-  catalogueHeadline: 'Everything we grow',
-  photoStripHeadline: 'Growing in the open.',
-  organicPromiseHeadline: 'Grown on our farm. Sold by us, direct to you.',
+  heroBadge: 'Bulk and wholesale supply',
+  heroLine1: 'Bulk farm produce',
+  heroLine2: 'from Pinjal, Wada',
+  heroSubtitle: 'Grains, pulses, fruits, vegetables and flowers grown on our farm and supplied in bulk.',
+  catalogueHeadline: 'What we grow at Pinjal',
+  photoStripHeadline: 'Photos from the farm at Pinjal',
+  organicPromiseHeadline: 'Grown on our farm at Pinjal.',
 };
 
 export async function getContent(kv: KVNamespace): Promise<ContentFields> {

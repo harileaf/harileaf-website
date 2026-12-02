@@ -1,0 +1,57 @@
+---
+/**
+ * EnquiryForm — a form that sends its fields to the company inbox through Web3Forms.
+ * The fields go in the slot (see Field.astro). After sending, Web3Forms returns the
+ * visitor to the same page with ?success=true, and form-sent.ts shows the banner.
+ *
+ * Props:
+ *   subject     — subject line of the email the company receives
+ *   path        — address of the page the form is on, e.g. "/investors/"
+ *   submitLabel — text on the button
+ *   note        — small line under the button
+ */
+import contactJson from '../../content/contact-page.json';
+
+interface Props {
+  subject: string;
+  path: string;
+  submitLabel?: string;
+  note?: string;
+}
+
+const { subject, path, submitLabel = 'Send', note } = Astro.props;
+const back = new URL(`${path}?success=true`, Astro.site ?? 'https://harileaf.org').href;
+---
+
+<div
+  data-form-sent
+  hidden
+  class="[&[hidden]]:hidden mb-8 rounded-lg border border-primary/20 bg-primary-fixed/60 px-5 py-4"
+  role="status"
+>
+  <p class="font-bold text-on-surface">Thank you. We have your message.</p>
+  <p class="mt-0.5 text-sm text-on-surface-variant">We will reply by phone, WhatsApp or email.</p>
+</div>
+
+<form method="POST" action="https://api.web3forms.com/submit" class="space-y-6">
+  <input type="hidden" name="access_key" value={contactJson.form.web3formsKey} />
+  <input type="hidden" name="subject" value={subject} />
+  <input type="hidden" name="redirect" value={back} />
+  <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+
+  <slot />
+
+  <div>
+    <button
+      type="submit"
+      class="brand-gradient w-full rounded-full px-10 py-4 font-bold text-on-primary shadow-sm transition-opacity hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:w-auto"
+    >
+      {submitLabel}
+    </button>
+    {note && <p class="mt-3 text-xs text-on-surface-variant">{note}</p>}
+  </div>
+</form>
+
+<script>
+  import '../../scripts/form-sent';
+</script>

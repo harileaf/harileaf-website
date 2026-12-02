@@ -1,492 +1,145 @@
 ---
-// Bulk / B2B farm-produce showcase. Static: the catalogue hydrates from /api/produce (admin-editable).
-// Retail (home delivery) lives on haribhari.com.
+// Bulk and wholesale supply. The crop list is built from DEFAULT_PRODUCE and then
+// refreshed in the browser from /api/produce, which the owners edit at /admin/produce.
+// Home buyers are sent to the shop, haribhari.com.
 export const prerender = true;
-import SiteLayout from '../layouts/SiteLayout.astro';
-import FadeIn from '../components/animations/FadeIn.astro';
-import SEO from '../components/seo/SEO.astro';
-import JsonLd from '../components/seo/JsonLd.astro';
-import contactJson from '../content/contact-page.json';
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/blocks/PageHero.astro';
+import Block from '../components/blocks/Block.astro';
+import Card from '../components/blocks/Card.astro';
+import LinkButton from '../components/blocks/LinkButton.astro';
+import EnquiryForm from '../components/forms/EnquiryForm.astro';
+import Field from '../components/forms/Field.astro';
 import PhotoStrip from '../components/produce/PhotoStrip.astro';
+import { DEFAULT_PRODUCE } from '../lib/cms';
+import { groupProduce } from '../lib/produce-groups';
+import { LINES, SHOP_URL } from '../lib/facts';
 
-const web3formsKey = contactJson.form.web3formsKey;
-// One canonical for /produce and /produce/ (same form as the sitemap and navigation).
-const canonicalURL = new URL('/produce/', Astro.site ?? 'https://harileaf.org');
-const pageTitle = 'Bulk Farm Produce | HariLeaf Farm — Fruits, Vegetables & Flowers';
-const pageDesc  = 'Fruits, vegetables, herbs and flowers grown on HariLeaf Farm in Wada, Palghar. Mangoes, dragon fruit, roses and more — available in bulk for wholesale and business buyers, farm direct.';
-const RETAIL_URL = 'https://haribhari.com/produce/';
+const title = 'Bulk Farm Produce from Wada, Maharashtra | HariLeaf';
+const description =
+  'Rice, millets, pulses, mangoes, chikoo, melons, vegetables and flowers grown at Pinjal, Wada, Maharashtra. Bulk and wholesale enquiries welcome.';
 
-const mangoVarieties = ['Alphonso', 'Kesar Gir', 'Payri', 'Langda', 'Rajapuri', 'Badami'];
+const groups = groupProduce(DEFAULT_PRODUCE);
 ---
 
-<style>
-  @keyframes pulse-dot {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50%       { opacity: 0.5; transform: scale(1.4); }
-  }
-  .organic-dot {
-    animation: pulse-dot 2.5s ease-in-out infinite;
-  }
-  .bento-card {
-    transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
-                transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .bento-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 32px rgba(0,0,0,0.3), 0 0 0 1px rgba(25,106,94,0.12);
-  }
-  .mango-pill:hover {
-    background: rgba(255,170,50,0.2);
-    border-color: rgba(255,170,50,0.35);
-  }
-  .item-chip {
-    transition: background-color 150ms, border-color 150ms, color 150ms;
-    cursor: pointer;
-  }
-  .item-chip:has(input:checked) {
-    background-color: rgba(25, 106, 94, 0.09);
-    border-color: rgba(25, 106, 94, 0.35);
-    color: #196a5e;
-  }
-</style>
+<PageLayout {title} {description} path="/produce/" crumb="Bulk Supply">
+  <PageHero
+    label="Bulk and wholesale supply"
+    title="Bulk farm produce from Pinjal, Wada"
+    intro="We grow grains, pulses, fruits, vegetables and flowers on our farm at Pinjal village, Wada, Maharashtra, and supply them in bulk to wholesale buyers, shops and processors."
+  >
+    <LinkButton href="#bulk-request">Send a bulk enquiry</LinkButton>
+    <LinkButton href={SHOP_URL} variant="secondary">Buying for your home? Shop at HariBhari</LinkButton>
+  </PageHero>
 
-<SiteLayout title={pageTitle} description={pageDesc}>
-
-  <slot name="head" slot="head">
-    <SEO title={pageTitle} description={pageDesc} canonicalUrl={canonicalURL} />
-    <JsonLd
-      type="BreadcrumbList"
-      data={{
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', canonicalURL).href },
-          { '@type': 'ListItem', position: 2, name: 'Bulk produce', item: canonicalURL.href },
-        ],
-      }}
-    />
-  </slot>
-
-  <!-- ══════════════════════════════════════════════════════
-       HERO — dark earthy gradient
-       ══════════════════════════════════════════════════════ -->
-  <section class="relative overflow-hidden" style="background: linear-gradient(135deg, #0e1a0e 0%, #1a2a1a 100%); min-height: 380px; display: flex; align-items: center; padding-top: 5rem;">
-
-    <!-- Colour blobs (CSS only, no images) -->
-    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-      <div style="position:absolute;top:0;right:0;width:40%;height:100%;background:radial-gradient(ellipse at 90% 30%, rgba(255,160,30,0.15) 0%, transparent 55%);"></div>
-      <div style="position:absolute;bottom:0;left:0;width:40%;height:100%;background:radial-gradient(ellipse at 10% 80%, rgba(127,200,186,0.12) 0%, transparent 50%);"></div>
-    </div>
-
-    <!-- Decorative mango watermark -->
-    <div class="absolute right-8 top-1/2 -translate-y-1/2 text-[8rem] opacity-[0.14] select-none pointer-events-none" aria-hidden="true">🥭</div>
-
-    <div class="relative z-10 max-w-7xl mx-auto px-6 w-full">
-      <FadeIn>
-        <span class="text-xs uppercase tracking-widest font-bold" style="color: rgba(159,177,125,0.9);">
-          HariLeaf Farm · Fresh Produce
-        </span>
-      </FadeIn>
-      <FadeIn delay={100}>
-        <h1 class="text-5xl md:text-6xl font-extrabold tracking-tighter leading-[1.1] mt-4 text-white">
-          From the earth,<br />
-          <span class="text-brand-gradient">directly to you.</span>
-        </h1>
-      </FadeIn>
-      <FadeIn delay={200}>
-        <p class="mt-5 text-lg max-w-xl leading-relaxed" style="color: rgba(255,255,255,0.55);">
-          18 varieties of fruits, vegetables, herbs and flowers — grown on our farm and available for bulk orders.
-        </p>
-      </FadeIn>
-      <FadeIn delay={300}>
-        <div class="mt-7 flex flex-wrap gap-3">
-          {[
-            { icon: '🌱', label: 'Grown on Our Farm' },
-            { icon: '🚜', label: 'Farm Direct' },
-            { icon: '📦', label: 'Bulk Available' },
-            { icon: '🙌', label: 'Hand Picked' },
-          ].map(b => (
-            <span
-              class="text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full"
-              style="background: rgba(255,255,255,0.08); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.75);"
-            >
-              {b.icon} {b.label}
-            </span>
-          ))}
+  <Block tint label="Our crops" title="What we grow at Pinjal">
+    <div id="produce-groups" class="grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {groups.map((g) => (
+        <div class="rounded-xl border border-outline-variant/20 bg-surface-container-lowest p-7">
+          <h3 class="text-xl font-bold text-on-surface">{g.group}</h3>
+          <ul class="mt-4 space-y-2 text-on-surface-variant">
+            {g.items.map((item) => (
+              <li class="flex items-baseline justify-between gap-3">
+                <span>{item.name}</span>
+                {item.seasonal && <span class="whitespace-nowrap text-xs font-bold uppercase tracking-wider text-secondary">Seasonal</span>}
+              </li>
+            ))}
+          </ul>
         </div>
-      </FadeIn>
+      ))}
     </div>
-  </section>
+    <p class="mt-6 max-w-3xl text-on-surface-variant leading-relaxed">
+      "Seasonal" marks a crop that is available only for part of the year. Ask us what is ready now.
+    </p>
+  </Block>
 
-  <!-- ══════════════════════════════════════════════════════
-       BENTO CATALOGUE — dark section
-       ══════════════════════════════════════════════════════ -->
-  <section style="background: #0c110c;" class="py-16 px-6">
-    <div class="max-w-7xl mx-auto">
-
-      <FadeIn>
-        <p class="text-xs uppercase tracking-widest font-bold mb-2" style="color: rgba(159,177,125,0.7);">Our Produce</p>
-        <h2 class="text-3xl font-extrabold tracking-tight mb-10" style="color: #f0f0ee;">Everything we grow</h2>
-      </FadeIn>
-
-      <div class="grid grid-cols-12 gap-2" id="bento-grid">
-
-        <!-- ── Mango hero cell (col-span-7) ── -->
-        <FadeIn class="col-span-12 md:col-span-7">
-          <div
-            class="bento-card relative overflow-hidden rounded-xl p-6 flex flex-col justify-end border"
-            style="min-height:210px; background:linear-gradient(145deg,#1e1208 0%,#0e1a0e 100%); border-color:rgba(255,160,30,0.12);"
-          >
-            <!-- Amber radial glow -->
-            <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 88% 20%, rgba(255,160,30,0.22) 0%, transparent 55%);" aria-hidden="true"></div>
-            <!-- Watermark emoji -->
-            <div class="absolute top-4 right-5 text-[5rem] opacity-50 select-none pointer-events-none" aria-hidden="true">🥭</div>
-
-            <div class="relative z-10">
-              <p class="text-xs font-bold uppercase tracking-wider mb-1" style="color:rgba(255,180,80,0.85);"><span aria-hidden="true">⭐</span> Featured · 6 Varieties</p>
-              <h3 class="text-xl font-extrabold tracking-tight mb-3" style="color:#fff;">Heritage Mangoes</h3>
-              <div class="flex flex-wrap gap-1.5">
-                {mangoVarieties.map(v => (
-                  <span
-                    class="mango-pill text-xs font-semibold px-2.5 py-1 rounded-full transition-colors"
-                    style="background:rgba(255,255,255,0.1);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.88);"
-                  >
-                    {v}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </FadeIn>
-
-        <!-- ── Watermelon (col-span-5, tall) ── -->
-        <FadeIn delay={60} class="col-span-12 md:col-span-5">
-          <div
-            class="bento-card relative overflow-hidden rounded-xl p-5 flex flex-col justify-between border"
-            style="min-height:210px; background:radial-gradient(ellipse at 75% 15%, rgba(220,50,50,0.12), transparent 55%), rgba(255,255,255,0.04); border-color:rgba(255,255,255,0.07);"
-          >
-            <div class="organic-dot absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full" style="background:#9fb17d;box-shadow:0 0 6px rgba(159,177,125,0.6);" aria-hidden="true"></div>
-            <div class="text-4xl" aria-hidden="true">🍉</div>
-            <div>
-              <p class="text-sm font-bold" style="color:#f0f0ee;">Watermelon</p>
-              <p class="text-xs mt-0.5" style="color:rgba(240,240,238,0.38);">Fruit · Seasonal</p>
-            </div>
-          </div>
-        </FadeIn>
-
-        <!-- ── Row 2: Chicoo, Papaya, Lemon, Dragon Fruit ── -->
-        {[
-          { emoji: '🍈', name: 'Chicoo',       sub: 'Fruit',         delay: 0   },
-          { emoji: '🍈', name: 'Papaya',       sub: 'Fruit',         delay: 60  },
-          { emoji: '🍋', name: 'Lemon',        sub: 'Fruit',         delay: 120 },
-          { emoji: '🐉', name: 'Dragon Fruit', sub: 'Fruit · Exotic', delay: 180 },
-        ].map(item => (
-          <FadeIn delay={item.delay} class="col-span-6 md:col-span-3">
-            <div
-              class="bento-card relative overflow-hidden rounded-xl p-4 flex flex-col justify-between border"
-              style="min-height:110px; background:rgba(255,255,255,0.04); border-color:rgba(255,255,255,0.07);"
-            >
-              <div class="organic-dot absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full" style="background:#9fb17d;box-shadow:0 0 6px rgba(159,177,125,0.6);" aria-hidden="true"></div>
-              <div class="text-3xl" aria-hidden="true">{item.emoji}</div>
-              <div>
-                <p class="text-sm font-bold" style="color:#f0f0ee;">{item.name}</p>
-                <p class="text-xs mt-0.5" style="color:rgba(240,240,238,0.38);">{item.sub}</p>
-              </div>
-            </div>
-          </FadeIn>
-        ))}
-
-        <!-- ── Row 3: Black Jamun, Muskmelon, Laxman Fruit ── -->
-        {[
-          { emoji: '🫐', name: 'Black Jamun',  sub: 'Fruit · Seasonal', delay: 0   },
-          { emoji: '🍈', name: 'Muskmelon',    sub: 'Fruit · Seasonal', delay: 60  },
-          { emoji: '🍈', name: 'Laxman Fruit', sub: 'Fruit · Rare',      delay: 120 },
-        ].map(item => (
-          <FadeIn delay={item.delay} class="col-span-12 md:col-span-4">
-            <div
-              class="bento-card relative overflow-hidden rounded-xl p-4 flex flex-col justify-between border"
-              style="min-height:110px; background:rgba(255,255,255,0.04); border-color:rgba(255,255,255,0.07);"
-            >
-              <div class="organic-dot absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full" style="background:#9fb17d;box-shadow:0 0 6px rgba(159,177,125,0.6);" aria-hidden="true"></div>
-              <div class="text-3xl" aria-hidden="true">{item.emoji}</div>
-              <div>
-                <p class="text-sm font-bold" style="color:#f0f0ee;">{item.name}</p>
-                <p class="text-xs mt-0.5" style="color:rgba(240,240,238,0.38);">{item.sub}</p>
-              </div>
-            </div>
-          </FadeIn>
-        ))}
-
-        <!-- ── Vegetables & Herbs wide card (col-span-7) ── -->
-        <FadeIn class="col-span-12 md:col-span-7">
-          <div
-            class="rounded-xl p-5 flex flex-col gap-2 border"
-            style="background:linear-gradient(135deg,rgba(46,58,46,0.55),rgba(25,26,25,0.65)); border-color:rgba(159,177,125,0.15); min-height:90px;"
-          >
-            <p class="text-xs font-bold uppercase tracking-wider" style="color:rgba(159,177,125,0.75);"><span aria-hidden="true">🌿</span> Vegetables &amp; Herbs</p>
-            <p class="text-sm font-semibold leading-relaxed" style="color:rgba(240,240,238,0.65);">
-              Okra · Methi · Cilantro · Red Amaranth · Cow Pea (Chavli) · Elephant Foot (Suran)
-            </p>
-          </div>
-        </FadeIn>
-
-        <!-- ── Roses (col-span-3) ── -->
-        <FadeIn delay={60} class="col-span-6 md:col-span-3">
-          <div
-            class="bento-card relative overflow-hidden rounded-xl p-4 flex flex-col justify-between border"
-            style="min-height:90px; background:radial-gradient(ellipse at 75% 15%, rgba(255,140,180,0.1), transparent 55%), rgba(255,255,255,0.04); border-color:rgba(255,255,255,0.07);"
-          >
-            <div class="organic-dot absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full" style="background:#ccb7a4;box-shadow:0 0 6px rgba(204,183,164,0.5);" aria-hidden="true"></div>
-            <div class="text-3xl" aria-hidden="true">🌹</div>
-            <div>
-              <p class="text-sm font-bold" style="color:#f0f0ee;">Roses</p>
-              <p class="text-xs mt-0.5" style="color:rgba(240,240,238,0.38);">Flower · Fragrant</p>
-            </div>
-          </div>
-        </FadeIn>
-
-        <!-- ── Marigold (col-span-2) ── -->
-        <FadeIn delay={120} class="col-span-6 md:col-span-2">
-          <div
-            class="bento-card relative overflow-hidden rounded-xl p-4 flex flex-col justify-between border"
-            style="min-height:90px; background:radial-gradient(ellipse at 75% 15%, rgba(255,200,50,0.1), transparent 55%), rgba(255,255,255,0.04); border-color:rgba(255,255,255,0.07);"
-          >
-            <div class="organic-dot absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full" style="background:#ccb7a4;box-shadow:0 0 6px rgba(204,183,164,0.5);" aria-hidden="true"></div>
-            <div class="text-3xl" aria-hidden="true">🌻</div>
-            <div>
-              <p class="text-sm font-bold" style="color:#f0f0ee;">Marigold</p>
-              <p class="text-xs mt-0.5" style="color:rgba(240,240,238,0.38);">Flower</p>
-            </div>
-          </div>
-        </FadeIn>
-
-        <!-- ── Lilies — full-width horizontal row ── -->
-        <FadeIn class="col-span-12">
-          <div
-            class="bento-card relative overflow-hidden rounded-xl px-5 py-4 flex items-center gap-4 border"
-            style="background:radial-gradient(ellipse at 92% 50%, rgba(200,160,220,0.08), transparent 50%), rgba(255,255,255,0.04); border-color:rgba(255,255,255,0.07);"
-          >
-            <div class="organic-dot w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:#ccb7a4;box-shadow:0 0 6px rgba(204,183,164,0.5);" aria-hidden="true"></div>
-            <span class="text-3xl" aria-hidden="true">🪷</span>
-            <div>
-              <p class="text-sm font-bold" style="color:#f0f0ee;">Lilies</p>
-              <p class="text-xs mt-0.5" style="color:rgba(240,240,238,0.38);">Flower · Elegant · Seasonal</p>
-            </div>
-            <p class="ml-auto text-xs" style="color:rgba(240,240,238,0.25);">Flower</p>
-          </div>
-        </FadeIn>
-
-        <!-- ── Bento inline CTA strip ── -->
-        <FadeIn class="col-span-12">
-          <div
-            class="rounded-xl px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border"
-            style="background:linear-gradient(135deg,rgba(25,106,94,0.25),rgba(84,100,55,0.15)); border-color:rgba(127,200,186,0.18);"
-          >
-            <div>
-              <p class="text-xs font-bold uppercase tracking-wider mb-1" style="color:#9fb17d;">Grown on our farm · Farm direct · Bulk orders welcome</p>
-              <p class="text-base font-bold" style="color:#f0f0ee;">Interested in placing a bulk order?</p>
-              <p class="text-xs mt-1" style="color:rgba(240,240,238,0.5);">Buying for your home? <a href={RETAIL_URL} class="underline underline-offset-2 hover:text-white">Visit haribhari.com →</a></p>
-            </div>
-            <a
-              href="#bulk-request"
-              class="brand-gradient text-on-primary text-sm font-bold px-6 py-2.5 rounded-full whitespace-nowrap hover:opacity-90 active:scale-[0.98] transition-opacity"
-              style="box-shadow:0 4px 14px rgba(127,200,186,0.28);"
-            >
-              Request Produce ↓
-            </a>
-          </div>
-        </FadeIn>
-
-      </div>
+  <Block label="Buyers" title="Who we supply">
+    <div class="grid gap-6 md:grid-cols-3">
+      <Card title="Wholesale buyers in India">
+        <p>Traders, shops, processors and caterers. Tell us the crop, the quantity and your city.</p>
+      </Card>
+      <Card title="Organised retail">
+        <p>{LINES.buyers}</p>
+      </Card>
+      <Card title="Export" status="planned">
+        <p>We plan to export fruits, vegetables, grains and processed food in bulk. If you buy for export, write to us with the crop and the quantity.</p>
+      </Card>
     </div>
-  </section>
+    <p class="mt-8 max-w-3xl text-on-surface-variant leading-relaxed">
+      {LINES.organic} {LINES.pgs} {LINES.labReports}
+    </p>
+  </Block>
 
+  <PhotoStrip headline="Photos from the farm at Pinjal" />
 
-<PhotoStrip />
-
-<!-- ══════════════════════════════════════════════════════
-     EXPRESS INTEREST FORM — light section
-     ══════════════════════════════════════════════════════ -->
-<section id="bulk-request" class="bg-surface py-24 px-6">
-  <div class="max-w-7xl mx-auto">
-    <div class="max-w-xl">
-
-      <FadeIn>
-        <span class="text-xs uppercase tracking-widest text-secondary font-bold">Bulk Orders</span>
-        <h2 class="text-4xl font-extrabold tracking-tight mt-3 mb-3">Express your interest</h2>
-        <p class="text-on-surface-variant leading-relaxed mb-8">
-          Tell us what you're looking for and we'll get back to you on WhatsApp. All produce is farm-direct and available in bulk.
-        </p>
-      </FadeIn>
-
-      <!-- Success banner -->
-      <div data-form-sent hidden class="[&[hidden]]:hidden mb-8 flex items-start gap-4 bg-primary-fixed/60 border border-primary/20 rounded-lg px-5 py-4">
-        <span class="material-symbols-outlined text-primary mt-0.5" style="font-variation-settings:'FILL' 1">check_circle</span>
-        <div>
-          <p class="font-bold text-on-surface">Thanks! We'll reach out within 24 hours.</p>
-          <p class="text-on-surface-variant text-sm mt-0.5">We'll contact you on WhatsApp or by email shortly.</p>
-        </div>
+  <Block id="bulk-request" tint label="Bulk enquiry" title="Tell us what you need" narrow>
+    <EnquiryForm
+      subject="Bulk produce enquiry — harileaf.org"
+      path="/produce/"
+      submitLabel="Send enquiry"
+      note="An enquiry is a request for a quote. An order exists only when we confirm it in writing."
+    >
+      <div class="grid gap-6 sm:grid-cols-2">
+        <Field name="name" label="Your name" required autocomplete="name" />
+        <Field name="contact" label="WhatsApp number or email" required />
+        <Field name="business" label="Business name" autocomplete="organization" />
+        <Field name="city" label="City" required />
       </div>
-
-      <FadeIn delay={100}>
-        <form
-          method="POST"
-          action="https://api.web3forms.com/submit"
-          class="space-y-6"
-        >
-          <input type="hidden" name="access_key" value={web3formsKey} />
-          <input type="hidden" name="subject" value="Bulk Produce Request — HariLeaf Farm" />
-          <input type="hidden" name="redirect" value={`${String(canonicalURL)}?success=true`} />
-          <input type="checkbox" name="botcheck" class="hidden" style="display:none" />
-
-          <!-- Name + Contact row -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="space-y-2">
-              <label for="pr-name" class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant">
-                Your Name
-              </label>
-              <input
-                id="pr-name"
-                name="name"
-                type="text"
-                required
-                placeholder="Ravi Mehta"
-                autocomplete="name"
-                class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary/40 focus:border-primary focus:outline-none text-on-surface transition-all placeholder:text-outline/40"
-              />
-            </div>
-            <div class="space-y-2">
-              <label for="pr-contact" class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant">
-                WhatsApp or Email
-              </label>
-              <input
-                id="pr-contact"
-                name="contact"
-                type="text"
-                required
-                placeholder="+91 98765 43210"
-                autocomplete="on"
-                class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary/40 focus:border-primary focus:outline-none text-on-surface transition-all placeholder:text-outline/40"
-              />
-            </div>
-          </div>
-
-          <!-- Produce chips -->
-          <div class="space-y-3">
-            <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">I'm interested in…</p>
-            <div class="flex flex-wrap gap-2">
-              {[
-                { emoji: '🥭', label: 'Mangoes' },
-                { emoji: '🍉', label: 'Watermelon' },
-                { emoji: '🍈', label: 'Chicoo' },
-                { emoji: '🍈', label: 'Papaya' },
-                { emoji: '🍋', label: 'Lemon' },
-                { emoji: '🫐', label: 'Black Jamun' },
-                { emoji: '🐉', label: 'Dragon Fruit' },
-                { emoji: '🍈', label: 'Muskmelon' },
-                { emoji: '🍈', label: 'Laxman Fruit' },
-                { emoji: '🫛', label: 'Okra' },
-                { emoji: '🌿', label: 'Methi' },
-                { emoji: '🌱', label: 'Cilantro' },
-                { emoji: '🎋', label: 'Red Amaranth' },
-                { emoji: '🫘', label: 'Chavli (Cow Pea)' },
-                { emoji: '🥔', label: 'Suran (Elephant Foot)' },
-                { emoji: '🌻', label: 'Marigold' },
-                { emoji: '🌹', label: 'Roses' },
-                { emoji: '🪷', label: 'Lilies' },
-              ].map(item => (
-                <label class="item-chip bg-surface-container-lowest border border-outline-variant/25 rounded-full px-3.5 py-2 text-sm font-semibold text-on-surface-variant select-none">
-                  <input type="checkbox" name="items" value={item.label} class="sr-only" />
-                  <span aria-hidden="true">{item.emoji}</span> {item.label}
-                </label>
-              ))}
-            </div>
-          </div>
-
-          <!-- Submit -->
-          <div>
-            <button
-              type="submit"
-              class="brand-gradient text-on-primary w-full sm:w-auto px-10 py-4 rounded-full font-bold shadow-sm hover:opacity-90 transition-opacity active:scale-[0.98]"
-            >
-              I'm Interested →
-            </button>
-            <p class="text-xs text-on-surface-variant mt-3">We'll reach out on WhatsApp within 24 hours.</p>
-          </div>
-        </form>
-      </FadeIn>
-
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════════════════════════════
-     FARM PROMISE BANNER
-     ══════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden py-14 px-6" style="background:#2e3a2e;">
-  <!-- Decorative eco icon -->
-  <div class="absolute right-6 top-1/2 -translate-y-1/2 text-[10rem] opacity-[0.07] select-none pointer-events-none" aria-hidden="true">🌱</div>
-
-  <div class="relative z-10 max-w-7xl mx-auto">
-    <FadeIn>
-      <p class="text-xs uppercase tracking-widest font-bold mb-2" style="color:rgba(159,177,125,0.7);">Our promise</p>
-      <h2 class="text-3xl font-extrabold tracking-tight mb-5" style="color:#f0f0ee;">
-        Grown on our farm.<br />Sold by us, direct to you.
-      </h2>
-      <div class="flex flex-wrap gap-2">
-        {['Farm Direct', 'Hand Picked', 'Bulk Orders', 'Batch-dated Packs'].map(b => (
-          <span
-            class="text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full"
-            style="background:rgba(159,177,125,0.12); border:1px solid rgba(159,177,125,0.22); color:rgba(159,177,125,0.9);"
-          >
-            {b}
-          </span>
-        ))}
-      </div>
-    </FadeIn>
-  </div>
-</section>
+      <Field name="crops_and_quantity" label="Crops and quantity" type="textarea" required rows={4} placeholder="For example: Kesar mango, 500 kg, every week in May" />
+    </EnquiryForm>
+    <p class="mt-8 text-on-surface-variant">
+      Buying for your home? <a href={SHOP_URL} rel="noopener" class="font-bold text-primary underline-offset-4 hover:underline">Shop at haribhari.com →</a>
+    </p>
+  </Block>
+</PageLayout>
 
 <script>
   import { onEveryPage } from '../scripts/page-load';
-  import '../scripts/form-sent';
+  import { groupProduce } from '../lib/produce-groups';
+  import type { ProduceItem } from '../lib/cms-types';
 
-  async function hydrateBento() {
-    const res = await fetch('/api/produce');
-    if (!res.ok) return;
-    const items: Array<{ emoji: string; name: string; category: string; seasonal: boolean }> =
-      await res.json();
-    if (!items.length) return;
+  /** Show the owners' current catalogue (edited at /admin/produce) in place of the built-in list. */
+  async function refreshProduce() {
+    const holder = document.getElementById('produce-groups');
+    if (!holder) return;
+    let items: ProduceItem[];
+    try {
+      const res = await fetch('/api/produce');
+      if (!res.ok) return;
+      items = await res.json();
+    } catch {
+      return;
+    }
+    if (!Array.isArray(items) || !items.length) return;
 
-    const contentRes = await fetch('/api/content');
-    const content = contentRes.ok ? await contentRes.json() : {};
-
-    const grid = document.getElementById('bento-grid');
-    if (!grid) return;
-
-    const staticCount = grid.querySelectorAll('.bento-card').length;
-    if (staticCount === items.length) return;
-
-    grid.innerHTML = items
-      .map(
-        (item) => `
-      <div class="col-span-6 md:col-span-3">
-        <div class="bento-card relative overflow-hidden rounded-xl p-4 flex flex-col justify-between border"
-             style="min-height:110px; background:rgba(255,255,255,0.04); border-color:rgba(255,255,255,0.07);">
-          <div class="organic-dot absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full"
-               style="background:#9fb17d;box-shadow:0 0 6px rgba(159,177,125,0.6);" aria-hidden="true"></div>
-          <div class="text-3xl" aria-hidden="true">${item.emoji}</div>
-          <div>
-            <p class="text-sm font-bold" style="color:#f0f0ee;">${item.name}</p>
-            <p class="text-xs mt-0.5" style="color:rgba(240,240,238,0.38);">${item.category}${item.seasonal ? ' · Seasonal' : ''}</p>
-          </div>
-        </div>
-      </div>`
-      )
-      .join('');
+    holder.replaceChildren(
+      ...groupProduce(items).map((g) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl border border-outline-variant/20 bg-surface-container-lowest p-7';
+        const h = document.createElement('h3');
+        h.className = 'text-xl font-bold text-on-surface';
+        h.textContent = g.group;
+        const ul = document.createElement('ul');
+        ul.className = 'mt-4 space-y-2 text-on-surface-variant';
+        for (const item of g.items) {
+          const li = document.createElement('li');
+          li.className = 'flex items-baseline justify-between gap-3';
+          const name = document.createElement('span');
+          name.textContent = item.name;
+          li.append(name);
+          if (item.seasonal) {
+            const tag = document.createElement('span');
+            tag.className = 'whitespace-nowrap text-xs font-bold uppercase tracking-wider text-secondary';
+            tag.textContent = 'Seasonal';
+            li.append(tag);
+          }
+          ul.append(li);
+        }
+        card.append(h, ul);
+        return card;
+      }),
+    );
   }
 
-  onEveryPage(() => void hydrateBento());
+  onEveryPage(() => void refreshProduce());
 </script>
-
-</SiteLayout>

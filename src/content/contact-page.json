@@ -1,29 +1,31 @@
 {
   "hero": {
-    "label": "CONTACT US",
-    "headline": "Connect with the",
-    "headlineGradient": "future",
-    "headlineEnd": "of agritech.",
-    "mobileHeadline": "Let's Grow Together.",
-    "subheadline": "Have questions about our technology or sustainability reports? Our specialists are ready to help you grow."
+    "label": "Contact",
+    "headline": "Contact us",
+    "headlineGradient": "",
+    "headlineEnd": "",
+    "mobileHeadline": "Contact us",
+    "subheadline": "Write to us about investment, bulk supply, natural farming for your land, or a visit to the farm. Tell us who you are and what you need, and the right person will reply."
   },
   "form": {
-    "heading": "Send a Message",
+    "heading": "Send a message",
     "web3formsKey": "dd268b51-d34b-4803-acbf-caed7a5e8493",
     "turnstileSiteKey": "0x4AAAAAADU8m6kmOQW360PX",
     "subjects": [
-      "General Inquiry",
-      "Partnership Opportunities",
-      "Technical Support",
-      "Media & Press"
+      "Investor",
+      "Bulk buyer",
+      "Land owner (natural farming)",
+      "Farm visit",
+      "Media",
+      "Other"
     ]
   },
   "contactInfo": {
-    "heading": "Reach Us Directly",
+    "heading": "Reach us directly",
     "location": {
-      "title": "Main Laboratory",
-      "line1": "Borivali",
-      "line2": "Mumbai"
+      "title": "Main office and distribution point",
+      "line1": "Borivali, Mumbai",
+      "line2": "Maharashtra, India"
     },
     "email": {
       "title": "Email",
@@ -33,21 +35,15 @@
       ]
     },
     "whatsapp": {
-      "title": "WhatsApp",
+      "title": "Phone and WhatsApp",
       "number": "+91 9820966177",
-      "note": "Instant chat support available",
-      "link": "https://wa.me/9820966177"
+      "note": "Call or send a message.",
+      "link": "https://wa.me/919820966177"
     }
   },
-  "sustainabilityBanner": {
-    "headline": "Committed to Zero-Waste Communication.",
-    "body": "Every interaction with our team is documented in our carbon-neutral cloud system, ensuring our digital footprint remains as small as our soil one.",
-    "buttonLabel": "Download Report",
-    "buttonUrl": "/sustainability-report"
-  },
   "seo": {
-    "metaTitle": "Contact HariLeaf Agritech | Partnerships, Farm Deployments & Investor Inquiries",
-    "metaDescription": "Get in touch with HariLeaf Agritech. Reach out for farm technology deployments, partnership opportunities, investor relations, or media inquiries. Based in Mumbai, India.",
+    "metaTitle": "Contact HariLeaf | Investors, Bulk Buyers, Land Owners",
+    "metaDescription": "Contact Harileaf Agri Tech LLP about investment, bulk supply or natural farming for your land. Office in Borivali, Mumbai. Farm at Pinjal, Wada.",
     "noIndex": false
   }
 }

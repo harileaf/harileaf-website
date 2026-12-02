@@ -1,0 +1,244 @@
+---
+// Text agreed with the owners: reports/HariLeaf natural farming page content.md
+export const prerender = true;
+import PageLayout from '../layouts/PageLayout.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
+import PageHero from '../components/blocks/PageHero.astro';
+import Block from '../components/blocks/Block.astro';
+import Card from '../components/blocks/Card.astro';
+import LinkButton from '../components/blocks/LinkButton.astro';
+import EnquiryForm from '../components/forms/EnquiryForm.astro';
+import Field from '../components/forms/Field.astro';
+import { SHOP_URL } from '../lib/facts';
+
+const title = 'Natural Farming and Farm Care for Land Owners | HariLeaf';
+const description =
+  'Own farm land in Maharashtra or Gujarat but live in the city? HariLeaf looks after it with natural farming, at low input cost. From 3 acres.';
+
+const problems = [
+  'The land has not been cultivated for years, or only a small part is used.',
+  'You pay every year for a caretaker, fencing and repairs, and the farm gives little back.',
+  'Old mango, chikoo or coconut trees are not pruned or fed. The fruit is sold cheaply or lost.',
+  'You cannot check what work is done or where the money goes.',
+  'You do not want to sell or lease out family land.',
+  'Your family buys all its food from the market.',
+];
+
+const practices = [
+  { name: 'Beejamrit', text: 'Treatment of seeds and seedlings before planting.' },
+  { name: 'Jeevamrit', text: 'A fermented liquid that adds microbes to the soil. The microbes make soil nutrients available to plants.' },
+  { name: 'Mulching', text: 'The soil stays covered with crop waste or cover crops. This holds moisture, reduces weeds and feeds the soil.' },
+  { name: 'Whapasa', text: 'Less water, given at the right time, so the soil holds both air and moisture.' },
+];
+
+const suits = [
+  { title: 'Low yearly input cost', text: 'The farm makes most of its inputs. Labour, water and a cow are still needed.' },
+  { title: 'Less daily work', text: 'Fruit trees need less attention than seasonal vegetable crops.' },
+  { title: 'Less watering and weeding', text: 'Mulch holds water in the soil and keeps weeds down.' },
+  { title: 'Better soil every year', text: 'Idle land is a good start, because it has had no chemicals for years.' },
+  { title: 'Income at different times', text: 'Several crops grow together, so the harvests come at different times of the year.' },
+];
+
+const steps = [
+  { name: 'Farm visit', text: 'We study the soil, water, existing trees, fencing and local labour.' },
+  { name: 'Farm plan', text: 'Crops, layout, water plan, yearly budget and work calendar. Work starts after you approve.' },
+  { name: 'Set-up', text: 'Soil preparation, mulching, a Jeevamrit unit, planting, and pruning of old trees.' },
+  { name: 'Regular care', text: 'Our team, or your caretaker trained by us, follows the calendar.' },
+  { name: 'Monthly report', text: 'Photos and a short report on WhatsApp every month, with money spent and produce harvested.' },
+  { name: 'Harvest', text: 'First for your family. The surplus is sold through our brand HariBhari and to our bulk buyers.' },
+];
+
+const years = [
+  { period: 'Year 1', work: 'Soil building, water and fence repair, planting, care of old trees', gives: 'Vegetables and pulses for the family; fruit from existing trees' },
+  { period: 'Years 2 to 3', work: 'Young trees grow; short crops between the rows', gives: 'Early fruit such as papaya, banana, guava and lemon; income covers part of the upkeep' },
+  { period: 'Year 4 onward', work: 'Main fruit trees start to bear', gives: 'Mango, chikoo and similar fruit; the aim is income above upkeep' },
+];
+
+const why = [
+  'We farm 45 acres at Pinjal village, Wada, Maharashtra.',
+  'Two of our fruit orchards are already under natural farming, and we are moving the others to it.',
+  'We test soil and plan nutrients crop by crop.',
+  'We sell farm produce to homes under our brand HariBhari and to bulk buyers.',
+  'You can visit our farm before you decide.',
+  'We share details of our natural farming team on request.',
+];
+
+const faqs = [
+  { q: 'Will I lose any right over my land?', a: 'No. The land stays in your name. Your lawyer can check the agreement before you sign.' },
+  { q: 'Is the input cost zero?', a: 'No. It is low, not zero.' },
+  { q: 'Can my caretaker stay?', a: 'Yes. We train the caretaker and check the work.' },
+  { q: 'How much land is needed?', a: 'We take up farms of 3 acres or more.' },
+  { q: 'Which areas do you cover?', a: 'Mainly Maharashtra and Gujarat. We can take up farms in other states if the location makes it workable.' },
+];
+---
+
+<PageLayout {title} {description} path="/natural-farming/" crumb="Natural Farming">
+  <JsonLd
+    slot="head"
+    type="FAQPage"
+    data={{
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    }}
+  />
+
+  <PageHero
+    label="Natural farming consultancy and farm care"
+    title="Natural farming and farm care for land owners who live in the city"
+    intro="You own farm land in your village. You live and work in a city. Your children work in companies or live abroad. Nobody can visit the farm often, so the land stays idle."
+  >
+    <LinkButton href="#your-land">Tell us about your land</LinkButton>
+    <LinkButton href="#how-we-work" variant="secondary">How we work with you</LinkButton>
+  </PageHero>
+
+  <section class="px-6 pb-16">
+    <div class="mx-auto max-w-7xl">
+      <p class="max-w-3xl text-lg md:text-xl text-on-surface leading-relaxed">
+        Harileaf Agri Tech LLP looks after such farms with natural farming. Our aim is a farm that first pays for its own upkeep and later earns a surplus.
+      </p>
+    </div>
+  </section>
+
+  <Block tint label="The problem" title="Does this describe your farm?">
+    <ul class="grid gap-4 md:grid-cols-2">
+      {problems.map((p) => (
+        <li class="flex gap-3 rounded-xl border border-outline-variant/20 bg-surface-container-lowest p-5 text-on-surface-variant leading-relaxed">
+          <span class="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
+          <span>{p}</span>
+        </li>
+      ))}
+    </ul>
+  </Block>
+
+  <Block label="The method" title="What is natural farming?">
+    <p class="max-w-3xl text-lg text-on-surface-variant leading-relaxed">
+      Natural farming grows crops without chemical fertilisers and chemical pesticides. The farm makes its own inputs from desi cow dung and urine, jaggery, pulse flour, crop waste and local leaves.
+    </p>
+    <ol class="mt-8 grid gap-6 md:grid-cols-2">
+      {practices.map((p, i) => (
+        <li class="rounded-xl border border-outline-variant/20 bg-surface-container-lowest p-7">
+          <p class="text-sm font-bold text-secondary">{i + 1}</p>
+          <h3 class="mt-1 text-xl font-bold text-on-surface">{p.name}</h3>
+          <p class="mt-3 text-on-surface-variant leading-relaxed">{p.text}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-8 max-w-3xl text-on-surface-variant leading-relaxed">
+      Pests are managed with mixed crops and sprays made from neem and other local leaves.
+    </p>
+  </Block>
+
+  <Block tint label="Why it fits" title="Why it suits an owner who lives far away">
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {suits.map((s) => (
+        <Card title={s.title}>
+          <p>{s.text}</p>
+        </Card>
+      ))}
+    </div>
+  </Block>
+
+  <Block id="how-we-work" label="Step by step" title="How we work with you">
+    <ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {steps.map((s, i) => (
+        <li class="rounded-xl border border-outline-variant/20 bg-surface-container-lowest p-7">
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-primary-fixed text-sm font-bold text-on-primary-fixed-variant">{i + 1}</span>
+          <h3 class="mt-4 text-xl font-bold text-on-surface">{s.name}</h3>
+          <p class="mt-3 text-on-surface-variant leading-relaxed">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </Block>
+
+  <Block tint label="Our services" title="Two ways to work with us">
+    <div class="grid gap-6 md:grid-cols-2">
+      <Card title="Natural farming consultancy">
+        <p>You or your caretaker run the farm. We give the plan, train your people and review the farm at fixed intervals.</p>
+      </Card>
+      <Card title="Farm care tie-up">
+        <p>We take charge of the farm work under a written agreement. The land stays in your name. We share the terms after the farm visit.</p>
+      </Card>
+    </div>
+  </Block>
+
+  <Block label="Year by year" title="What to expect">
+    <div class="overflow-x-auto rounded-xl border border-outline-variant/20 bg-surface-container-lowest">
+      <table class="w-full min-w-[40rem] text-left">
+        <thead class="bg-surface-container-low text-sm uppercase tracking-wider text-on-surface-variant">
+          <tr>
+            <th scope="col" class="px-6 py-4 font-bold">Period</th>
+            <th scope="col" class="px-6 py-4 font-bold">Main work</th>
+            <th scope="col" class="px-6 py-4 font-bold">What the farm gives</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-outline-variant/30">
+          {years.map((y) => (
+            <tr class="align-top">
+              <th scope="row" class="whitespace-nowrap px-6 py-4 font-bold text-on-surface">{y.period}</th>
+              <td class="px-6 py-4 text-on-surface-variant leading-relaxed">{y.work}</td>
+              <td class="px-6 py-4 text-on-surface-variant leading-relaxed">{y.gives}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-6 max-w-3xl text-on-surface-variant leading-relaxed">
+      These are general time frames. Results depend on soil, water, weather, crop and market. We do not promise a fixed income.
+    </p>
+  </Block>
+
+  <Block tint label="For your home" title="Food for your own family" narrow>
+    <p class="text-lg text-on-surface-variant leading-relaxed">
+      Your land can grow grains, pulses, vegetables and fruit for your home, without chemical fertilisers and pesticides. You know where your food comes from and how it was grown.
+    </p>
+  </Block>
+
+  <Block label="About us" title="Why HariLeaf">
+    <ul class="grid gap-4 md:grid-cols-2">
+      {why.map((w) => (
+        <li class="flex gap-3 text-on-surface-variant leading-relaxed">
+          <span class="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
+          <span>{w}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-8">
+      <a href={SHOP_URL} rel="noopener" class="font-bold text-primary underline-offset-4 hover:underline">See our shop, HariBhari →</a>
+    </p>
+  </Block>
+
+  <Block tint label="Answers" title="Common questions" narrow>
+    <dl class="divide-y divide-outline-variant/30 overflow-hidden rounded-xl border border-outline-variant/20 bg-surface-container-lowest">
+      {faqs.map((f) => (
+        <div class="px-6 py-5">
+          <dt class="font-bold text-on-surface">{f.q}</dt>
+          <dd class="mt-2 text-on-surface-variant leading-relaxed">{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+  </Block>
+
+  <Block id="your-land" label="Start here" title="Tell us about your land" narrow>
+    <EnquiryForm
+      subject="Natural farming enquiry — harileaf.org"
+      path="/natural-farming/"
+      submitLabel="Send"
+      note="We will call you and arrange a farm visit."
+    >
+      <div class="grid gap-6 sm:grid-cols-2">
+        <Field name="name" label="Your name" required autocomplete="name" />
+        <Field name="whatsapp" label="WhatsApp number" required autocomplete="tel" />
+        <Field name="city" label="City you live in" required />
+        <Field name="village_district" label="Village and district of the land" required />
+        <Field name="state" label="State" required />
+        <Field name="acres" label="Area in acres" type="number" required />
+        <Field name="water_source" label="Water source" type="select" required options={['Well', 'Borewell', 'Canal', 'River', 'None', 'Not sure']} />
+        <Field name="need" label="What you need" type="select" required options={['Natural farming consultancy', 'Farm care tie-up', 'Not sure yet']} />
+      </div>
+      <Field name="existing_trees" label="Existing trees, if any" type="textarea" rows={3} />
+    </EnquiryForm>
+  </Block>
+</PageLayout>

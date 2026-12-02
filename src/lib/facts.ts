@@ -1,0 +1,45 @@
+/**
+ * Facts the owners confirmed on 2 December 2026
+ * (reports/HariLeaf website rewrite plan and confirmed facts.md).
+ *
+ * Pages take these sentences from here so that one fact reads the same on every
+ * page. Change a fact here only when the owners confirm the change.
+ *
+ * Wording rules that go with these facts:
+ *  - Do not write "organic produce" or "certified". The certificate is applied for, not issued.
+ *  - Do not write "tie-up" for a buyer without a signed agreement.
+ *  - Do not name a farm location other than Pinjal, Wada, Maharashtra.
+ *  - Do not promise yield or income.
+ */
+
+export const LEGAL_NAME = 'Harileaf Agri Tech LLP';
+export const SHOP_URL = 'https://haribhari.com/';
+
+export const FARM_PLACE = 'Pinjal village, Wada, Maharashtra';
+export const OFFICE = 'Borivali, Mumbai, Maharashtra, India';
+
+export const LINES = {
+  farm: 'Our farm is at Pinjal village, Wada, Maharashtra. It is 60 acres on a registered 10-year lease, of which 45 acres are cultivable.',
+  gujarat: 'We are in the process of leasing farm land from farmers in Gujarat.',
+  soil: 'We test our soil and plan nutrients for each crop. Our aim is produce with good nutrient, vitamin and mineral content.',
+  labReports: 'Lab test reports are shared on request.',
+  drip: 'We irrigate with drip. Sensors in the soil measure moisture and temperature and tell us when a plot needs water.',
+  drones: 'We have used drones to spray Jeevamrut and other natural sprays.',
+  water: 'Precision farming with drip irrigation can save up to 50% of water compared with flood irrigation.',
+  naturalFarming: 'Two of our fruit orchards are already under natural farming, and we are moving the others to it.',
+  organic: 'We are moving the farm to organic methods.',
+  pgs: 'PGS-India organic certification: applied, approval awaited.',
+  fssai: 'FSSAI registration: applied, approval awaited.',
+  team: 'Our team includes experienced agronomists who practise natural and organic farming. Details of the team are shared on request.',
+  buyers: 'BigBasket and Reliance Fresh buy fresh produce in Wada directly from farmers, so our farm has organised buyers close by. We have supplied them.',
+  ask: 'Investment details and our pitch deck are shared on request.',
+} as const;
+
+/** Crops grown at Pinjal, in the owners' own grouping. */
+export const CROP_GROUPS: ReadonlyArray<{ group: string; crops: string }> = [
+  { group: 'Grains', crops: 'Rice, red rice and other rice varieties, millets and corn' },
+  { group: 'Dals and pulses', crops: 'Dals and pulses, including chavli (cow pea)' },
+  { group: 'Fruits', crops: 'Kesar, Alphonso, Payri, Langda, Rajapuri and Badami mangoes, chikoo, Patasha muskmelon, watermelon, dragon fruit, papaya, lemon, black jamun and laxman fruit' },
+  { group: 'Vegetables', crops: 'Methi and other leafy vegetables, okra, suran and moringa' },
+  { group: 'Flowers', crops: 'Roses, marigold and lilies' },
+];

@@ -26,8 +26,8 @@
 
   <!-- Brand name -->
   <text x="600" y="360" font-family="'Manrope', 'Helvetica Neue', sans-serif" font-size="72" font-weight="800" fill="white" text-anchor="middle" letter-spacing="-1">HariLeaf</text>
-  <text x="600" y="420" font-family="'Manrope', 'Helvetica Neue', sans-serif" font-size="28" font-weight="400" fill="white" fill-opacity="0.85" text-anchor="middle" letter-spacing="2">HERITAGE RICE · STONE-GROUND TURMERIC · HAY-RIPENED MANGOES</text>
-  <text x="600" y="485" font-family="'Manrope', 'Helvetica Neue', sans-serif" font-size="24" font-weight="400" fill="white" fill-opacity="0.75" text-anchor="middle">Grown on our farm in Wada, Palghar · milled and ground slowly</text>
+  <text x="600" y="420" font-family="'Manrope', 'Helvetica Neue', sans-serif" font-size="28" font-weight="400" fill="white" fill-opacity="0.85" text-anchor="middle" letter-spacing="2">BULK FARM PRODUCE</text>
+  <text x="600" y="485" font-family="'Manrope', 'Helvetica Neue', sans-serif" font-size="24" font-weight="400" fill="white" fill-opacity="0.75" text-anchor="middle">Grains, pulses, fruits, vegetables and flowers from Pinjal, Wada, Maharashtra</text>
   <rect y="570" width="1200" height="60" fill="black" fill-opacity="0.15"/>
   <text x="600" y="608" font-family="'Manrope', 'Helvetica Neue', sans-serif" font-size="20" fill="white" fill-opacity="0.8" text-anchor="middle">harileaf.org</text>
 </svg>

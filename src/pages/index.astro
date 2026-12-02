@@ -1,416 +1,122 @@
 ---
 export const prerender = true;
-import SiteLayout from '../layouts/SiteLayout.astro';
-import FadeIn from '../components/animations/FadeIn.astro';
-import CountUp from '../components/animations/CountUp.astro';
-import SEO from '../components/seo/SEO.astro';
+import PageLayout from '../layouts/PageLayout.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
-import homepageJson from '../content/homepage.json';
-import siteJson from '../content/site-settings.json';
+import PageHero from '../components/blocks/PageHero.astro';
+import Block from '../components/blocks/Block.astro';
+import Card from '../components/blocks/Card.astro';
+import LinkButton from '../components/blocks/LinkButton.astro';
+import PhotoStrip from '../components/produce/PhotoStrip.astro';
+import { LINES, SHOP_URL } from '../lib/facts';
 
-// ── CMS data ──────────────────────────────────────────────────────────────────
-const page = homepageJson;
-const site = siteJson;
+const title = 'HariLeaf Agritech | Precision and Natural Farming, India';
+const description =
+  'Harileaf Agri Tech LLP farms 60 leased acres at Pinjal, Wada, Maharashtra, with soil testing, drip and natural farming. For investors and bulk buyers.';
+const base = Astro.site ?? new URL('https://harileaf.org');
 
-const hero         = page.hero;
-const bento        = page.bentoSection;
-const editorial    = page.editorialSection;
-const intelligence = page.intelligenceSection;
-const cta          = page.ctaSection;
-const seo          = page.seo;
+const numbers = [
+  { value: '60 acres', label: 'Farm at Pinjal, Wada, Maharashtra' },
+  { value: '45 acres', label: 'Cultivable land' },
+  { value: '10 years', label: 'Registered lease' },
+  { value: '2 orchards', label: 'Already under natural farming' },
+];
 
-const siteName     = site.title ?? 'HariLeaf Agritech';
-const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://harileaf.org');
-const pageTitle    = seo?.metaTitle    ?? 'HariLeaf Agritech | Open-field farming reimagined';
-const pageDesc     = seo?.metaDescription ?? (site.description ?? 'Sustainable intelligence for the modern grower.');
+const plan = [
+  'Grow fruits, vegetables, grains and processed food in bulk.',
+  'Sell direct from the farm to the kitchen, through our brand HariBhari, and to wholesale buyers.',
+  'Export in bulk.',
+  'Research farm technology and build low-cost tools for farms in India.',
+  'Farm more land. We are in the process of leasing land from farmers in Gujarat.',
+];
 ---
 
-<SiteLayout title={pageTitle} description={pageDesc} noIndex={seo?.noIndex ?? false}>
+<PageLayout {title} {description} path="/">
+  <JsonLd
+    slot="head"
+    type="WebSite"
+    data={{
+      // Google's site name in results: the short brand, with the longer forms as alternates.
+      name: 'HariLeaf',
+      alternateName: ['HariLeaf Agritech', 'Harileaf Agri Tech LLP', 'harileaf.org'],
+      url: new URL('/', base).href,
+      description,
+      publisher: { '@id': `${base.origin}/#organization` },
+    }}
+  />
 
-  <slot name="head" slot="head">
-    <SEO
-      title={pageTitle}
-      description={pageDesc}
-      canonicalUrl={canonicalURL}
-      ogImage={site.defaultOgImage ? new URL(site.defaultOgImage, canonicalURL) : undefined}
-      noIndex={seo?.noIndex ?? false}
-    />
-    <JsonLd
-      type="WebSite"
-      data={{
-        // Google's site name in results: the short brand, with the longer forms as alternates.
-        // No SearchAction: the site has no search page (and Google retired the sitelinks search box).
-        name: 'HariLeaf',
-        alternateName: [siteName, 'harileaf.org'],
-        url: `${canonicalURL.origin}/`,
-        description: pageDesc,
-        publisher: { '@id': `${canonicalURL.origin}/#organization` },
-      }}
-    />
-  </slot>
+  <PageHero
+    label="Harileaf Agri Tech LLP · Pinjal, Wada, Maharashtra"
+    title="Farming with soil science, precision and natural methods"
+    intro="We farm 60 acres at Pinjal village, Wada, Maharashtra, on a registered 10-year lease. We grow fruits, vegetables, grains and pulses. We are raising funds to grow more, to research farm technology and to export in bulk."
+  >
+    <LinkButton href="/investors/">For investors</LinkButton>
+    <LinkButton href="/our-farm/" variant="secondary">See our farm</LinkButton>
+  </PageHero>
 
-
-  <!-- ══════════════════════════════════════════════════════════════
-       SECTION 1 — HERO (Full-screen background image)
-       ══════════════════════════════════════════════════════════════ -->
-  <section class="relative min-h-screen flex items-center pt-20 overflow-hidden" data-cursor-glow-zone>
-
-  <!-- Cursor glow — JS in interactions.ts moves via --cx/--cy CSS vars -->
-  <div
-    id="hero-glow"
-    class="absolute inset-0 pointer-events-none"
-    aria-hidden="true"
-    style="background: radial-gradient(600px circle at var(--cx, 50%) var(--cy, 50%), rgba(127,200,186,0.10) 0%, transparent 60%); opacity: 0; transition: opacity 600ms;"
-  ></div>
-
-    <!-- Background image + gradient overlay -->
-    <div class="absolute inset-0 z-0">
-      {hero.image ? (
-        <img
-          src={hero.image}
-          alt="Open-field farming reimagined — HariLeaf"
-          class="w-full h-full object-cover"
-          loading="eager"
-          fetchpriority="high"
-        />
-      ) : (
-        <div class="w-full h-full brand-gradient opacity-40"></div>
-      )}
-      <div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/40 to-transparent"></div>
-    </div>
-
-    <!-- Content -->
-    <div class="relative z-10 max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 w-full">
-      <div class="space-y-8">
-
-        <FadeIn>
-          <span class="text-xs uppercase tracking-widest text-primary font-bold">
-            {hero.label}
-          </span>
-        </FadeIn>
-
-        <FadeIn delay={100}>
-          <h1 class="text-6xl md:text-7xl font-extrabold text-on-surface leading-[1.1] tracking-tighter">
-            {hero.headline}<br />
-            <span class="text-primary italic">{hero.highlightText}</span>.
-          </h1>
-        </FadeIn>
-
-        <FadeIn delay={200}>
-          <p class="text-xl text-on-surface-variant max-w-lg leading-relaxed">
-            {hero.description}
-          </p>
-        </FadeIn>
-
-        <FadeIn delay={300}>
-          <div class="flex items-center gap-4 flex-wrap">
-            <a
-              href={hero.ctaPrimary.url}
-              class="brand-gradient text-white px-8 py-4 rounded-full font-bold shadow-lg hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-              data-magnetic
-            >
-              {hero.ctaPrimary.label}
-            </a>
-            <a
-              href={hero.ctaSecondary.url}
-              class="bg-surface-container-highest btn-secondary text-primary px-8 py-4 rounded-full font-bold hover:bg-surface-container-high transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-              data-magnetic
-            >
-              {hero.ctaSecondary.label}
-            </a>
-          </div>
-        </FadeIn>
-
-      </div>
-    </div>
+  <!-- The farm in numbers -->
+  <section class="px-6 pb-16">
+    <dl class="mx-auto grid max-w-7xl grid-cols-2 gap-4 lg:grid-cols-4">
+      {numbers.map((n) => (
+        <div class="rounded-xl border border-outline-variant/20 bg-surface-container-lowest p-6">
+          <dt class="text-sm text-on-surface-variant">{n.label}</dt>
+          <dd class="mt-2 text-3xl font-extrabold tracking-tight text-primary">{n.value}</dd>
+        </div>
+      ))}
+    </dl>
   </section>
 
-
-  <!-- ══════════════════════════════════════════════════════════════
-       SECTION 2 — PRECISION FIELD TECHNOLOGY (2-card Bento)
-       ══════════════════════════════════════════════════════════════ -->
-  <section class="py-24 px-6">
-    <div class="max-w-7xl mx-auto">
-
-      <!-- Header row -->
-      <FadeIn>
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
-          <div class="max-w-2xl">
-            <span class="text-xs uppercase tracking-widest text-secondary font-bold">
-              {bento.label}
-            </span>
-            <h2 class="text-4xl font-extrabold mt-4 tracking-tight">
-              {bento.headline}
-            </h2>
-          </div>
-          <p class="text-on-surface-variant max-w-xs text-sm">
-            {bento.description}
-          </p>
-        </div>
-      </FadeIn>
-
-      <!-- Bento: 2 cards -->
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
-
-        <!-- Card 1 (8-col): Aerial Surveillance — image bg, content at bottom -->
-        <FadeIn class="md:col-span-8">
-          <div class="group relative overflow-hidden rounded-xl bg-surface-container-low p-10 min-h-[400px] flex flex-col justify-end" data-tilt>
-            <div class="absolute inset-0 z-0">
-              {bento.cards[0].image && (
-                <img
-                  src={bento.cards[0].image}
-                  alt=""
-                  class="w-full h-full object-cover opacity-30 group-hover:scale-105 transition-transform duration-700"
-                  loading="lazy"
-                  aria-hidden="true"
-                />
-              )}
-              <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
-            </div>
-            <div class="relative z-10">
-              <span
-                class="material-symbols-outlined text-primary text-4xl mb-4 block"
-                aria-hidden="true"
-              >{bento.cards[0].icon}</span>
-              <h3 class="text-2xl font-bold mb-2">{bento.cards[0].title}</h3>
-              <p class="text-on-surface-variant max-w-md">{bento.cards[0].description}</p>
-            </div>
-          </div>
-        </FadeIn>
-
-        <!-- Card 2 (4-col): Soil Mesh — stat footer -->
-        <FadeIn delay={100} class="md:col-span-4">
-          <div class="bg-surface-container-lowest p-8 rounded-xl flex flex-col justify-between border border-outline-variant/15 h-full" data-tilt>
-            <div>
-              <div class="w-12 h-12 bg-secondary-container rounded-lg flex items-center justify-center mb-6">
-                <span class="material-symbols-outlined text-on-secondary-container" aria-hidden="true">
-                  {bento.cards[1].icon}
-                </span>
-              </div>
-              <h3 class="text-xl font-bold mb-4">{bento.cards[1].title}</h3>
-              <p class="text-on-surface-variant text-sm leading-relaxed">{bento.cards[1].description}</p>
-            </div>
-            <div class="mt-8 pt-8 border-t border-outline-variant/10">
-              <div class="flex justify-between items-center">
-                <span class="text-xs font-bold uppercase tracking-widest text-secondary">
-                  {bento.cards[1].statLabel}
-                </span>
-                <span class="text-lg font-black text-secondary">
-                  <CountUp value={12400} suffix="+" />
-                </span>
-              </div>
-            </div>
-          </div>
-        </FadeIn>
-
-      </div>
+  <Block tint label="What we do" title="A working farm, run with method">
+    <div class="grid gap-6 md:grid-cols-3">
+      <Card title="We grow food" href="/produce/" linkLabel="See what we grow">
+        <p>Rice, millets, dals and pulses, mangoes, chikoo, melons, vegetables and flowers, grown at Pinjal and supplied in bulk.</p>
+      </Card>
+      <Card title="We farm with method" href="/how-we-farm/" linkLabel="See how we farm">
+        <p>We test our soil and plan nutrients for each crop. We irrigate with drip. Two of our fruit orchards are already under natural farming.</p>
+      </Card>
+      <Card title="We use and research technology" href="/technology/" linkLabel="See the technology">
+        <p>Soil sensors tell us when a plot needs water, and we have used drones for natural sprays. We plan to add tools that spot crop disease early.</p>
+      </Card>
     </div>
-  </section>
+  </Block>
 
-
-  <!-- ══════════════════════════════════════════════════════════════
-       SECTION 3 — RESTORING THE EARTH (Editorial)
-       ══════════════════════════════════════════════════════════════ -->
-  <section class="bg-surface-container-low py-24 px-6">
-    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-
-      <!-- LEFT: image + floating metric chip -->
-      <FadeIn direction="left" class="order-2 md:order-1 relative">
-        <div class="rounded-xl overflow-hidden shadow-xl">
-          {editorial.image ? (
-            <img
-              src={editorial.image}
-              alt="Young green sprout growing in rich soil — HariLeaf regenerative agriculture"
-              class="w-full aspect-[4/5] object-cover"
-              loading="lazy"
-            />
-          ) : (
-            <div class="aspect-[4/5] bg-surface-container flex items-center justify-center">
-              <span
-                class="material-symbols-outlined text-[5rem] text-primary/20"
-                style="font-variation-settings: 'FILL' 1;"
-                aria-hidden="true"
-              >eco</span>
-            </div>
-          )}
-        </div>
-        <!-- Floating metric chip -->
-        <div class="absolute -bottom-6 -right-6 bg-surface-container-lowest p-6 rounded-xl shadow-lg max-w-[200px]">
-          <p class="text-xs font-bold text-tertiary mb-1">{editorial.metricLabel}</p>
-          <p class="text-2xl font-black text-on-surface">
-            <CountUp value={1.2} decimals={1} /><span class="text-sm font-medium"> {editorial.metricUnit}</span>
-          </p>
-        </div>
-      </FadeIn>
-
-      <!-- RIGHT: text + checklist -->
-      <FadeIn direction="right" class="order-1 md:order-2 space-y-8">
-        <span class="text-xs uppercase tracking-widest text-tertiary font-bold">
-          {editorial.label}
-        </span>
-        <h2 class="text-5xl font-extrabold leading-tight tracking-tighter">
-          {editorial.headline}
-        </h2>
-        <p class="text-lg text-on-surface-variant leading-relaxed">
-          {editorial.body}
-        </p>
-        <ul class="space-y-4">
-          {editorial.checklist.map((item: string) => (
-            <li class="flex items-center gap-3">
-              <span
-                class="material-symbols-outlined text-primary flex-shrink-0"
-                style="font-variation-settings: 'FILL' 1;"
-                aria-hidden="true"
-              >check_circle</span>
-              <span class="font-medium">{item}</span>
-            </li>
-          ))}
-        </ul>
-      </FadeIn>
-
-    </div>
-  </section>
-
-
-  <!-- ══════════════════════════════════════════════════════════════
-       SECTION 4 — MODERN INTELLIGENCE (3-col cards + CTA)
-       ══════════════════════════════════════════════════════════════ -->
-  <section class="py-24 px-6">
-    <div class="max-w-7xl mx-auto">
-
-      <!-- Header -->
-      <FadeIn>
-        <div class="text-center mb-16 space-y-4">
-          <span class="text-xs uppercase tracking-widest text-primary font-bold">
-            {intelligence.label}
-          </span>
-          <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight">
-            {intelligence.headline}
-          </h2>
-        </div>
-      </FadeIn>
-
-      <!-- 3-column feature cards -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {intelligence.cards.map((card: { icon: string; title: string; description: string }, i: number) => (
-          <FadeIn delay={i * 100}>
-            <div class="p-8 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors group h-full">
-              <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                <span class="material-symbols-outlined text-primary" aria-hidden="true">{card.icon}</span>
-              </div>
-              <h3 class="text-xl font-bold mb-3">{card.title}</h3>
-              <p class="text-on-surface-variant text-sm leading-relaxed">{card.description}</p>
-            </div>
-          </FadeIn>
+  <Block label="Our plan" title="What we are building">
+    <div class="grid gap-10 lg:grid-cols-2">
+      <ol class="space-y-4">
+        {plan.map((step, i) => (
+          <li class="flex gap-4">
+            <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary-fixed text-sm font-bold text-on-primary-fixed-variant">{i + 1}</span>
+            <span class="pt-1 text-on-surface-variant leading-relaxed">{step}</span>
+          </li>
         ))}
+      </ol>
+      <div class="rounded-xl bg-primary p-8 text-on-primary">
+        <h3 class="text-2xl font-bold text-on-primary">Where we stand on certificates</h3>
+        <ul class="mt-4 space-y-2 leading-relaxed text-on-primary/90">
+          <li>{LINES.pgs}</li>
+          <li>{LINES.fssai}</li>
+        </ul>
+        <p class="mt-4 leading-relaxed text-on-primary/90">We show each certificate on this site when it is issued, and not before.</p>
+        <a href="/registrations/" class="mt-6 inline-block font-bold underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70">See the status of each registration →</a>
       </div>
-
-      <!-- ── CTA Banner (email input) ────────────────────────────── -->
-      <FadeIn>
-        <div class="mt-20 rounded-2xl overflow-hidden relative p-12 text-center brand-gradient">
-          <div class="relative z-10 max-w-2xl mx-auto space-y-6">
-            <h3 class="text-3xl font-black text-white">{cta.headline}</h3>
-            <p class="text-white/90">{cta.body}</p>
-            <form
-              method="POST"
-              action="https://api.web3forms.com/submit"
-              class="flex flex-col md:flex-row gap-4 justify-center items-center"
-            >
-              <input type="hidden" name="access_key" value={cta.web3formsKey ?? ''} />
-              <input type="hidden" name="subject" value="Early Access Request — HariLeaf" />
-              <input type="checkbox" name="botcheck" class="hidden" style="display:none" />
-              <input
-                type="email"
-                name="email"
-                required
-                placeholder={cta.inputPlaceholder}
-                class="w-full md:w-80 px-6 py-4 rounded-full border-none focus:ring-2 focus:ring-white/50 focus:outline-none text-on-surface"
-              />
-              <button
-                type="submit"
-                class="bg-on-surface text-surface px-8 py-4 rounded-full font-bold hover:bg-on-surface/90 transition-colors active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 whitespace-nowrap"
-              >
-                {cta.buttonLabel}
-              </button>
-            </form>
-          </div>
-          <!-- Decorative blurs -->
-          <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32 blur-3xl pointer-events-none" aria-hidden="true"></div>
-          <div class="absolute bottom-0 left-0 w-64 h-64 bg-black/10 rounded-full -ml-32 -mb-32 blur-3xl pointer-events-none" aria-hidden="true"></div>
-        </div>
-      </FadeIn>
-
     </div>
-  </section>
+  </Block>
 
-
-  <!-- ══════════════════════════════════════════════════════
-       PRODUCE TEASER
-       ══════════════════════════════════════════════════════ -->
-  <section class="bg-surface-container-low py-24 px-6">
-    <div class="max-w-7xl mx-auto">
-
-      <FadeIn>
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div>
-            <span class="text-xs uppercase tracking-widest text-secondary font-bold">From Our Farm</span>
-            <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight mt-3 leading-tight">
-              Grown with care.<br />Available in bulk.
-            </h2>
-            <p class="text-on-surface-variant mt-4 max-w-lg leading-relaxed">
-              18 produce items — fruits, vegetables, herbs and flowers — grown on our farm, available in bulk for wholesale and business buyers.
-            </p>
-          </div>
-          <a
-            href="/produce/"
-            class="brand-gradient text-on-primary px-8 py-4 rounded-full font-bold shadow-lg hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 whitespace-nowrap flex-shrink-0"
-            data-magnetic
-          >
-            See all produce →
-          </a>
-        </div>
-      </FadeIn>
-
-      <!-- Produce chips -->
-      <FadeIn delay={100}>
-        <div class="flex flex-wrap gap-3">
-          {[
-            { emoji: '🥭', label: 'Alphonso Mangoes', badge: '6 varieties' },
-            { emoji: '🍉', label: 'Watermelon' },
-            { emoji: '🐉', label: 'Dragon Fruit' },
-            { emoji: '🌿', label: 'Methi · Cilantro' },
-            { emoji: '🌹', label: 'Roses · Marigold' },
-          ].map(chip => (
-            <a
-              href="/produce/"
-              class="group flex items-center gap-2 bg-surface-container-lowest border border-outline-variant/25 rounded-full px-4 py-2.5 text-sm font-semibold text-on-surface hover:border-primary/30 hover:text-primary hover:-translate-y-0.5 transition-all shadow-card"
-            >
-              <span aria-hidden="true">{chip.emoji}</span>
-              <span>{chip.label}</span>
-              {chip.badge && (
-                <span class="text-xs font-bold bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full">
-                  {chip.badge}
-                </span>
-              )}
-            </a>
-          ))}
-          <a
-            href="/produce/"
-            class="flex items-center gap-1 border border-primary/20 bg-primary/5 rounded-full px-4 py-2.5 text-sm font-bold text-primary hover:bg-primary/10 hover:-translate-y-0.5 transition-all"
-          >
-            +13 more →
-          </a>
-        </div>
-      </FadeIn>
-
-      <FadeIn delay={200}>
-        <p class="text-xs text-on-surface-variant mt-6">Farm direct · Heritage varieties · Bulk orders welcome</p>
-        <p class="text-xs text-on-surface-variant mt-2">
-          Buying for your home? <a href="https://haribhari.com/produce/" class="font-semibold text-primary underline-offset-2 hover:underline">Visit haribhari.com →</a>
-        </p>
-      </FadeIn>
-
+  <Block tint label="Who are you?" title="Find the page written for you">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <Card title="Investors" href="/investors/" linkLabel="For investors">
+        <p>Private investors and government programmes in India. See what we have today and what the funds are for.</p>
+      </Card>
+      <Card title="Bulk buyers" href="/produce/" linkLabel="Bulk supply">
+        <p>Wholesale buyers, shops, processors and buyers for export. See the crops and send an enquiry.</p>
+      </Card>
+      <Card title="Land owners" href="/natural-farming/" linkLabel="Natural farming">
+        <p>You own farm land but live in the city. We look after it with natural farming, at low input cost.</p>
+      </Card>
+      <Card title="Home buyers" href={SHOP_URL} linkLabel="Shop at haribhari.com">
+        <p>Buy our farm produce for your kitchen from HariBhari, our brand for home buyers.</p>
+      </Card>
     </div>
-  </section>
+  </Block>
 
-</SiteLayout>
+  <PhotoStrip headline="Photos from the farm at Pinjal" />
+</PageLayout>

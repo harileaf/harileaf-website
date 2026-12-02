@@ -1,16 +1,14 @@
 {
   "title": "HariLeaf Agritech",
-  "tagline": "Open-field farming reimagined",
-  "description": "HariLeaf merges the precision of controlled environments with the scale of the earth. Sustainable intelligence for the modern grower.",
+  "tagline": "Farming with soil science, precision and natural methods",
+  "description": "Harileaf Agri Tech LLP farms 60 leased acres at Pinjal, Wada, Maharashtra, with soil testing, drip irrigation and natural farming.",
   "logo": "/images/brand/logo-color.png",
   "logoDark": "/images/brand/logo-white.png",
   "favicon": "/images/brand/icon-color.png",
   "email": "contact@harileaf.org",
   "phone": "+91-9820966177",
-  "address": "Borivali Mumbai",
+  "address": "Borivali, Mumbai, Maharashtra, India",
   "socialLinks": [
-    { "platform": "linkedin",  "url": "https://linkedin.com/" },
-    { "platform": "twitter",   "url": "https://twitter.com" },
     { "platform": "instagram", "url": "https://instagram.com/harileafagritech" }
   ],
   "defaultOgImage": "/images/brand/og-default.png"

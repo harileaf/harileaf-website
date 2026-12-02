@@ -1,0 +1,29 @@
+---
+/**
+ * StatusPill — says how far an item has come. Every item on the site that is not
+ * plainly a present fact carries one, so a reader can tell "doing" from "planned".
+ *
+ *   now     — in use on the farm today
+ *   applied — application filed, approval awaited
+ *   process — work has started and is not complete
+ *   planned — not started
+ */
+interface Props {
+  status: 'now' | 'applied' | 'process' | 'planned';
+}
+
+const { status } = Astro.props;
+
+const pills = {
+  now:     { label: 'Doing now',  cls: 'bg-primary-fixed text-on-primary-fixed-variant' },
+  applied: { label: 'Applied',    cls: 'bg-secondary-container text-on-secondary-fixed-variant' },
+  process: { label: 'In process', cls: 'bg-tertiary-fixed text-on-tertiary-fixed-variant' },
+  planned: { label: 'Planned',    cls: 'bg-surface-container-highest text-on-surface-variant' },
+} as const;
+
+const pill = pills[status];
+---
+
+<span class:list={['inline-block whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider', pill.cls]}>
+  {pill.label}
+</span>

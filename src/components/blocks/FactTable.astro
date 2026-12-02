@@ -1,0 +1,31 @@
+---
+/**
+ * FactTable — a two-column list of facts: the name of the fact, then the fact.
+ * A row may carry a status label (see StatusPill).
+ */
+import StatusPill from './StatusPill.astro';
+
+interface Row {
+  name: string;
+  value: string;
+  status?: 'now' | 'applied' | 'process' | 'planned';
+}
+
+interface Props {
+  rows: Row[];
+}
+
+const { rows } = Astro.props;
+---
+
+<dl class="divide-y divide-outline-variant/30 overflow-hidden rounded-xl border border-outline-variant/20 bg-surface-container-lowest">
+  {rows.map((row) => (
+    <div class="grid gap-1 px-6 py-4 sm:grid-cols-[minmax(0,14rem)_1fr] sm:gap-6">
+      <dt class="font-bold text-on-surface">{row.name}</dt>
+      <dd class="flex flex-wrap items-center gap-x-3 gap-y-2 text-on-surface-variant leading-relaxed">
+        <span>{row.value}</span>
+        {row.status && <StatusPill status={row.status} />}
+      </dd>
+    </div>
+  ))}
+</dl>

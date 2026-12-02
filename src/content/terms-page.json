@@ -1,49 +1,54 @@
 {
   "seo": {
-    "metaTitle": "Terms of Service | HariLeaf Agritech",
-    "metaDescription": "Read the terms governing your use of HariLeaf Agritech's platform, software, and services."
+    "metaTitle": "Terms of Use | HariLeaf Agritech",
+    "metaDescription": "The terms for using harileaf.org, the website of Harileaf Agri Tech LLP: information on the site, enquiries, orders and governing law."
   },
   "hero": {
     "badge": "Legal",
-    "title": "Terms of Service",
-    "subtitle": "The rules that govern your use of the HariLeaf platform.",
-    "effectiveDate": "Last updated 29 November 2026"
+    "title": "Terms of Use",
+    "subtitle": "The terms for using harileaf.org.",
+    "effectiveDate": "Last updated 2 December 2026"
   },
   "sections": [
     {
-      "id": "acceptance",
-      "title": "Acceptance of Terms",
-      "body": "By accessing or using any HariLeaf Agritech product, platform, or service, you agree to be bound by these Terms of Service and our Privacy Policy. If you are using HariLeaf on behalf of an organisation, you represent that you have authority to bind that organisation to these terms. If you do not agree, you may not use our services."
+      "id": "about-this-site",
+      "title": "About this site",
+      "body": "harileaf.org is the website of Harileaf Agri Tech LLP. It gives information about our farm, our work and our services. By using the site you agree to these terms."
     },
     {
-      "id": "use-of-service",
-      "title": "Use of Service",
-      "body": "HariLeaf grants you a limited, non-exclusive, non-transferable licence to access and use our platform for your internal agricultural operations. You must not resell, sublicence, or commercialise any portion of the platform without written consent. You are responsible for maintaining the security of your account credentials and for all activity that occurs under your account. Prohibited uses include reverse engineering, automated scraping, or any use that violates applicable law."
+      "id": "information",
+      "title": "Information on this site",
+      "body": "We try to keep the facts on this site correct and up to date. Farm results depend on soil, water, weather, crop and market, so nothing on this site is a promise of yield or income."
     },
     {
-      "id": "intellectual-property",
-      "title": "Intellectual Property",
-      "body": "All software, algorithms, AI models, visual design, and content on the HariLeaf platform are the exclusive property of HariLeaf Agritech or its licensors and are protected by intellectual property law. Your operational data remains yours — we do not claim ownership over field data, sensor readings, or crop records you upload to the platform. We may use anonymised, aggregated derivatives of operational data to improve our models, as described in our Privacy Policy."
+      "id": "not-an-offer",
+      "title": "Not an offer to invest",
+      "body": "Nothing on this site is an offer or an invitation to invest. Investment details are shared only on request, and any investment is subject to a written agreement."
     },
     {
-      "id": "limitation-of-liability",
-      "title": "Limitation of Liability",
-      "body": "HariLeaf's platform is provided on an 'as-is' basis. To the maximum extent permitted by law, HariLeaf Agritech shall not be liable for any indirect, incidental, consequential, or punitive damages arising from your use of the platform, including crop losses, yield shortfalls, or decisions made in reliance on platform outputs. Our total aggregate liability shall not exceed the fees paid by you in the 12 months preceding the claim. Some jurisdictions do not permit limitation of implied warranties — in those cases, the above may not apply to you."
-    },
-    {
-      "id": "termination",
-      "title": "Termination",
-      "body": "Either party may terminate access to the platform at any time. HariLeaf reserves the right to suspend or terminate accounts that violate these terms, without notice, at our discretion. Upon termination, your right to access the platform ceases immediately. We will provide a 30-day window to export your operational data before it is deleted, unless termination is due to a legal obligation requiring immediate action."
+      "id": "enquiries-and-orders",
+      "title": "Enquiries, orders and services",
+      "body": "A bulk or wholesale enquiry made on this site is a request for a quote. An order exists only when we confirm it in writing. Natural farming consultancy and farm care are provided under a separate written agreement."
     },
     {
       "id": "retail-purchases",
-      "title": "Retail Purchases",
-      "body": "HariLeaf's retail shop for home buyers has moved to haribhari.com, and purchases made there are governed by the terms of sale published on haribhari.com. Bulk and wholesale produce enquiries made on harileaf.org are quotes only until we confirm an order with you in writing."
+      "title": "Purchases from our shop",
+      "body": "Our shop for home buyers is at haribhari.com. Purchases made there are governed by the terms of sale published on haribhari.com."
+    },
+    {
+      "id": "content",
+      "title": "Content and names",
+      "body": "The text, photos and logos on this site belong to Harileaf Agri Tech LLP or are used with permission. Names of other companies belong to their owners. Please ask us before you reuse our content."
+    },
+    {
+      "id": "links",
+      "title": "Links to other sites",
+      "body": "This site links to other websites. We are not responsible for what those websites publish."
     },
     {
       "id": "governing-law",
-      "title": "Governing Law",
-      "body": "These terms are governed by the laws of the Republic of India. Any disputes arising under these terms shall be subject to the exclusive jurisdiction of the courts located in Mumbai, Maharashtra. If any provision of these terms is held unenforceable, the remaining provisions continue in full force. These terms constitute the entire agreement between you and HariLeaf Agritech regarding use of the platform."
+      "title": "Governing law",
+      "body": "These terms are governed by the laws of India. Disputes are subject to the courts in Mumbai, Maharashtra."
     }
   ]
 }

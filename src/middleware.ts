@@ -1,5 +1,6 @@
 /**
- * 1. Legacy store URLs redirect to haribhari.com (src/lib/legacy-redirects.ts).
+ * 1. Legacy store URLs redirect to haribhari.com, and pages removed in the December 2026
+ *    rewrite redirect to their new page (src/lib/legacy-redirects.ts).
  *
  * 2. Admin gate, layer 1 of 2: Cloudflare Access.
  *    When CF_ACCESS_TEAM_DOMAIN and CF_ACCESS_AUD are set, every admin request
@@ -12,7 +13,7 @@
 import type { APIContext, MiddlewareNext } from 'astro';
 import { defineMiddleware } from 'astro:middleware';
 import { accessDecision, requiresAdminAccess, verifyAccessJwt } from './lib/access';
-import { legacyRedirect } from './lib/legacy-redirects';
+import { legacyRedirect, movedPage } from './lib/legacy-redirects';
 
 /** Same headers public/_headers gives static assets; SSR responses need them too. */
 const SECURITY_HEADERS: Record<string, string> = {
@@ -42,7 +43,7 @@ const deny = (status: number, message: string) =>
 export const onRequest = defineMiddleware(async (context, next) => withSecurityHeaders(await handle(context, next)));
 
 const handle = async (context: APIContext, next: MiddlewareNext): Promise<Response> => {
-  const moved = legacyRedirect(context.url);
+  const moved = legacyRedirect(context.url) ?? movedPage(context.url);
   if (moved) {
     return new Response(null, {
       status: moved.status,

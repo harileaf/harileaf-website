@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { legacyRedirect } from '../src/lib/legacy-redirects';
+import { legacyRedirect, movedPage } from '../src/lib/legacy-redirects';
 
 const at = (path: string) => legacyRedirect(new URL(path, 'https://harileaf.org'));
 
@@ -20,5 +20,21 @@ describe('legacyRedirect', () => {
   it('leaves harileaf.org pages alone', () => {
     for (const p of ['/', '/produce', '/produce/', '/technology/', '/contact', '/admin', '/api/produce', '/shopping', '/rices', '/ordering'])
       expect(at(p), p).toBeNull();
+  });
+});
+
+const moved = (path: string) => movedPage(new URL(path, 'https://harileaf.org'));
+
+describe('movedPage', () => {
+  it('sends pages removed in the December 2026 rewrite to their new page, 301', () => {
+    expect(moved('/solutions')).toEqual({ status: 301, location: '/technology/' });
+    expect(moved('/solutions/?interest=demo')).toEqual({ status: 301, location: '/technology/' });
+    for (const p of ['/farms', '/farms/', '/farms/the-highland-vertical/', '/farms/sonoma-smart-vineyard', '/FARMS//x'])
+      expect(moved(p), p).toEqual({ status: 301, location: '/our-farm/' });
+  });
+
+  it('leaves current pages alone', () => {
+    for (const p of ['/', '/our-farm/', '/technology/', '/produce/', '/natural-farming/', '/farmstay', '/solutions-old'])
+      expect(moved(p), p).toBeNull();
   });
 });

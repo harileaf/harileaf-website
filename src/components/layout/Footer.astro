@@ -1,92 +1,65 @@
 ---
 /**
- * Footer — light 2-column layout (matches all design files).
- *
- * Layout:
- *   LEFT:  Logo + description text + copyright
- *   RIGHT: Legal links (row) + social icons
- *
- * Background: bg-[#F1F5EE] (surface-container-low)
+ * Footer — company name and addresses on the left, page links on the right.
+ * Background: surface-container-low.
  */
 import footerJson from '../../content/footer.json';
-import siteJson   from '../../content/site-settings.json';
+import siteJson from '../../content/site-settings.json';
+import { FARM_PLACE, LEGAL_NAME, OFFICE, SHOP_URL } from '../../lib/facts';
 
-const copyright  = footerJson.copyrightText ?? '© 2026 HariLeaf Agritech. Cultivating a sustainable future.';
-const legalLinks = footerJson.legalLinks    ?? [];
+const copyright = footerJson.copyrightText ?? `© 2026 ${LEGAL_NAME}.`;
+const legalLinks = footerJson.legalLinks ?? [];
 
-const logoSrc  = siteJson.logo  ?? '/images/brand/logo-color.png';
+const logoSrc = siteJson.logo ?? '/images/brand/logo-color.png';
 const siteName = siteJson.title ?? 'HariLeaf';
+const instagram = (siteJson.socialLinks ?? []).find((s) => s.platform === 'instagram')?.url;
 
-const socials = siteJson.socialLinks ?? [];
-const socialIconMap: Record<string, string> = {
-  linkedin:  'business',
-  twitter:   'tag',
-  instagram: 'photo_camera',
-  facebook:  'share',
-  youtube:   'play_circle',
-  github:    'code',
-};
+const pages = [
+  { label: 'Our Farm', url: '/our-farm/' },
+  { label: 'How We Farm', url: '/how-we-farm/' },
+  { label: 'Technology', url: '/technology/' },
+  { label: 'Bulk Supply', url: '/produce/' },
+  { label: 'Natural Farming', url: '/natural-farming/' },
+  { label: 'Investors', url: '/investors/' },
+  { label: 'About', url: '/about/' },
+  { label: 'Contact', url: '/contact/' },
+];
+
+const link = 'text-sm text-[#3F4946] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:underline';
 ---
 
-<footer class="w-full py-12 bg-[#F1F5EE]">
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-7xl mx-auto px-8">
+<footer class="w-full bg-[#F1F5EE] py-12">
+  <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-8 md:grid-cols-2">
 
-    <!-- LEFT: Logo + description + copyright -->
     <div class="flex flex-col gap-4">
       <a
         href="/"
-        class="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:rounded-sm self-start"
+        class="inline-block self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:rounded-sm"
         aria-label={`${siteName} — home`}
       >
-        <img
-          src={logoSrc}
-          alt={siteName}
-          width="140"
-          height="40"
-          class="h-10 w-auto"
-          loading="lazy"
-        />
+        <img src={logoSrc} alt={siteName} width="140" height="40" class="h-10 w-auto" loading="lazy" />
       </a>
-      <p class="font-manrope text-sm text-[#3F4946] max-w-sm leading-relaxed">
-        Leveraging artificial intelligence and deep-soil data to create a resilient, sustainable future for global agriculture.
+      <p class="max-w-sm text-sm leading-relaxed text-[#3F4946]">
+        {LEGAL_NAME} farms at {FARM_PLACE}, India. HariBhari is our brand for home buyers.
       </p>
-      <p class="font-manrope text-sm text-[#3F4946]">{copyright}</p>
+      <address class="max-w-sm text-sm not-italic leading-relaxed text-[#3F4946]">
+        Main office and distribution point: {OFFICE}<br />
+        Farm: {FARM_PLACE}, India<br />
+        <a href={`mailto:${siteJson.email}`} class="underline-offset-4 hover:underline">{siteJson.email}</a>
+      </address>
+      <p class="text-sm text-[#3F4946]">{copyright}</p>
     </div>
 
-    <!-- RIGHT: Legal links + social icons -->
-    <div class="flex flex-col md:items-end gap-6">
-
-      <!-- Legal links -->
-      <nav aria-label="Legal links" class="flex flex-wrap gap-x-6 gap-y-2">
-        {legalLinks.map((link) => (
-          <a
-            href={link.url}
-            class="font-manrope text-sm text-[#3F4946] hover:underline decoration-[#7FC8BA] underline-offset-4 opacity-90 hover:opacity-100 transition-all focus-visible:outline-none focus-visible:underline"
-          >
-            {link.label}
-          </a>
-        ))}
+    <div class="flex flex-col gap-6 md:items-end">
+      <nav aria-label="Pages" class="grid grid-cols-2 gap-x-10 gap-y-2 md:text-right">
+        {pages.map((p) => <a href={p.url} class={link}>{p.label}</a>)}
       </nav>
-
-      <!-- Social icons -->
-      {socials.length > 0 && (
-        <div class="flex gap-4">
-          {socials.map((s) => (
-            <a
-              href={s.url}
-              class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary hover:scale-110 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={s.platform}
-            >
-              <span class="material-symbols-outlined text-xl" aria-hidden="true">
-                {socialIconMap[s.platform] ?? 'link'}
-              </span>
-            </a>
-          ))}
-        </div>
-      )}
-
+      <nav aria-label="Shop, social and legal links" class="flex flex-wrap gap-x-6 gap-y-2 md:justify-end">
+        <a href={SHOP_URL} rel="noopener" class={`${link} font-bold text-primary`}>Shop at haribhari.com</a>
+        {instagram && <a href={instagram} target="_blank" rel="noopener noreferrer" class={link}>Instagram</a>}
+        {legalLinks.map((l) => <a href={l.url} class={link}>{l.label}</a>)}
+      </nav>
     </div>
+
   </div>
 </footer>

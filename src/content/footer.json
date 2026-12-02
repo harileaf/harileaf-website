@@ -1,12 +1,16 @@
 {
-  "copyrightText": "© 2026 HariLeaf Agritech. Cultivating a sustainable future through autonomous field intelligence and regenerative precision.",
+  "copyrightText": "© 2026 Harileaf Agri Tech LLP.",
   "legalLinks": [
+    {
+      "label": "Registrations",
+      "url": "/registrations/"
+    },
     {
       "label": "Privacy Policy",
       "url": "/privacy/"
     },
     {
-      "label": "Terms of Service",
+      "label": "Terms",
       "url": "/terms/"
     }
   ],

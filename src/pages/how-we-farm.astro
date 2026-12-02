@@ -1,0 +1,60 @@
+---
+export const prerender = true;
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/blocks/PageHero.astro';
+import Block from '../components/blocks/Block.astro';
+import Card from '../components/blocks/Card.astro';
+import LinkButton from '../components/blocks/LinkButton.astro';
+import { LINES } from '../lib/facts';
+
+const title = 'How We Farm: Soil Tests, Drip and Natural Methods | HariLeaf';
+const description =
+  'How Harileaf Agri Tech LLP farms at Pinjal, Wada: soil testing, a nutrient plan for each crop, drip irrigation with soil sensors, and natural farming.';
+---
+
+<PageLayout {title} {description} path="/how-we-farm/" crumb="How We Farm">
+  <PageHero
+    label="How we farm"
+    title="How we farm"
+    intro="We start with the soil. We test it, plan what each crop needs, and give water only when the soil asks for it. Each method below carries a label that says whether we do it today or have applied for it."
+  >
+    <LinkButton href="/our-farm/">See the farm</LinkButton>
+    <LinkButton href="/technology/" variant="secondary">Technology we use</LinkButton>
+  </PageHero>
+
+  <Block tint label="Our methods" title="What we do on the farm">
+    <div class="grid gap-6 md:grid-cols-2">
+      <Card title="Soil testing and nutrient planning" status="now">
+        <p>{LINES.soil}</p>
+        <p>{LINES.labReports}</p>
+      </Card>
+      <Card title="Drip irrigation with soil sensors" status="now">
+        <p>{LINES.drip}</p>
+        <p>{LINES.water}</p>
+      </Card>
+      <Card title="Natural farming" status="now" href="/natural-farming/" linkLabel="About natural farming">
+        <p>{LINES.naturalFarming}</p>
+        <p>Natural farming uses inputs made on the farm, such as Jeevamrut, in place of chemical fertilisers and chemical pesticides.</p>
+      </Card>
+      <Card title="Natural sprays by drone" status="now">
+        <p>{LINES.drones}</p>
+        <p>A drone covers an orchard quickly and reaches the tops of tall trees.</p>
+      </Card>
+      <Card title="Moving to organic methods" status="applied" href="/registrations/" linkLabel="See the status">
+        <p>{LINES.organic}</p>
+        <p>{LINES.pgs}</p>
+        <p>We will use the word "organic" for our produce only after the certificate is issued.</p>
+      </Card>
+      <Card title="Our agronomists">
+        <p>{LINES.team}</p>
+      </Card>
+    </div>
+  </Block>
+
+  <Block label="Why it matters" title="Good soil gives good food" narrow>
+    <div class="space-y-4 text-lg text-on-surface-variant leading-relaxed">
+      <p>A crop can take from the soil only what the soil holds. When the soil is tested and fed correctly, the fruit, vegetable or grain carries the nutrients, vitamins and minerals it should.</p>
+      <p>This is the aim of our soil work. We state nutrient figures only from a lab report, and we share the reports on request.</p>
+    </div>
+  </Block>
+</PageLayout>

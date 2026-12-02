@@ -1,0 +1,110 @@
+---
+export const prerender = true;
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/blocks/PageHero.astro';
+import Block from '../components/blocks/Block.astro';
+import Card from '../components/blocks/Card.astro';
+import FactTable from '../components/blocks/FactTable.astro';
+import LinkButton from '../components/blocks/LinkButton.astro';
+import EnquiryForm from '../components/forms/EnquiryForm.astro';
+import Field from '../components/forms/Field.astro';
+import { LINES } from '../lib/facts';
+
+const title = 'For Investors | HariLeaf Agritech, Maharashtra, India';
+const description =
+  'Harileaf Agri Tech LLP is raising funds for organic, precision and natural farming, farm research and bulk export. Pitch deck shared on request.';
+
+const stand = [
+  { name: 'Farming at Pinjal', value: '60 acres on a registered 10-year lease, 45 acres cultivable', status: 'now' as const },
+  { name: 'Soil testing, drip, soil sensors', value: 'In use on the farm', status: 'now' as const },
+  { name: 'Natural farming', value: 'Two fruit orchards. The others are being moved to it', status: 'now' as const },
+  { name: 'Sales to homes', value: 'Through our brand HariBhari, at haribhari.com', status: 'now' as const },
+  { name: 'Natural farming consultancy', value: 'Offered to owners of farm land, with farm care under agreement', status: 'now' as const },
+  { name: 'PGS-India organic certification', value: 'Approval awaited', status: 'applied' as const },
+  { name: 'FSSAI registration', value: 'Approval awaited', status: 'applied' as const },
+  { name: 'More land in Gujarat', value: 'Leasing from farmers', status: 'process' as const },
+  { name: 'Disease-spotting sensors', value: 'For trees, branches and crops', status: 'planned' as const },
+  { name: 'Processed food', value: 'In bulk', status: 'planned' as const },
+  { name: 'Bulk export', value: 'Fruits, vegetables, grains and processed food', status: 'planned' as const },
+];
+
+const funds = [
+  { title: 'Farming', text: 'Organic, sustainable and precision farming on the land we hold, and on more land as we lease it.' },
+  { title: 'Research', text: 'Research on farm technology, and low-cost tools that solve real problems for farms in India.' },
+  { title: 'Bulk production', text: 'Fruits, vegetables, grains and processed food grown and packed in bulk.' },
+  { title: 'Markets', text: 'Our own home buyers through HariBhari, wholesale buyers in India, and bulk export.' },
+];
+---
+
+<PageLayout {title} {description} path="/investors/" crumb="Investors">
+  <PageHero
+    label="For investors"
+    title="A working farm that is ready to grow"
+    intro="Harileaf Agri Tech LLP farms 60 acres at Pinjal, Wada, Maharashtra. We welcome private investors and government programmes in India. This page shows what we have today, what is applied for and what is planned."
+  >
+    <LinkButton href="#request">Request the pitch deck</LinkButton>
+    <LinkButton href="/our-farm/" variant="secondary">See the farm</LinkButton>
+  </PageHero>
+
+  <Block tint label="Where we stand" title="What is real today, and what is planned">
+    <FactTable rows={stand} />
+    <p class="mt-6 max-w-3xl text-on-surface-variant leading-relaxed">
+      "Doing now" means it happens on the farm today. "Applied" means the application is filed and we wait for approval.
+      "In process" means work has started. "Planned" means it needs funds or time.
+    </p>
+  </Block>
+
+  <Block label="Use of funds" title="What the funds are for">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {funds.map((f) => (
+        <Card title={f.title}>
+          <p>{f.text}</p>
+        </Card>
+      ))}
+    </div>
+    <p class="mt-8 max-w-3xl text-lg text-on-surface-variant leading-relaxed">{LINES.ask}</p>
+  </Block>
+
+  <Block tint label="Why this farm" title="What we bring">
+    <div class="grid gap-6 md:grid-cols-3">
+      <Card title="Land held for 10 years" href="/our-farm/" linkLabel="Our farm">
+        <p>{LINES.farm}</p>
+      </Card>
+      <Card title="Buyers close by" href="/produce/" linkLabel="Bulk supply">
+        <p>{LINES.buyers}</p>
+        <p>We also sell to homes through our own brand, HariBhari.</p>
+      </Card>
+      <Card title="Method and people" href="/how-we-farm/" linkLabel="How we farm">
+        <p>{LINES.soil}</p>
+        <p>{LINES.team}</p>
+      </Card>
+    </div>
+  </Block>
+
+  <Block id="request" label="Talk to us" title="Request the pitch deck" narrow>
+    <EnquiryForm
+      subject="Investor enquiry — harileaf.org"
+      path="/investors/"
+      submitLabel="Send request"
+      note="We reply to every investor enquiry. You can also visit the farm before you decide."
+    >
+      <div class="grid gap-6 sm:grid-cols-2">
+        <Field name="name" label="Your name" required autocomplete="name" />
+        <Field name="organisation" label="Organisation" autocomplete="organization" />
+        <Field name="email" label="Email" type="email" required autocomplete="email" />
+        <Field name="phone" label="Phone or WhatsApp" autocomplete="tel" />
+      </div>
+      <Field
+        name="investor_type"
+        label="You are"
+        type="select"
+        required
+        options={['A private investor', 'An investment fund', 'A government programme', 'A bank or lender', 'Other']}
+      />
+      <Field name="message" label="What would you like to know?" type="textarea" />
+    </EnquiryForm>
+    <p class="mt-10 border-t border-outline-variant/40 pt-6 text-sm text-on-surface-variant leading-relaxed">
+      This page gives information only. It is not an offer or an invitation to invest. Farm results depend on soil, water, weather, crop and market.
+    </p>
+  </Block>
+</PageLayout>

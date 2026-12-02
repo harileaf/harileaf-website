@@ -1,0 +1,32 @@
+---
+/**
+ * Block — one section of a page, with an optional small label, heading (h2) and opening line.
+ *
+ * Props:
+ *   tint   — light green background, to set a section apart from its neighbours
+ *   narrow — a narrower column, for sections that are mostly text
+ */
+interface Props {
+  id?: string;
+  label?: string;
+  title?: string;
+  intro?: string;
+  tint?: boolean;
+  narrow?: boolean;
+}
+
+const { id, label, title, intro, tint = false, narrow = false } = Astro.props;
+---
+
+<section id={id} class:list={['px-6 py-16 md:py-20 scroll-mt-24', tint && 'bg-surface-container-low']}>
+  <div class:list={['mx-auto', narrow ? 'max-w-4xl' : 'max-w-7xl']}>
+    {(label || title) && (
+      <div class="mb-10 max-w-3xl">
+        {label && <p class="text-xs uppercase tracking-widest text-secondary font-bold">{label}</p>}
+        {title && <h2 class="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight text-on-surface">{title}</h2>}
+        {intro && <p class="mt-4 text-lg text-on-surface-variant leading-relaxed">{intro}</p>}
+      </div>
+    )}
+    <slot />
+  </div>
+</section>

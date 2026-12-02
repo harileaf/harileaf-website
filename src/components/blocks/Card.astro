@@ -1,0 +1,35 @@
+---
+/**
+ * Card — a white box with a heading (h3) and body text.
+ * With `href` the whole card is a link and `linkLabel` is shown at the bottom.
+ * With `status` a small label says how far the item has come (see StatusPill).
+ */
+import StatusPill from './StatusPill.astro';
+
+interface Props {
+  title: string;
+  href?: string;
+  linkLabel?: string;
+  status?: 'now' | 'applied' | 'process' | 'planned';
+}
+
+const { title, href, linkLabel = 'Read more', status } = Astro.props;
+const Tag = href ? 'a' : 'div';
+const external = href?.startsWith('http');
+---
+
+<Tag
+  href={href}
+  rel={external ? 'noopener' : undefined}
+  class:list={[
+    'flex h-full flex-col rounded-xl border border-outline-variant/20 bg-surface-container-lowest p-7',
+    href && 'transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+  ]}
+>
+  {status && <div class="mb-4"><StatusPill {status} /></div>}
+  <h3 class="text-xl font-bold text-on-surface">{title}</h3>
+  <div class="mt-3 space-y-3 text-on-surface-variant leading-relaxed">
+    <slot />
+  </div>
+  {href && <span class="mt-auto pt-5 font-bold text-primary">{linkLabel} →</span>}
+</Tag>

@@ -1,0 +1,30 @@
+---
+/**
+ * LinkButton — a link that looks like a button.
+ *   primary   — the main action of a section (brand gradient)
+ *   secondary — a second action beside it (quiet)
+ */
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary';
+}
+
+const { href, variant = 'primary' } = Astro.props;
+const external = href.startsWith('http');
+
+const look =
+  variant === 'primary'
+    ? 'brand-gradient text-on-primary shadow-lg hover:opacity-90 transition-opacity'
+    : 'bg-surface-container-highest text-primary hover:bg-surface-container-high transition-colors';
+---
+
+<a
+  {href}
+  rel={external ? 'noopener' : undefined}
+  class:list={[
+    'inline-block rounded-full px-8 py-4 font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
+    look,
+  ]}
+>
+  <slot />
+</a>

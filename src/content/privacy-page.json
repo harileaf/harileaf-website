@@ -1,49 +1,59 @@
 {
   "seo": {
     "metaTitle": "Privacy Policy | HariLeaf Agritech",
-    "metaDescription": "Learn how HariLeaf Agritech collects, uses, and protects your personal data across our agri-intelligence platform."
+    "metaDescription": "What details harileaf.org receives when you send an enquiry, how Harileaf Agri Tech LLP uses them, and how to ask us to correct or delete them."
   },
   "hero": {
     "badge": "Legal",
     "title": "Privacy Policy",
-    "subtitle": "How we handle your data across the HariLeaf platform.",
-    "effectiveDate": "Last updated 29 November 2026"
+    "subtitle": "What we receive when you use harileaf.org, and what we do with it.",
+    "effectiveDate": "Last updated 2 December 2026"
   },
   "sections": [
     {
-      "id": "data-we-collect",
-      "title": "Data We Collect",
-      "body": "We collect information you provide directly — such as your name, email address, organisation name, and any details submitted through our contact or demo request forms. When you use our platform, we automatically collect technical data including IP addresses, browser type, pages visited, and device identifiers. For farm operators using HariLeaf's field intelligence tools, we may collect operational telemetry such as sensor readings, crop metadata, and field boundaries, solely to deliver and improve the service."
+      "id": "what-we-receive",
+      "title": "What we receive",
+      "body": "When you fill a form on this site, we receive what you type: your name, your phone or WhatsApp number, your email address and the details of your enquiry. For a natural farming enquiry this includes the place and size of your land. We do not ask for payment details on this site."
+    },
+    {
+      "id": "how-the-forms-work",
+      "title": "How the forms work",
+      "body": "Forms on this site are sent through Web3Forms, a form service. It passes your message to our email inbox. If you write to us by email, phone or WhatsApp, we receive your message through that service."
     },
     {
       "id": "how-we-use-it",
-      "title": "How We Use It",
-      "body": "We use collected data to operate and improve the HariLeaf platform, respond to enquiries, send service-related communications, and personalise your experience. We may analyse aggregated, anonymised operational data to improve our AI models and produce industry insights. We do not sell your personal data to third parties. Marketing communications are opt-in only and you may unsubscribe at any time."
+      "title": "How we use your details",
+      "body": "We use your details to reply to your enquiry and to carry out any work we agree with you. We do not sell your details. We do not send marketing messages unless you ask for them."
     },
     {
-      "id": "third-party-services",
-      "title": "Third-Party Services",
-      "body": "HariLeaf uses a limited set of trusted third-party processors — including cloud infrastructure, analytics, and communication providers — to deliver our services. These processors are contractually bound to handle your data in accordance with applicable data protection law. We do not permit them to use your data for their own purposes. A current list of sub-processors is available on request."
+      "id": "visitor-counting",
+      "title": "Counting visits",
+      "body": "We use Google Analytics to count visits to this site. It uses cookies and records the pages visited, the type of device and the approximate place of the visitor. It does not tell us your name."
     },
     {
-      "id": "data-retention",
-      "title": "Data Retention",
-      "body": "We retain personal data only as long as necessary to fulfil the purpose for which it was collected, or as required by law. Account data is retained for the duration of the relationship plus 36 months. Contact and enquiry data is retained for 24 months. You may request deletion of your data at any time, subject to legal retention obligations."
+      "id": "other-services",
+      "title": "Other services on this site",
+      "body": "This website and its farm photos are delivered by Cloudflare. The About page shows our Instagram posts through a service called Behold. These services receive technical details such as your IP address when your browser loads the page."
     },
     {
-      "id": "your-rights",
-      "title": "Your Rights",
-      "body": "Depending on your jurisdiction, you may have the right to access, correct, delete, or port your personal data, as well as the right to restrict or object to certain processing. To exercise any of these rights, contact us at the address below. We will respond within 30 days. You also have the right to lodge a complaint with your local data protection authority."
+      "id": "how-long",
+      "title": "How long we keep it",
+      "body": "We keep enquiry details only as long as we need them to deal with your enquiry, to carry out agreed work and to meet the law."
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "You can ask us to show, correct or delete the details we hold about you. Write to contact@harileaf.org and we will reply."
     },
     {
       "id": "retail-purchases",
-      "title": "Retail Purchases",
-      "body": "HariLeaf's retail shop for home buyers has moved to haribhari.com. Orders, payments and deliveries placed there are covered by the privacy policy published on haribhari.com, not by this policy. This policy covers harileaf.org: our agritech platform, contact and demo requests, and bulk produce enquiries."
+      "title": "Purchases from our shop",
+      "body": "Our shop for home buyers is at haribhari.com. Orders, payments and deliveries placed there are covered by the privacy policy published on haribhari.com, not by this policy."
     },
     {
       "id": "contact",
-      "title": "Contact Us",
-      "body": "For questions about this policy or to make a data request, reach our privacy team at privacy@harileaf.org or write to: HariLeaf Agritech, Borivali, Mumbai, India. We aim to respond to all privacy enquiries within 30 days."
+      "title": "Contact",
+      "body": "Harileaf Agri Tech LLP, Borivali, Mumbai, Maharashtra, India. Email: contact@harileaf.org."
     }
   ]
 }

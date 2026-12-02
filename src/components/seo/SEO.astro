@@ -55,7 +55,7 @@ const {
 
 // ── Site defaults from CMS ────────────────────────────────────────────────────
 const SITE_NAME    = siteJson.title       ?? 'HariLeaf Agritech';
-const SITE_DESC    = siteJson.description ?? 'Sustainable intelligence for the modern grower.';
+const SITE_DESC    = siteJson.description ?? 'Harileaf Agri Tech LLP farms at Pinjal, Wada, Maharashtra, India.';
 const DEFAULT_OG   = siteJson.defaultOgImage ?? '/images/brand/og-default.png';
 const SITE_BASE    = (Astro.site ?? new URL('https://harileaf.org')).origin;
 
@@ -86,10 +86,10 @@ const resolveImage = (img: string | URL | undefined): string => {
 };
 const ogImageUrl = resolveImage(ogImage);
 
-// ── Keywords — the farm-produce pages get produce terms, the rest the agritech ones ──
+// Keywords: search engines ignore this tag; kept short and true.
 const pageKeywords = keywords ?? (PRODUCE_PATH.test(Astro.url.pathname)
-  ? 'bulk farm produce, wholesale fruit and vegetables, B2B produce supply, farm direct, Wada Palghar, Maharashtra, India'
-  : 'precision agriculture, agritech, smart farming, soil sensors, IoT farming, sustainable agriculture, drip irrigation, crop monitoring, farm intelligence, India agritech');
+  ? 'bulk farm produce, wholesale fruit and vegetables, rice, millets, pulses, mango, chikoo, Wada, Maharashtra, India'
+  : 'HariLeaf, Harileaf Agri Tech LLP, natural farming, precision farming, soil testing, drip irrigation, farm in Wada, Maharashtra, India');
 ---
 
 <!-- Primary -->
@@ -101,7 +101,7 @@ const pageKeywords = keywords ?? (PRODUCE_PATH.test(Astro.url.pathname)
 ) : (
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 )}
-<meta name="author" content="HariLeaf Agritech" />
+<meta name="author" content="Harileaf Agri Tech LLP" />
 <meta name="keywords" content={pageKeywords} />
 
 <!-- Open Graph -->

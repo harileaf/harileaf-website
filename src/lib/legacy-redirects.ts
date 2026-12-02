@@ -62,3 +62,20 @@ export function legacyRedirect(url: URL): { status: 301 | 308; location: string 
 
   return null;
 }
+
+/**
+ * Pages removed in the December 2026 rewrite, and the page on this site that
+ * replaced each: the path itself and everything below it. Checked from
+ * src/middleware.ts after legacyRedirect.
+ */
+const MOVED: ReadonlyArray<readonly [from: string, to: string]> = [
+  ['/solutions', '/technology/'],
+  ['/farms', '/our-farm/'],
+];
+
+/** The redirect for a removed page, or null when the path is current. */
+export function movedPage(url: URL): { status: 301; location: string } | null {
+  const p = normalise(url.pathname);
+  for (const [from, to] of MOVED) if (p === from || p.startsWith(`${from}/`)) return { status: 301, location: to };
+  return null;
+}

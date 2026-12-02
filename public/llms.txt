@@ -1,21 +1,25 @@
-# HariLeaf Agritech
+# HariLeaf Agritech (Harileaf Agri Tech LLP)
 
-> HariLeaf Agritech is an Indian precision-agriculture company based in Mumbai, Maharashtra. It deploys IoT soil sensors, drone and aerial crop monitoring, AI yield forecasting and smart drip irrigation for commercial growers, to raise yields and cut water use. It also runs its own farm in Wada, Palghar, which supplies fruit, vegetables, herbs and flowers to bulk and business buyers.
+> Harileaf Agri Tech LLP is a farming company in Maharashtra, India. Its farm is at Pinjal village, Wada, Maharashtra: 60 acres on a registered 10-year lease, of which 45 acres are cultivable. The farm uses soil testing, drip irrigation, soil sensors and natural farming. It grows grains, pulses, fruits, vegetables and flowers for bulk buyers, and sells to homes under its brand HariBhari. The company is raising funds from investors in India and offers natural farming consultancy to owners of farm land.
 
-## Technology and solutions
+Status of certificates: PGS-India organic certification and FSSAI registration are applied for, with approval awaited. The company does not describe its produce as organic until the certificate is issued.
 
-- [Technology](https://harileaf.org/technology/): IoT soil sensors, drone crop monitoring, AI yield forecasting and smart irrigation
-- [Solutions and farm projects](https://harileaf.org/solutions/): how the technology is deployed on commercial farms
-- [Farm profile: Wada, Palghar](https://harileaf.org/farms/sonoma-smart-vineyard/): soil-data-driven irrigation on a 42-acre farm
-- [Farm profile: The Highland Vertical](https://harileaf.org/farms/the-highland-vertical/): monitoring a multi-level vertical farm
+## The farm
 
-## Bulk produce
+- [Our farm](https://harileaf.org/our-farm/): place, size, lease and crops
+- [How we farm](https://harileaf.org/how-we-farm/): soil testing, nutrient planning, drip irrigation, natural farming
+- [Research and technology](https://harileaf.org/technology/): what is in use today and what is planned
 
-- [Bulk farm produce](https://harileaf.org/produce/): what the HariLeaf farm grows, with an enquiry form for wholesale and business orders
+## For buyers, land owners and investors
+
+- [Bulk supply](https://harileaf.org/produce/): crops grown at Pinjal, with a bulk enquiry form
+- [Natural farming](https://harileaf.org/natural-farming/): consultancy and farm care for owners of farm land, from 3 acres, mainly in Maharashtra and Gujarat
+- [Investors](https://harileaf.org/investors/): what the company has today, what is applied for and what is planned
 
 ## Company
 
 - [About](https://harileaf.org/about/)
-- [Contact](https://harileaf.org/contact/): technology, partnership and bulk produce enquiries
+- [Registrations and certificates](https://harileaf.org/registrations/): the status of each one
+- [Contact](https://harileaf.org/contact/)
 
-Buying rice, spices or fresh produce for your home? HariLeaf's retail shop is at https://haribhari.com.
+Buying for your home? The company's shop is HariBhari, at https://haribhari.com/.

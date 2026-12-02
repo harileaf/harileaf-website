@@ -1,18 +1,27 @@
 {
   "items": [
     {
+      "label": "Our Farm",
+      "url": "/our-farm/",
+      "children": [
+        { "label": "Our Farm", "url": "/our-farm/" },
+        { "label": "How We Farm", "url": "/how-we-farm/" },
+        { "label": "Bulk Supply", "url": "/produce/" }
+      ]
+    },
+    {
       "label": "Technology",
       "url": "/technology/",
       "children": []
     },
     {
-      "label": "Solutions & Farms",
-      "url": "/solutions/",
+      "label": "Natural Farming",
+      "url": "/natural-farming/",
       "children": []
     },
     {
-      "label": "Bulk Produce",
-      "url": "/produce/",
+      "label": "Investors",
+      "url": "/investors/",
       "children": []
     },
     {
@@ -27,7 +36,7 @@
     }
   ],
   "ctaButton": {
-    "label": "Get Started",
-    "url": "/contact/"
+    "label": "Shop",
+    "url": "https://haribhari.com/"
   }
 }

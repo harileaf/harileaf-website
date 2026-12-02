@@ -1,6 +1,6 @@
 # HariLeaf
 
-Website for HariLeaf Agritech (harileaf.org): precision agriculture, IoT soil sensors, drone monitoring, AI yield forecasting, farm profiles, solutions, and a bulk/B2B farm-produce enquiry page. Astro 6 on Cloudflare Workers with KV (CMS data, admin sessions) and R2 (farm photos).
+Website for Harileaf Agri Tech LLP (harileaf.org): the company site for investors, bulk buyers and owners of farm land. Pages: the farm at Pinjal, how we farm, research and technology, bulk supply, natural farming, investors, about, registrations and contact. The shop for home buyers is haribhari.com. Astro 6 on Cloudflare Workers with KV (CMS data, admin sessions) and R2 (farm photos). Facts shown on the pages come from `src/lib/facts.ts`; change them only when the owners confirm.
 
 The retail store moved to **haribhari.com**. Old store URLs on harileaf.org redirect there (`src/lib/legacy-redirects.ts`); see [`docs/haribhari-split.md`](docs/haribhari-split.md).
 

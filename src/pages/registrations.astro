@@ -1,0 +1,44 @@
+---
+export const prerender = true;
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/blocks/PageHero.astro';
+import Block from '../components/blocks/Block.astro';
+import FactTable from '../components/blocks/FactTable.astro';
+import LinkButton from '../components/blocks/LinkButton.astro';
+
+const title = 'Registrations and Certificates: Status | HariLeaf';
+const description =
+  'Status of each registration and certificate of Harileaf Agri Tech LLP. PGS-India organic certification and FSSAI registration: applied, approval awaited.';
+
+const rows = [
+  { name: 'PGS-India organic certification', value: 'Approval awaited', status: 'applied' as const },
+  { name: 'FSSAI registration', value: 'Approval awaited', status: 'applied' as const },
+];
+
+const held = [
+  { name: 'Farm land', value: 'Registered 10-year lease, 60 acres at Pinjal, Wada, Maharashtra' },
+  { name: 'Lab test reports', value: 'Shared on request' },
+];
+---
+
+<PageLayout {title} {description} path="/registrations/" crumb="Registrations">
+  <PageHero
+    label="Registrations"
+    title="Registrations and certificates"
+    intro="This page shows the status of each registration and certificate. We show a certificate as issued only after it is issued."
+  >
+    <LinkButton href="/contact/">Ask for a document</LinkButton>
+  </PageHero>
+
+  <Block tint label="Applied for" title="Applications in progress" narrow>
+    <FactTable {rows} />
+    <div class="mt-8 space-y-4 text-on-surface-variant leading-relaxed">
+      <p>"Applied" means the application is filed and we are waiting for approval.</p>
+      <p>We will add each certificate number to this page when it is issued. Until then we do not use the word "organic" for our produce.</p>
+    </div>
+  </Block>
+
+  <Block label="On record" title="What you can ask to see" narrow>
+    <FactTable rows={held} />
+  </Block>
+</PageLayout>

@@ -2,11 +2,11 @@
 /**
  * Header — glassmorphic fixed nav bar (updated design).
  *
- * Desktop (≥768px):
- *   [Logo]  ·····  [Technology] [Solutions & Farms] [About] [Contact]  [Get Started →]
+ * Desktop (≥1024px):
+ *   [Logo]  ·····  [Our Farm ▾] [Technology] [Natural Farming] [Investors] [About] [Contact]  [Shop]
  *
- * Mobile (<768px):
- *   [Logo]  ·····················  [Get Started] [≡]
+ * Mobile (<1024px):
+ *   [Logo]  ·····················  [Shop] [≡]
  *   Nav hidden behind hamburger full-screen overlay.
  *
  * Design spec (from homepage_desktop/code.html):
@@ -46,15 +46,17 @@ const logoSizeClass = logoSize === 'md' ? 'h-12' : 'h-10';
 // Typed explicitly: when no item has children, JSON inference makes `children` never[].
 type NavItem = { label: string; url: string; children?: Array<{ label: string; url: string }> };
 const items: NavItem[] = navJson.items ?? [
-  { label: 'Technology',        url: '/technology', children: [] },
-  { label: 'Solutions & Farms', url: '/solutions',  children: [] },
-  { label: 'About',             url: '/about',      children: [] },
-  { label: 'Contact',           url: '/contact',    children: [] },
+  { label: 'Our Farm',        url: '/our-farm/',        children: [] },
+  { label: 'Technology',      url: '/technology/',      children: [] },
+  { label: 'Natural Farming', url: '/natural-farming/', children: [] },
+  { label: 'Investors',       url: '/investors/',       children: [] },
+  { label: 'About',           url: '/about/',           children: [] },
+  { label: 'Contact',         url: '/contact/',         children: [] },
 ];
 
 const cta = {
-  label: navJson.ctaButton?.label ?? 'Get Started',
-  url:   navJson.ctaButton?.url   ?? '/contact',
+  label: navJson.ctaButton?.label ?? 'Shop',
+  url:   navJson.ctaButton?.url   ?? 'https://haribhari.com/',
 };
 
 const logoSrc  = siteJson.logo  ?? '/images/brand/logo-color.png';
@@ -98,7 +100,7 @@ const isItemActive = (item: { url: string; children?: { url: string }[] }) =>
     </a>
 
     <!-- Desktop nav links -->
-    <div class="hidden md:flex items-center gap-8">
+    <div class="hidden lg:flex items-center gap-8">
       {items.map((item) => (
         item.children && item.children.length > 0 ? (
           <div class="relative group">
@@ -163,7 +165,7 @@ const isItemActive = (item: { url: string; children?: { url: string }[] }) =>
       <button
         id="mobile-menu-toggle"
         type="button"
-        class="md:hidden flex h-9 w-9 items-center justify-center rounded-lg text-[#3F4946] transition-colors hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        class="lg:hidden flex h-9 w-9 items-center justify-center rounded-lg text-[#3F4946] transition-colors hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         aria-expanded="false"
         aria-controls="mobile-menu"
         aria-label="Open navigation menu"
@@ -189,7 +191,7 @@ const isItemActive = (item: { url: string; children?: { url: string }[] }) =>
 <!-- Mobile menu overlay -->
 <div
   id="mobile-menu"
-  class="fixed inset-0 z-40 flex flex-col bg-surface md:hidden"
+  class="fixed inset-0 z-40 flex flex-col bg-surface lg:hidden"
   aria-label="Mobile navigation"
   aria-hidden="true"
   inert
@@ -245,8 +247,8 @@ const isItemActive = (item: { url: string; children?: { url: string }[] }) =>
         {cta.label}
       </a>
       <nav aria-label="Legal links" class="flex justify-center gap-6 pt-4">
-        <a href="/privacy" class="text-xs text-on-surface-variant hover:text-primary transition-colors">Privacy Policy</a>
-        <a href="/terms"   class="text-xs text-on-surface-variant hover:text-primary transition-colors">Terms of Service</a>
+        <a href="/privacy/" class="text-xs text-on-surface-variant hover:text-primary transition-colors">Privacy Policy</a>
+        <a href="/terms/" class="text-xs text-on-surface-variant hover:text-primary transition-colors">Terms of Use</a>
       </nav>
     </div>
   </nav>
@@ -254,7 +256,7 @@ const isItemActive = (item: { url: string; children?: { url: string }[] }) =>
 
 <div
   id="mobile-backdrop"
-  class="fixed inset-0 z-30 bg-on-surface/20 md:hidden backdrop-blur-sm"
+  class="fixed inset-0 z-30 bg-on-surface/20 lg:hidden backdrop-blur-sm"
   aria-hidden="true"
 ></div>
 

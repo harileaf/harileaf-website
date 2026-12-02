@@ -1,0 +1,62 @@
+---
+export const prerender = true;
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/blocks/PageHero.astro';
+import Block from '../components/blocks/Block.astro';
+import Card from '../components/blocks/Card.astro';
+import FactTable from '../components/blocks/FactTable.astro';
+import LinkButton from '../components/blocks/LinkButton.astro';
+import PhotoStrip from '../components/produce/PhotoStrip.astro';
+import { CROP_GROUPS, LINES } from '../lib/facts';
+
+const title = 'Our Farm at Pinjal, Wada, Maharashtra | HariLeaf';
+const description =
+  '60 acres on a registered 10-year lease at Pinjal village, Wada, Maharashtra. 45 acres are cultivable. See the crops we grow and how the farm is run.';
+
+const facts = [
+  { name: 'Place', value: 'Pinjal village, Wada taluka, Palghar district, Maharashtra, India' },
+  { name: 'Total area', value: '60 acres' },
+  { name: 'Cultivable area', value: '45 acres' },
+  { name: 'Land', value: 'Registered 10-year lease' },
+  { name: 'Irrigation', value: 'Drip, guided by sensors in the soil' },
+  { name: 'Soil', value: 'Tested, with a nutrient plan for each crop' },
+  { name: 'Natural farming', value: 'Two fruit orchards today. The others are being moved to it' },
+];
+---
+
+<PageLayout {title} {description} path="/our-farm/" crumb="Our Farm">
+  <PageHero
+    label="Our farm"
+    title="Our farm at Pinjal, Wada, Maharashtra"
+    intro="The farm is 60 acres on a registered 10-year lease, of which 45 acres are cultivable. Everything we say on this site about growing, testing and technology happens here."
+  >
+    <LinkButton href="/contact/">Arrange a farm visit</LinkButton>
+    <LinkButton href="/how-we-farm/" variant="secondary">How we farm</LinkButton>
+  </PageHero>
+
+  <Block tint label="The farm in facts" title="What an investor or buyer asks first" narrow>
+    <FactTable rows={facts} />
+  </Block>
+
+  <Block label="Crops" title="What we grow at Pinjal">
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {CROP_GROUPS.map((g) => (
+        <Card title={g.group}>
+          <p>{g.crops}.</p>
+        </Card>
+      ))}
+      <Card title="Buying in bulk?" href="/produce/" linkLabel="Bulk supply">
+        <p>See the full list and send us the crop and quantity you need.</p>
+      </Card>
+    </div>
+  </Block>
+
+  <Block tint label="More land" title="Where we go next" narrow>
+    <div class="space-y-4 text-lg text-on-surface-variant leading-relaxed">
+      <p>{LINES.gujarat}</p>
+      <p>We will name each new farm on this page when its lease is signed.</p>
+    </div>
+  </Block>
+
+  <PhotoStrip headline="Photos from the farm at Pinjal" />
+</PageLayout>
