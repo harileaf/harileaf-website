@@ -70,13 +70,19 @@ export const DEFAULT_PRODUCE: ProduceItem[] = [
   { emoji: '🪷', name: 'Lilies', category: 'Flower', seasonal: true },
 ];
 
+// Where the owners' saved crop list lives. The name changed on 2 December 2026, when the owners
+// confirmed a new list (DEFAULT_PRODUCE above). The list saved before that date stays under
+// 'produce:catalogue' and is no longer read, so the site shows the confirmed list until the
+// owners save a change at /admin/produce.
+const PRODUCE_KEY = 'produce:catalogue:v2';
+
 export async function getProduce(kv: KVNamespace): Promise<ProduceItem[]> {
-  const raw = await kv.get('produce:catalogue');
+  const raw = await kv.get(PRODUCE_KEY);
   return raw ? JSON.parse(raw) : DEFAULT_PRODUCE;
 }
 
 export async function putProduce(kv: KVNamespace, items: ProduceItem[]): Promise<void> {
-  await kv.put('produce:catalogue', JSON.stringify(items));
+  await kv.put(PRODUCE_KEY, JSON.stringify(items));
 }
 
 export const DEFAULT_CONTENT: ContentFields = {
