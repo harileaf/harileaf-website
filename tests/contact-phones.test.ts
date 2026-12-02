@@ -21,8 +21,10 @@ describe('contact phone numbers', () => {
     expect(digits(site.phone2)).toBe(digits(number2));
   });
 
-  it('keeps the WhatsApp link on the first number', () => {
-    const { number, link } = contact.contactInfo.whatsapp;
+  // Both numbers are on WhatsApp (owner, 3 December 2026).
+  it('gives each number its own WhatsApp link', () => {
+    const { number, number2, link, link2 } = contact.contactInfo.whatsapp;
     expect(link).toBe(`https://wa.me/${digits(number)}`);
+    expect(link2).toBe(`https://wa.me/${digits(number2)}`);
   });
 });

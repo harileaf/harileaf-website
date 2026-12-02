@@ -492,6 +492,7 @@ export default config({
                 number2: fields.text({ label: 'Second Phone Number', description: 'Optional. Shown beside the first number.' }),
                 note: fields.text({ label: 'Note', description: 'Short note shown below the number.' }),
                 link: fields.url({ label: 'WhatsApp Link (wa.me URL)' }),
+                link2: fields.url({ label: 'Second WhatsApp Link (wa.me URL)', description: 'Optional. For the second phone number, if it is on WhatsApp.' }),
               },
               { label: 'WhatsApp' }
             ),

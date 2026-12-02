@@ -13,8 +13,11 @@ const { hero, form, contactInfo: info, seo } = contactJson;
 const title = seo.metaTitle;
 const description = seo.metaDescription;
 const canonical = new URL('/contact/', Astro.site ?? 'https://harileaf.org').href;
-// Every number we answer, in the order shown. The WhatsApp link belongs to the first one.
+// Every number we answer, in the order shown. Both are on WhatsApp (owner, 3 December 2026).
 const phones = [info.whatsapp.number, info.whatsapp.number2].filter(Boolean).map((n) => ({ shown: n, href: `tel:${n.replace(/\s/g, '')}` }));
+// One WhatsApp link for each number, in the same order.
+const waLinks = [info.whatsapp.link, info.whatsapp.link2].filter(Boolean);
+const waLabels = ['first number', 'second number'];
 ---
 
 <PageLayout {title} {description} path="/contact/" crumb="Contact" noIndex={seo.noIndex}>
@@ -59,13 +62,27 @@ const phones = [info.whatsapp.number, info.whatsapp.number2].filter(Boolean).map
             <dd class="mt-1">
               {phones.map((p, i) => (
                 <>
-                  {i > 0 && <span class="mx-2 text-outline" aria-hidden="true">|</span>}
-                  <a href={p.href} class="whitespace-nowrap hover:text-primary">{p.shown}</a>
+                  {i > 0 && <span class="mx-2 hidden text-outline min-[350px]:inline" aria-hidden="true">|</span>}
+                  <a href={p.href} class="block w-fit whitespace-nowrap hover:text-primary min-[350px]:inline">{p.shown}</a>
                 </>
               ))}
             </dd>
             <dd class="mt-1">
-              <a href={info.whatsapp.link} target="_blank" rel="noopener noreferrer" class="font-bold text-primary underline-offset-4 hover:underline">Open WhatsApp</a>
+              {waLinks.length > 1 ? (
+                <>
+                  <span>WhatsApp:</span>
+                  <span class="whitespace-nowrap">
+                    {waLinks.map((href, i) => (
+                      <>
+                        {i > 0 && <span class="mx-2 text-outline" aria-hidden="true">|</span>}
+                        <a {href} target="_blank" rel="noopener noreferrer" aria-label={`Open WhatsApp chat with ${phones[i]?.shown ?? waLabels[i]}`} class="font-bold text-primary underline-offset-4 hover:underline">{waLabels[i]}</a>
+                      </>
+                    ))}
+                  </span>
+                </>
+              ) : (
+                <a href={info.whatsapp.link} target="_blank" rel="noopener noreferrer" class="font-bold text-primary underline-offset-4 hover:underline">Open WhatsApp</a>
+              )}
             </dd>
             <dd class="mt-1 text-sm">{info.whatsapp.note}</dd>
           </div>
