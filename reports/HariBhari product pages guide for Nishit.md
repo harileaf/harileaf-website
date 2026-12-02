@@ -271,3 +271,7 @@ The folder `reports/HariBhari infographic/` holds:
 The cards are 1080 by 1350 pixels, which WhatsApp shows without shrinking the text much. Send the six cards together as one album.
 
 The pictures on the cards are drawings, because no photos of most products were available. When real photos exist, they can replace the drawings.
+
+### The cards on the websites (3 December 2026)
+
+The six cards are on harileaf.org at `/produce/`. On haribhari.com they are in pull request https://github.com/harileaf/haribhari/pull/6, one on each category page and beside each making story on `/our-process/`. The web copies are in `public/images/infographics/` and the words of each card are in `src/lib/product-cards.ts` in both repositories. When a card is changed, make the web copies again and change that file too. The full note is in `HariBhari making stories and search wording.md`.

@@ -139,13 +139,13 @@ Product, category and story pages keep their title and description in the shop d
 | Both turmeric product pages | A "Curcumin lab-tested" label under the name | Remove it until the lab report is uploaded to the page. Put it back the same day the report goes up |
 | `/groundnuts/` and `/oils-oilseeds/raw-groundnuts` title (62 characters) | `Raw Groundnuts (Girnar 4), Sun-Dried & Hand-Sorted \| HariBhari` | `Raw Girnar 4 Groundnuts, Sun-Dried, Hand-Sorted \| HariBhari` (59) |
 | `/oils-oilseeds/raw-groundnuts` description (117 characters) | Short | `Raw shelled Girnar 4 groundnuts, sun-dried and hand-sorted on our farm in Wada, Palghar. 250 g, 500 g and 1 kg packs with the packed-on date.` (141) |
-| Product pages, customer care line | A Gmail address | `care@haribhari.com`, the same as the Contact page. Change it in `/admin/settings` |
+| Product pages, customer care line | A Gmail address | No change. Closed on 3 December 2026: Ankur chose the Gmail address `harileafagritech@gmail.com` for every page, so the Contact page and the footer change instead (pull request https://github.com/harileaf/haribhari/pull/5) |
 
 **Parked on 2 December 2026.** The owner wants to do this table and the Pune and Surat pincodes himself, through the Claude extension in Chrome, as was done for Cloudflare. It waits for Nishit to give him the login to `https://haribhari.com/admin`. Before the prompt is written, the live pages must be read again, and the owner has six questions to answer:
 
 1. Does `https://haribhari.com/admin` open for him in Chrome?
 2. Should the "Curcumin lab-tested" label come off until the report is uploaded, or stay?
-3. Is `care@haribhari.com` a working mailbox that someone reads?
+3. Closed on 3 December 2026: the pages show `harileafagritech@gmail.com`, not `care@haribhari.com`.
 4. Which areas get fruit: Pune city and Surat city only, or the districts too?
 5. In Pune and Surat, does fruit go by courier or by the partners' own delivery? The shop sells fruit only when the courier offers an express service within the zone's day limit. It cannot book a delivery by our own partners.
 6. Are the delivery charges for Pune and Surat decided? The numbers come from the owners.
@@ -269,7 +269,7 @@ Search engines and AI assistants repeat what they read. If two pages say differe
 | How the rice looks | Home page: Karjat 3, Kolam and red rice "look brown or red", bran and germ stay on | Karjat 3 page: "White rice", "creamy, not glossy", "more of the bran layer stays on" |
 | Organic certificate for turmeric | `llms.txt`: turmeric is certified under PGS-India and "the product page shows the certificate number" | Turmeric powder page: no certificate number is shown |
 | Lab test for turmeric | Turmeric pages carry a "Curcumin lab-tested" label | Same page: results "appear on this page as they come in". No report is shown yet |
-| Customer care email | Contact page: care@haribhari.com | Product pages: a Gmail address |
+| Customer care email | Contact page: care@haribhari.com | Product pages: a Gmail address. Settled on 3 December 2026: every page shows `harileafagritech@gmail.com` once pull request 5 is merged |
 
 The rice question matters for search words. If the rice is brown with the bran on, the right word is "unpolished". If it is creamy white after one pass, the right words are "single polished" or "milled once". Use the word that matches the rice in the pack.
 
@@ -315,7 +315,7 @@ Fill this in once and copy it into every account, letter for letter. Google matc
 | Farm address | [OWNER: plot or survey number], Pinjal, Wada taluka, Palghar district, Maharashtra [OWNER: pincode] |
 | Office address | As printed on the product pages (Borivali West, Mumbai 400092) |
 | Phone and WhatsApp | The number on the Contact page |
-| Email | care@haribhari.com |
+| Email | harileafagritech@gmail.com (Ankur, 3 December 2026) |
 | Website | https://haribhari.com |
 
 "Hari bhari" is also an everyday Hindi phrase, so a search for the two words alone will show many unrelated things. This was not tested in search results. To be safe, always write the brand as one word, HariBhari, and put "farm", "Wada" or a product name next to it in page titles and in the profile line of social pages. The Google Business Profile name stays as HariBhari alone (see 2.3).
@@ -591,7 +591,7 @@ The prices shown are the ones on the site on 30 November 2026.
 
 - **Title now:** "Contact HariBhari | Customer Care for Orders & Delivery"
 - **Title:** `Contact HariBhari: Phone, WhatsApp, Email and Farm Address`
-- **Description:** `Call or WhatsApp HariBhari, or write to care@haribhari.com, about an order, a product or a bulk enquiry. Farm at Pinjal, Wada, Palghar. Office in Mumbai.`
+- **Description:** `Call or WhatsApp HariBhari, or write to harileafagritech@gmail.com, about an order, a product or a bulk enquiry. Farm at Pinjal, Wada, Palghar. Office: Mumbai.` (159)
 - **Main heading:** the page has two main headings. Keep one: "Contact HariBhari".
 - **Also:** add the farm address with pincode, a map, a WhatsApp button that opens a chat, the hours when calls are answered, and a line for bulk buyers that links to the bulk orders page.
 

@@ -6,7 +6,7 @@ Date: 2 December 2026. For Ankur and Nishit.
 
 - 79 photos and 3 videos were checked in the 11 folders.
 - **harileaf.org: 19 photos on six pages. Live.** 17 went live first. Two more (threshing, winnowing) were added the same evening, after Ankur said the workers agree.
-- **haribhari.com: 4 photos on four pages, in pull request https://github.com/harileaf/haribhari/pull/3.** Merged on 2 December 2026 at 23:24 India time (merge commit `040c1fc`), on Ankur's word "merge now". GitHub's own check could not start that evening because GitHub had an outage; the same five steps passed on this computer before the merge. **Not live yet at 23:40:** the shop is published by a GitHub job, and GitHub had not started that job. It should start by itself when GitHub recovers. If the four pages still show no farm photo on 3 December, the job must be started again (ask Claude, or push any small change to `main`).
+- **haribhari.com: 4 photos on four pages, in pull request https://github.com/harileaf/haribhari/pull/3.** Merged on 2 December 2026 at 23:24 India time (merge commit `040c1fc`), on Ankur's word "merge now". GitHub's own check could not start that evening because GitHub had an outage; the same five steps passed on this computer before the merge. **Live since 2 December 2026, 23:45 India time.** GitHub's publish job first failed at its last step: Cloudflare's API answered "unknown error" (code 10002). The same job was run again with no change and passed. Checked from outside at 23:46: all four pages show the photos, and the 24 photo files answer with the right type and the 30-day cache rule.
 - The 3 videos are cleared for Instagram Reels and YouTube Shorts. They are not on the websites, because they are too small for a web page.
 - Three subjects you named were not in the folders: organic manure making, land preparation for Patasha muskmelon, raw groundnuts.
 
@@ -51,7 +51,7 @@ Checked after publishing: all six pages answer 200, all 76 photo files of the fi
 
 Not changed: `/investors/`, `/about/`, `/registrations/`, `/contact/`. None of the photos fits these pages better than text does.
 
-## Table 2: haribhari.com (merged; waiting for GitHub to publish)
+## Table 2: haribhari.com (live since 2 December 2026)
 
 | # | Page | Place on the page | The photo shows | Source file | What it replaces |
 |---|---|---|---|---|---|
@@ -139,10 +139,10 @@ A request is not required. Google and Bing find a new photo when they next read 
 | harileaf.org | `https://harileaf.org/technology/` | Already in Prompt A3 | Prompt B2 |
 | harileaf.org | `https://harileaf.org/produce/` | Already in Prompt A3 | Prompt B2 |
 | harileaf.org | `https://harileaf.org/natural-farming/` | Already in Prompt A3 | Prompt B2 |
-| haribhari.com | `https://haribhari.com/about/` | Prompt A4, 4 December or later, after the merge | Prompt B2, after the merge |
-| haribhari.com | `https://haribhari.com/contact/` | Prompt A4 | Prompt B2, after the merge |
-| haribhari.com | `https://haribhari.com/learn/carbide-free-mangoes-hay-ripening/` | Prompt A4 | Prompt B2, after the merge |
-| haribhari.com | `https://haribhari.com/learn/polished-vs-unpolished-rice/` | Prompt A4 | Prompt B2, after the merge |
+| haribhari.com | `https://haribhari.com/about/` | Prompt A4, 4 December or later | Prompt B2 |
+| haribhari.com | `https://haribhari.com/contact/` | Prompt A4 | Prompt B2 |
+| haribhari.com | `https://haribhari.com/learn/carbide-free-mangoes-hay-ripening/` | Prompt A4 | Prompt B2 |
+| haribhari.com | `https://haribhari.com/learn/polished-vs-unpolished-rice/` | Prompt A4 | Prompt B2 |
 
 Google allows about ten requests a day for the whole account. Prompt A3 uses all ten on 3 December. So the four shop addresses go on a later day.
 

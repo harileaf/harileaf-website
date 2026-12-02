@@ -118,8 +118,8 @@ Go to business.google.com on a phone, signed in with the same company account.
 | Map pin | Drag the pin onto the farm gate. Google often places village addresses wrongly |
 | Do you provide deliveries or home visits? | **Yes** |
 | Areas you serve | Add the places within about two hours' drive: Wada, Vikramgad, Palghar, Vasai-Virar, Bhiwandi, Kalyan, Thane and Mumbai. Leave out Pune and Surat. Google's limit is about two hours from the base |
-| Phone number | `+91 98209 66177`, the number on the shop's Contact page. It must be a number you answer |
-| Additional phone, added afterwards under Edit profile, then Contact | `+91 92206 61678`. Google shows the first number most widely and may not show the second everywhere |
+| Phone number | `+91 98209 66177`, the first number on both websites. It must be a number you answer |
+| Additional phone, added afterwards under Edit profile, then Contact | `+91 92206 61678`, the second number on both websites. Google shows the first number most widely and may not show the second everywhere |
 | Website | `https://haribhari.com/` |
 | Hours | Every day of the week, `8:00 am` to `6:00 pm` |
 | Opening date | `December 2025` |
@@ -136,6 +136,50 @@ Description to paste (it is within Google's limit of 750 characters, and has no 
 (688 characters.)
 
 **Status on 1 December 2026:** the profile is created in the company account. Name HariBhari, category Farm, address "Opposite Prayjyot bungalow, Pinjal village, Wada, Maharashtra 421303", phone +91 98209 66177, website https://haribhari.com/, hours every day 8 am to 6 pm. It is not verified, so it is not public yet. A first attempt had picked up an existing Maps place called "Pinjal Wada" (a housing complex, not our farm). That place was removed from the account without changing it, and a new profile was made. Verification is planned by video at the farm in about a month. Photos were added by the owner. Five custom services were added with no prices: home delivery in Mumbai, Pune and Surat; mango boxes by courier to other cities; bulk supply for shops, hotels and traders; supply for exporters; farm visits (8 am to 6 pm, "please call before you come"). Products: Karjat 3 rice, Kolam rice from Wada, red rice, turmeric powder, turmeric fingers and Kesar mangoes (in season), each linked to its shop page with no price. Dals, groundnut oil and raw groundnuts are to be added when back in stock.
+
+### The second phone number (Ankur's decision, 2 December 2026)
+
+Ankur decided on 2 December 2026 that two numbers are public, in this order: `+91 9820966177 | +91 9220661678`.
+
+| Place | State on 3 December 2026, 00:50 India time |
+|---|---|
+| harileaf.org, Contact page | Live. Both numbers are call links. Below them: "WhatsApp: first number \| second number", one WhatsApp link for each number (since 3 December) |
+| harileaf.org, company details that search engines read | Live. Two customer support contacts, one for each number |
+| haribhari.com, footer on every page, and Contact page | Live since 3 December 2026, 00:38 India time (pull request https://github.com/harileaf/haribhari/pull/4, merge commit `c77def9`, merged on Ankur's word "yes merge pull request 4"). Checked from outside on ten pages. Since 3 December 2026, 01:13 India time (pull request https://github.com/harileaf/haribhari/pull/5, merge commit `c6dc20c`), the footer note reads "(phone and WhatsApp)" and the second number on the Contact page opens WhatsApp |
+| haribhari.com, "Customer care" line on product pages and in order emails | Not changed. This is one number held in the store settings (admin pages) |
+| Google Business Profile "HariBhari" | Done on 3 December 2026 with Prompt G1. The profile now holds `098209 66177` (marked primary) and `092206 61678` (additional). Google shows both in Indian local format with a leading 0. Google showed no review message. The profile is still not verified, so neither number is public on Google until the video verification is done |
+
+Confirmed by Ankur on 3 December 2026: the second number is also on WhatsApp.
+
+#### Prompt G1: add the second phone number to the Google Business Profile
+
+Run on 3 December 2026 in the company account. Result: the second number was added, nothing else was changed, and verification was not started. The prompt is kept here for the record.
+
+```
+You are working in my Chrome. I am signed in to Google with our company account. Open Google Business Profile (business.google.com) and open the profile named HariBhari. Tell me which Google account is signed in. If there is no profile named HariBhari, stop: it is the wrong account.
+
+Do only this.
+STEP 1. Click "Edit profile", then "Contact". Note the phone number or numbers shown now.
+STEP 2. If +91 92206 61678 is not there, add it as an additional phone number (country India, +91, number 92206 61678) and save. Keep +91 98209 66177 as the first number. Do not remove or reorder any number.
+STEP 3. Open "Contact" again and read back the numbers shown.
+
+Do not change the name, address, category, hours, website, services, photos or any other field. Do not start verification. Do not add or remove any user. If Google asks for a password or a code, or says the change needs verification, stop and tell me.
+
+REPORT: the account, the numbers before, the numbers after, any message Google showed (for example "pending review"), and anything you skipped or were not sure about.
+```
+
+### The contact email (Ankur's decision, 3 December 2026)
+
+Ankur asked on 3 December 2026 that any page of the two websites showing `care@haribhari.com` shows `harileafagritech@gmail.com`.
+
+| Place | State on 3 December 2026 |
+|---|---|
+| harileaf.org | Nothing to change. No page showed `care@haribhari.com`. The pages show `contact@harileaf.org`, and the Contact page also shows `harileafagritech@gmail.com` |
+| haribhari.com, footer on every page, Contact page and company details for search engines | `care@haribhari.com` was on 45 pages. Changed in pull request https://github.com/harileaf/haribhari/pull/5. Live since 3 December 2026, 01:13 India time (merge commit `c6dc20c`, merged on Ankur's word "yes merge pull request"). Checked from outside on 46 addresses: no page shows `care@haribhari.com` |
+| haribhari.com, product pages, refund, shipping and grievance pages, and order emails | Nothing to change. These take the customer care email from the store settings, which already hold `harileafagritech@gmail.com` |
+| haribhari.com, Privacy page | Not changed. It shows `privacy@haribhari.com`. Ankur asked only about the care address |
+
+Order emails are still sent from `orders@haribhari.com`. A reply from a customer goes to the customer care email in the store settings.
 
 ### More categories, added after the first screen
 

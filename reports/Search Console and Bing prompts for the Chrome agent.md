@@ -416,7 +416,7 @@ Next look at Bing: about 5 December 2026, read only. Check that harileaf.org sti
 
 ## After the farm photos (2 December 2026)
 
-Farm photos were added to six pages of harileaf.org on 2 December 2026 (live), and to four pages of haribhari.com (pull request https://github.com/harileaf/haribhari/pull/3, merged on 2 December at 23:24 India time). The shop pages show the photos only after GitHub has run the publish job, which was held up that night by a GitHub incident. Below, "after the merge" means: after the four shop pages show the photos. The full list is in `Farm photos used on both websites.md`.
+Farm photos were added to six pages of harileaf.org on 2 December 2026 (live), and to four pages of haribhari.com (pull request https://github.com/harileaf/haribhari/pull/3, merged on 2 December at 23:24 India time, live since 23:45). The full list is in `Farm photos used on both websites.md`.
 
 Google and Bing find a new photo when they next read the page. A request is not required. It only makes the next read come sooner.
 
@@ -428,14 +428,14 @@ Google and Bing find a new photo when they next read the page. A request is not 
 | harileaf.org | `https://harileaf.org/technology/` | In Prompt A3 | Prompt B2 |
 | harileaf.org | `https://harileaf.org/produce/` | In Prompt A3 | Prompt B2 |
 | harileaf.org | `https://harileaf.org/natural-farming/` | In Prompt A3 | Prompt B2 |
-| haribhari.com | `https://haribhari.com/about/` | Prompt A4, after the merge | Prompt B2, after the merge |
-| haribhari.com | `https://haribhari.com/contact/` | Prompt A4, after the merge | Prompt B2, after the merge |
-| haribhari.com | `https://haribhari.com/learn/carbide-free-mangoes-hay-ripening/` | Prompt A4, after the merge | Prompt B2, after the merge |
-| haribhari.com | `https://haribhari.com/learn/polished-vs-unpolished-rice/` | Prompt A4, after the merge | Prompt B2, after the merge |
+| haribhari.com | `https://haribhari.com/about/` | Prompt A4 | Prompt B2 |
+| haribhari.com | `https://haribhari.com/contact/` | Prompt A4 | Prompt B2 |
+| haribhari.com | `https://haribhari.com/learn/carbide-free-mangoes-hay-ripening/` | Prompt A4 | Prompt B2 |
+| haribhari.com | `https://haribhari.com/learn/polished-vs-unpolished-rice/` | Prompt A4 | Prompt B2 |
 
-Google allows about ten requests a day for the whole account. Prompt A3 uses all ten on 3 December. So Prompt A4 must run on a later day: 4 December 2026 or after, and only after the shop pull request is merged.
+Google allows about ten requests a day for the whole account. Prompt A3 uses all ten on 3 December. So Prompt A4 must run on a later day: 4 December 2026 or after. The four shop pages have shown the photos since 2 December, 23:45.
 
-### Prompt A4: Google, four shop pages (4 December 2026 or later, after the merge)
+### Prompt A4: Google, four shop pages (4 December 2026 or later)
 
 ```
 You are working in my Chrome. I am signed in to Google with our company account. Open Google Search Console (search.google.com/search-console) and choose the haribhari.com property. Tell me which Google account is signed in. If haribhari.com is not in the property list, stop: it is the wrong account.
@@ -453,7 +453,7 @@ REPORT: the account, then one line for each address: what Google said, the last 
 
 ### Prompt B2: Bing, the pages with new photos
 
-Bing allows 100 addresses a day for each site, so this can run on any day. On 2 December Bing showed no indexed page for either site yet and said its numbers can take up to 48 hours, so the read-only part gives more on 4 or 5 December. Run the harileaf.org part now. Run the haribhari.com part only after the shop pull request is merged: if it is not merged yet, delete the four haribhari.com lines before pasting.
+Bing allows 100 addresses a day for each site, so this can run on any day. On 2 December Bing showed no indexed page for either site yet and said its numbers can take up to 48 hours, so the read-only part gives more on 4 or 5 December. Both parts can run now: the four shop pages have shown the photos since 2 December, 23:45.
 
 ```
 You are working in my Chrome. I am signed in to Bing Webmaster Tools (www.bing.com/webmasters) with our company account. Tell me which account is signed in and which sites you see. If harileaf.org and haribhari.com are not both there, stop: it is the wrong account.
