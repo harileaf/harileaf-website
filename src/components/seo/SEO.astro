@@ -55,7 +55,7 @@ const {
 
 // ── Site defaults from CMS ────────────────────────────────────────────────────
 const SITE_NAME    = siteJson.title       ?? 'HariLeaf Agritech';
-const SITE_DESC    = siteJson.description ?? 'Harileaf Agri Tech LLP farms at Pinjal, Wada, Maharashtra, India.';
+const SITE_DESC    = siteJson.description ?? 'Harileaf Agri Tech LLP farms at Pinjal, Wada, Palghar district, Maharashtra, India.';
 const DEFAULT_OG   = siteJson.defaultOgImage ?? '/images/brand/og-default.png';
 const SITE_BASE    = (Astro.site ?? new URL('https://harileaf.org')).origin;
 
@@ -88,8 +88,8 @@ const ogImageUrl = resolveImage(ogImage);
 
 // Keywords: search engines ignore this tag; kept short and true.
 const pageKeywords = keywords ?? (PRODUCE_PATH.test(Astro.url.pathname)
-  ? 'bulk farm produce, wholesale fruit and vegetables, rice, millets, pulses, mango, chikoo, Wada, Maharashtra, India'
-  : 'HariLeaf, Harileaf Agri Tech LLP, natural farming, precision farming, soil testing, drip irrigation, farm in Wada, Maharashtra, India');
+  ? 'bulk farm produce, wholesale fruit and vegetables, rice, millets, pulses, mango, chikoo, Wada, Palghar, Maharashtra, India'
+  : 'HariLeaf, Harileaf Agri Tech LLP, natural farming, precision farming, soil testing, drip irrigation, farm in Wada, farm in Palghar, Maharashtra, India');
 ---
 
 <!-- Primary -->

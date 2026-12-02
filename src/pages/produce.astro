@@ -15,9 +15,9 @@ import { DEFAULT_PRODUCE } from '../lib/cms';
 import { groupProduce } from '../lib/produce-groups';
 import { LINES, SHOP_URL } from '../lib/facts';
 
-const title = 'Bulk Farm Produce from Wada, Maharashtra | HariLeaf';
+const title = 'Bulk Farm Produce from Wada, Palghar, Maharashtra | HariLeaf';
 const description =
-  'Rice, millets, pulses, mangoes, chikoo, melons, vegetables and flowers grown at Pinjal, Wada, Maharashtra. Bulk and wholesale enquiries welcome.';
+  'Rice, millets, pulses, mangoes, chikoo, melons, vegetables and flowers grown at Wada, Palghar district, Maharashtra. Bulk and wholesale enquiries welcome.';
 
 const groups = groupProduce(DEFAULT_PRODUCE);
 ---
@@ -25,8 +25,8 @@ const groups = groupProduce(DEFAULT_PRODUCE);
 <PageLayout {title} {description} path="/produce/" crumb="Bulk Supply">
   <PageHero
     label="Bulk and wholesale supply"
-    title="Bulk farm produce from Pinjal, Wada"
-    intro="We grow grains, pulses, fruits, vegetables and flowers on our farm at Pinjal village, Wada, Maharashtra, and supply them in bulk to wholesale buyers, shops and processors."
+    title="Bulk farm produce from Wada, Palghar district"
+    intro="We grow grains, pulses, fruits, vegetables and flowers on our farm at Pinjal village, Wada, Palghar district, Maharashtra, and supply them in bulk to wholesale buyers, shops and processors."
   >
     <LinkButton href="#bulk-request">Send a bulk enquiry</LinkButton>
     <LinkButton href={SHOP_URL} variant="secondary">Buying for your home? Shop at HariBhari</LinkButton>

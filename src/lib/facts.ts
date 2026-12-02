@@ -8,18 +8,18 @@
  * Wording rules that go with these facts:
  *  - Do not write "organic produce" or "certified". The certificate is applied for, not issued.
  *  - Do not write "tie-up" for a buyer without a signed agreement.
- *  - Do not name a farm location other than Pinjal, Wada, Maharashtra.
+ *  - Do not name a farm location other than Pinjal, Wada, Palghar district, Maharashtra.
  *  - Do not promise yield or income.
  */
 
 export const LEGAL_NAME = 'Harileaf Agri Tech LLP';
 export const SHOP_URL = 'https://haribhari.com/';
 
-export const FARM_PLACE = 'Pinjal village, Wada, Maharashtra';
+export const FARM_PLACE = 'Pinjal village, Wada, Palghar district, Maharashtra';
 export const OFFICE = 'Borivali, Mumbai, Maharashtra, India';
 
 export const LINES = {
-  farm: 'Our farm is at Pinjal village, Wada, Maharashtra. It is 60 acres on a registered 10-year lease, of which 45 acres are cultivable.',
+  farm: 'Our farm is at Pinjal village, Wada, Palghar district, Maharashtra. It is 60 acres on a registered 10-year lease, of which 45 acres are cultivable.',
   gujarat: 'We are in the process of leasing farm land from farmers in Gujarat.',
   soil: 'We test our soil and plan nutrients for each crop. Our aim is produce with good nutrient, vitamin and mineral content.',
   labReports: 'Lab test reports are shared on request.',
