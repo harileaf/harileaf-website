@@ -1,5 +1,6 @@
 /**
- * The six HariBhari product cards (infographics), shown through <ProductRangeCard name="…" />.
+ * The HariBhari cards (infographics): six product cards and four company cards (objective, vision,
+ * approach, practice). They are shown through <ProductRangeCard name="…" />.
  *
  * The pictures are in public/images/infographics/ as <file>-<width>.avif and <file>-<width>.webp.
  * The owners made the cards on 30 November 2026. Search engines and screen readers cannot read
@@ -212,12 +213,64 @@ export const PRODUCT_CARDS = {
     made: 'Kesar mangoes are picked by hand and ripened in hay, without carbide.',
     source: `${IFCT} Muskmelon is the orange-fleshed kind. They are not tests of our fruit.`,
   },
+  // The four company cards, made on 3 December 2026. The words are the owners' own statements
+  // of that day, put in plain English without changing their meaning, and steps they have confirmed.
+  // `caption` is the statement of the card.
+  objective: {
+    ...size,
+    file: 'haribhari-our-objective',
+    title: 'Our objective',
+    alt: 'HariBhari card, our objective: to produce food with a high content of nutrients and vitamins',
+    caption: 'To produce food with a high content of nutrients and vitamins.',
+    items: [
+      { name: 'On the farm', detail: 'We test the soil and plan the nutrients for each crop.' },
+      { name: 'After the harvest', detail: 'We process the food so that its nutrients and vitamins are not destroyed.' },
+    ],
+    extra: 'We state our own nutrient figures only from a lab report.',
+  },
+  vision: {
+    ...size,
+    file: 'haribhari-our-vision',
+    title: 'Our vision',
+    alt: 'HariBhari card, our vision: as a consumer, you pay for nutrients. We measure value by the nutrients in each gram of food, for each rupee you pay',
+    caption: 'As a consumer, you pay for nutrients.',
+    items: [{ name: 'How we measure value', detail: 'By the nutrients in each gram of food, for each rupee you pay.' }],
+  },
+  approach: {
+    ...size,
+    file: 'haribhari-our-approach',
+    title: 'Our approach',
+    alt: 'HariBhari card, our approach: we follow the old methods, not regular commercial processing',
+    caption: 'We follow the old methods, not regular commercial processing.',
+    items: [
+      { name: 'Why', detail: 'Regular commercial processing can destroy nutrients and vitamins in food.' },
+      { name: 'What we do instead', detail: 'We mill once, grind on stone, press cold and churn by hand, in small lots.' },
+    ],
+  },
+  practice: {
+    ...size,
+    file: 'haribhari-our-practice',
+    title: 'Our practice',
+    alt: 'HariBhari card, our practice: what we do for soil, rice, turmeric, groundnut oil, ghee and mangoes',
+    caption: 'What we do on the farm and after the harvest.',
+    items: [
+      { name: 'Soil', detail: 'Tested. Nutrients are planned for each crop.' },
+      { name: 'Rice', detail: 'Cut by hand, dried in the sun, milled once.' },
+      { name: 'Turmeric', detail: 'Boiled, dried in the sun, ground slowly on a stone chakki.' },
+      { name: 'Groundnut oil', detail: 'Pressed cold. Not refined.' },
+      { name: 'Ghee', detail: 'Milk of our Gir cows and desi cows. Churned by hand by the bilona method.' },
+      { name: 'Mangoes', detail: 'Picked by hand and ripened in hay, without carbide.' },
+    ],
+  },
 } as const satisfies Record<string, ProductCard>;
 
 export type ProductCardName = keyof typeof PRODUCT_CARDS;
 
-/** The cards in the order they are numbered: the range first, then 1 to 5. */
+/** The product cards in the order they are numbered: the range first, then 1 to 5. */
 export const PRODUCT_CARD_ORDER: readonly ProductCardName[] = ['range', 'oils', 'rice', 'dals', 'spices', 'fruits'];
+
+/** The company cards, in the order a reader should meet them. */
+export const COMPANY_CARD_ORDER: readonly ProductCardName[] = ['objective', 'vision', 'approach', 'practice'];
 
 /** Address of one file of a card. */
 export function productCardSrc(name: ProductCardName, width: number, ext: 'avif' | 'webp'): string {

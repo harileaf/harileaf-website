@@ -23,7 +23,7 @@ export interface FarmPhoto {
 export const FARM_PHOTOS = {
   'rice-panicles-reaper-harvest': {
     width: 1200, height: 1500, widths: [480, 800, 1200],
-    alt: 'Ripe rice panicles in the front, and behind them a tractor reaper cutting the paddy on the farm at Pinjal',
+    alt: 'Ripe rice panicles in the front, and behind them a worker with a reaper on the farm at Pinjal',
     caption: 'Rice harvest at Pinjal, October 2026.',
   },
   'paddy-plots-bund-monsoon': {
@@ -63,8 +63,9 @@ export const FARM_PHOTOS = {
   },
   'rice-harvest-reaper': {
     width: 800, height: 600, widths: [480, 800],
-    alt: 'Rice panicles in the front, and a tractor reaper cutting the crop behind them',
-    caption: 'Harvest: a tractor reaper cuts the paddy, October 2026.',
+    alt: 'Ripe rice panicles in the front, and behind them a worker clearing grass with a reaper',
+    // The owner, 3 December 2026: the paddy is cut by hand; the reaper was used to clear grass.
+    caption: 'Harvest: the paddy is cut by hand. The reaper in the photo clears grass, October 2026.',
   },
   'paddy-sheaves-stack': {
     width: 800, height: 600, widths: [480, 800],

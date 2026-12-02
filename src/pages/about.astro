@@ -6,7 +6,9 @@ import Block from '../components/blocks/Block.astro';
 import Card from '../components/blocks/Card.astro';
 import FactTable from '../components/blocks/FactTable.astro';
 import LinkButton from '../components/blocks/LinkButton.astro';
+import ProductRangeCard from '../components/blocks/ProductRangeCard.astro';
 import { LINES, OFFICE, SHOP_URL } from '../lib/facts';
+import { COMPANY_CARD_ORDER } from '../lib/product-cards';
 
 const title = 'About HariLeaf | Harileaf Agri Tech LLP, Maharashtra';
 const description =
@@ -60,6 +62,23 @@ const company = [
       <Card title="Facts we can show">
         <p>We state only what we do today. Anything applied for or planned is marked that way on this site.</p>
       </Card>
+    </div>
+  </Block>
+
+  <Block
+    id="objective"
+    label="What we work for"
+    title="Our objective, vision, approach and practice"
+    intro="Four cards say what we aim for and how we work. A card opens at full size when you click it. The same words are under each card as text."
+  >
+    <div class="grid max-w-5xl items-start gap-x-8 gap-y-12 sm:grid-cols-2">
+      {COMPANY_CARD_ORDER.map((name) => (
+        <ProductRangeCard {name} sizes="(min-width: 1100px) 496px, (min-width: 640px) 46vw, 100vw" />
+      ))}
+    </div>
+    <div class="mt-10 flex flex-wrap gap-4">
+      <LinkButton href="/how-we-farm/#how-it-is-made">How each food is made</LinkButton>
+      <LinkButton href="/produce/#shop-range" variant="secondary">What our shop sells</LinkButton>
     </div>
   </Block>
 
