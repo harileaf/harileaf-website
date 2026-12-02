@@ -21,7 +21,7 @@ What this means:
 
 - **haribhari.com is open.** Nothing needs to change there except the small additions in section 3.
 - **harileaf.org is partly closed to AI.** Cloudflare refuses several AI crawlers at the door, and its `robots.txt` tells more of them to stay away. PerplexityBot is an AI search engine's crawler, so harileaf.org cannot appear in Perplexity today. Google-Extended is closed, so the Gemini app cannot use the site's pages.
-- **haribhari.org** forwards every address to harileaf.org, so it follows whatever harileaf.org does. It should forward to haribhari.com (see the SEO file, point 1.2).
+- **haribhari.org** forwards every address to harileaf.org, so it follows whatever harileaf.org does. Owner's decision on 2 December 2026: it stays that way. Do not change it.
 
 One limit of the test: the requests came from this computer using each crawler's name, not from the real crawlers. The Cloudflare dashboard shows what the real crawlers get. Section 5 says where to look.
 
@@ -32,7 +32,7 @@ Cloudflare has changed the names of these settings more than once, so the label 
 | No. | Where to look | Set it to | Why |
 |---|---|---|---|
 | 1 | Security, then Settings. Filter by "Bot traffic". Open "Block AI bots", or "Configure AI bot policies" | "Do not block". If the screen shows three groups (Search, Agent, Training), set all three to Allow | This is the setting that refuses GPTBot, ClaudeBot and PerplexityBot on harileaf.org today |
-| 2 | Same page: "Instruct AI bot traffic with robots.txt", also called managed robots.txt or "Bot Preference Sync" | Off | This is what adds Cloudflare's block to the top of harileaf.org's `robots.txt`. After turning it off, open `/robots.txt` and check that the lines between "BEGIN Cloudflare Managed content" and "END Cloudflare Managed Content" are gone |
+| 2 | "Instruct AI bot traffic with robots.txt", also called managed robots.txt or "Bot Preference Sync". On 2 December 2026 it was found under AI Crawl Control, then Preferences, not on the Security page | Off | This is what adds Cloudflare's block to the top of harileaf.org's `robots.txt`. After turning it off, open `/robots.txt` and check that the lines between "BEGIN Cloudflare Managed content" and "END Cloudflare Managed Content" are gone |
 | 3 | AI Crawl Control (in the left menu of the domain) | Every crawler set to Allow. No crawler set to Block or to charge | This page lists each AI crawler by name and shows how many requests were allowed or blocked |
 | 4 | Security, then Settings: "Bot Fight Mode" | Off, unless the site is under attack | It can challenge AI search crawlers even when `robots.txt` allows them. If it must stay on, check step 9 every week |
 | 5 | Security, then Settings: "AI Labyrinth" | Off | It feeds made-up pages to AI crawlers it does not trust |
@@ -45,8 +45,8 @@ Three related jobs in Cloudflare, from the SEO files:
 
 | Job | Where | What |
 |---|---|---|
-| Send `www.haribhari.com` to `haribhari.com` | Rules, then Redirect Rules | Permanent redirect (301), keeping the rest of the address |
-| Send `haribhari.org` to `haribhari.com` | Rules, then Redirect Rules | Permanent redirect (301), keeping the rest of the address. Today it goes to harileaf.org |
+| Send `www.haribhari.com` to `haribhari.com` | Rules, then Redirect Rules | Permanent redirect (301), keeping the rest of the address. Leave addresses under `/api/` alone (see the status of 2 December below) |
+| `haribhari.org` | No change | Owner's decision on 2 December 2026: haribhari.org keeps forwarding to harileaf.org |
 | Send the shop pages on harileaf.org to the same pages on haribhari.com | Rules, then Bulk Redirects, or in the site code | Permanent redirect (301) for `/shop/`, `/rice/…`, `/spices/…`, `/turmeric/`, `/produce/`, `/our-process/`, `/learn/…`, `/recipes/…` |
 
 ### One decision for the owners
@@ -194,3 +194,50 @@ Notes for harileaf.org:
 - The Cloudflare block list is gone from harileaf.org/robots.txt. It now matches haribhari.com: everything open except admin, cart, checkout and similar private paths.
 - haribhari.com was already open to all of these crawlers, with the same settings.
 - Nothing for Nishit to change here. If the site's own robots.txt is edited later, keep AI crawlers allowed.
+
+## Status on 2 December 2026
+
+Decided by the owner: a person who types haribhari.org should land on harileaf.org. That is what happens today. The row about haribhari.org in section 2 is closed.
+
+Checked from outside on this date:
+
+- Neither `robots.txt` carries a Cloudflare block or a "Content-Signal" line.
+- Twelve crawler names get a normal answer (200) on both sites.
+- The old shop addresses on harileaf.org (`/shop/`, `/rice/…`, `/turmeric/`, `/learn/`, `/recipes/`) forward to the same pages on haribhari.com. This was done in the site code on 1 December, so no Cloudflare rule is needed for it.
+- `www.harileaf.org` forwards to `harileaf.org`, keeping the rest of the address.
+
+`robots.txt` files, also on 2 December 2026:
+
+- **harileaf.org: published.** The file is now the one in section 4, with 18 AI crawlers named in one group (commit `8738071` on `main`). A new test, `tests/robots.test.ts`, reads the file the way a crawler does and checks that every group closes the same paths. Checked on the live site: 19 `User-agent` lines, twelve crawler names get 200, and the old shop addresses still forward.
+- **haribhari.com: published.** The same 18 names, with the shop's eight closed paths, and the same kind of test (`tests/unit/robots.test.ts`). It went live with pull request #2 (`eb01e04` on `main`). Checked on the live shop: 19 `User-agent` lines, 16 `Disallow` lines, both sitemaps, and twelve crawler names get 200.
+
+Done in the Cloudflare dashboard on 2 December 2026, by the Claude extension in the owner's Chrome:
+
+| No. | Domain | Job | State |
+|---|---|---|---|
+| 1 | haribhari.com | Rules, then Redirect Rules: add one rule that sends `www.haribhari.com` to `haribhari.com`, 301, keeping the path and the query, for every address except those under `/api/`. Do not use the ready-made rule "Redirect from WWW to root" as it is, because it also forwards `/api/`, where Razorpay and the courier post | Done. The rule is named "Redirect from WWW to root". Tested from outside: 21 addresses on `www` forward in one step with the query kept, addresses under `/api/` are not forwarded, and the main address is unchanged. The values and the full test list are in `reports/HariBhari SEO optimization points.md`, under "Done on 2 December 2026: the Cloudflare rule for `www`" |
+| 2 | haribhari.com and harileaf.org | Caching, then Configuration: "Crawler Hints" on | Done. haribhari.com was off and is now on. harileaf.org was already on |
+| 3 | haribhari.com and harileaf.org | Read the settings in rows 1 to 7 of section 2 once more | Done. See the table below |
+
+The prompt that was used is in `reports/Cloudflare prompt for the Chrome agent.md`.
+
+What the dashboard showed on 2 December:
+
+| Setting | haribhari.com | harileaf.org | Wanted |
+|---|---|---|---|
+| AI crawler policy: Search, Agent, Training | Allow, Allow, Allow | Allow, Allow, Allow | All Allow |
+| Managed `robots.txt` (Bot Preference Sync) | Was on. Turned off later on 2 December | Was on. Turned off later on 2 December | Off |
+| Bot Fight Mode | Off | Off | Off |
+| AI Labyrinth | Off | Off | Off |
+| Under Attack Mode | Off | Off | Off |
+| Security level | No setting. Cloudflare has removed the Low, Medium, High choice | Same | Not applicable |
+| Custom firewall rules | None | None | None that block a country or a crawler |
+| AI Crawl Control | 0 of 36 crawlers blocked | 0 of 36 blocked | None blocked |
+| Blocked or challenged in the last 7 days, sampled log | Googlebot 1. bingbot, OAI-SearchBot, GPTBot, ClaudeBot, PerplexityBot 0 | Googlebot 1, GPTBot 2, ClaudeBot 2, PerplexityBot 3. bingbot, OAI-SearchBot 0 | 0 |
+| Rate limit rule "Store API per-IP limit" on `/api/store/*` | Present | Present | Nishit's rule. Leave it |
+
+Three notes on this table:
+
+1. **Managed `robots.txt` was on. It is now off on both sites.** It was adding nothing: on 30 November, when Training was on Disallow, it put a block into harileaf.org's file, and the block went away on 1 December when Training was set to Allow. It was turned off on 2 December so that a later change of policy cannot write a block into the file. The three policies stayed on Allow. The switch is not where section 2 says. It is under AI Crawl Control, then Preferences, and is named "Bot Preference Sync". After the change both `robots.txt` files were read from outside three ways (normal, a fresh copy, and under the name GPTBot). Neither has a Cloudflare line or a "Content-Signal" line, and all twelve crawler names still get 200 on the home page and on `llms.txt` of both sites.
+2. **The blocked rows for GPTBot, ClaudeBot and PerplexityBot on harileaf.org are most likely our own tests.** They are dated 30 November to 1 December and came mostly from India. On 30 November these three names were tested from Ankur's computer and were refused (section 1). The setting was changed on 1 December. The same names got a normal answer on 2 December. The real crawlers work mainly from the United States.
+3. **The one Googlebot row on each domain was not Google.** Both requests came on 1 December at 00:55 IST from Cloudflare's own network (AS13335), not from Google's (AS15169), and asked for `/wp-config.php`. That is a scanner looking for a WordPress site under a false name. Cloudflare's free managed rules blocked it, which is what they are for. The real Googlebot had no blocked row on either site in the seven days. Nothing to fix.

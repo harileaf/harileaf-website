@@ -1,221 +1,233 @@
 # HariLeaf company website SEO points for Nishit
 
-Checked against the live pages of harileaf.org on 30 November 2026.
+Written on 2 December 2026. This file replaces the file of the same name dated 30 November 2026.
 
-This file is about harileaf.org, the company website of Harileaf Agri Tech LLP. The shop, haribhari.com, has its own file: `reports/HariBhari SEO optimization points.md`. Do the shop first and this site second.
+The old file was written for bulk buyers and exporters. The owner has since said that harileaf.org is written for investors first. The facts and the page plan are in `reports/HariLeaf website rewrite plan and confirmed facts.md`.
 
-No website code was changed while preparing this file.
+## Status
+
+| Item | Status on 2 December 2026 |
+|---|---|
+| Published | Yes. The owner said "publish" on 2 December 2026. harileaf.org shows the new pages |
+| Code | On the `main` branch. Four commits: `56b023b` (rewrite), `61c29d9` (phone menu), `38ff54c` (Palghar district), `e365e9e` (crop list) |
+| Unit tests | 21 of 21 pass |
+| `astro check` | 0 errors, 0 warnings |
+| Build and deploy | Both passed on GitHub |
+| Live check | All 12 pages open. Each has one main heading, no broken picture and no sideways scroll. The old addresses forward |
+
+The shop, haribhari.com, has its own file: `reports/HariBhari SEO optimization points.md`. It comes next.
 
 ## Part 1: The job of each website
 
-Two websites help only if each one has its own job. If both carry the same pages, Google has to choose one and the other is wasted.
-
 | Subject | Lives on | The other site |
 |---|---|---|
-| Buying packs for the home: rice, dals, spices, oil, fruit | haribhari.com | harileaf.org links to it |
-| Guides and recipes | haribhari.com | harileaf.org links to it |
-| The company: who we are, the legal name, registrations | harileaf.org | haribhari.com links to it from the footer |
-| The farm: where it is, how big, who works there | harileaf.org, with a short version on haribhari.com's "Our farm" page | Each links to the other |
-| Bulk supply to traders, mandis, processors and large buyers | harileaf.org | haribhari.com has one short page that sends trade buyers here |
-| Supply for exporters and buyers outside India | harileaf.org | haribhari.com's "Outside India" page sends importers here |
-| Work and wages in the village, for government and banks | harileaf.org | Not on the shop |
-| Press and company facts | harileaf.org | Not on the shop |
+| Investors, private and government | harileaf.org | Not on the shop |
+| The company, the farm, how we farm, technology | harileaf.org | The shop has a short "Our farm" page that links here |
+| Bulk and wholesale supply | harileaf.org, page `/produce/` | The shop sends trade buyers here |
+| Natural farming consultancy and farm care for land owners | harileaf.org, page `/natural-farming/` | Not on the shop |
+| Status of registrations and certificates | harileaf.org, page `/registrations/` | Not on the shop |
+| Buying for the home, guides and recipes | haribhari.com | harileaf.org links to it from the menu, the footer and four pages |
 
-Why trade and export sit on the company site: a buyer who places a bulk or export order deals with Harileaf Agri Tech LLP. That is the name on the invoice, the FSSAI licence and any export registration. The buyer will search that name, and should land on a site that talks to them.
+Do not put the same text on both sites. Google then has to choose one page and the other is wasted.
 
-This changes one earlier suggestion. The shop file used to place the wholesale and exporter pages on haribhari.com. They now belong here, and the shop file has been updated to match.
+## Part 2: The pages, with title, description and main heading
 
-## Part 2: Fix these first
-
-| No. | Problem found on 30 November 2026 | What to do |
-|---|---|---|
-| 1 | The whole shop is still open on harileaf.org: `/shop/`, `/rice/` and its three products, `/spices/` and its two products, `/turmeric/`, `/produce/`, `/our-process/`, `/learn/` and seven guides, `/recipes/` and three recipes, `/international/`, `/cart`. Each page names itself as the original | Forward each one to the same address on haribhari.com with a permanent redirect (301). Remove them from the sitemap. Details are in the shop file, point 1.1 |
-| 2 | Cloudflare refuses several AI crawlers on this site, and adds its own block to `robots.txt` | Follow `reports/Cloudflare and robots settings for both sites.md` |
-| 3 | Two "farm profile" pages describe things that do not exist: `/farms/sonoma-smart-vineyard/` (wine grapes in Wada, "72% water saving") and `/farms/the-highland-vertical/` (a vertical farm in Oslo) | Delete both and forward `/farms/…` to the new "Our farm" page |
-| 4 | The home, About, Technology and Solutions pages describe a technology company: "IoT soil sensors", "Deploying across 10+ farms", "LeafSense AI Vision", "Live Precision 99.4%", "reducing water consumption by 90%" | Rewrite the site around the real farm and what it supplies (Part 3). Keep technology only as one true page, or remove it |
-| 5 | `llms.txt` says the shop is at harileaf.org, that turmeric is PGS-India certified and that lab reports are on product pages | Rewrite it as a short company description that points to haribhari.com for the shop. Remove the certificate and lab claims until they are shown |
-| 6 | Titles are 60 to 81 characters, so Google cuts most of them off | Use the titles in Part 3 |
-| 7 | The Contact page has two main headings and speaks to investors | One heading, for buyers (Part 3) |
-| 8 | The footer's LinkedIn and Twitter icons open those networks' home pages, not a HariLeaf page | Link real company pages, or remove the icons |
-| 9 | The `/produce/` page lists "18 varieties" and names "Alphonso" and "Kesar Gir" mangoes | The page goes away with the shop redirect. Do not carry those words to the new pages |
-| 10 | No visitor counting and no Google or Bing verification in the page code | Add both. Steps are in the shop file, Part 2 |
-| 11 | The 4 MB icon font loads on every page | Replace the icons with small SVG pictures |
-
-## Part 3: Pages for the company site
-
-Titles are within 60 characters and descriptions within 155. Words inside square brackets marked OWNER are blanks for the owners.
-
-One wording rule runs through every page. Write "supplier" and "we supply exporters". Do not write "exporter" or "we export" until the LLP holds its own import-export code and the APEDA or Spices Board registration for that product.
+Every title is 60 characters or fewer and holds the name HariLeaf. Every description is 155 characters or fewer. Every page has one main heading (H1). The numbers in brackets are the character counts in the built pages.
 
 ### Home: `/`
 
-- **Title now:** "HariLeaf Agritech | Precision Agriculture Technology — India"
-- **Title:** `HariLeaf | Farm and Food Supplier in Wada, Palghar, India`
-- **Description:** `Harileaf Agri Tech LLP grows rice, turmeric, Kesar mango and chikoo at Pinjal, Wada, Palghar. Bulk supply in India and for exporters. Shop: haribhari.com`
-- **Main heading now:** "Open-field farming reimagined."
-- **Main heading:** Farm produce from Wada, Palghar, for bulk buyers and exporters
-- **Opening lines:**
-  > Harileaf Agri Tech LLP runs a farm at Pinjal village, Wada taluka, Palghar district, Maharashtra. We grow rice, turmeric, groundnut, Kesar mango and chikoo, and we supply them in bulk to traders, processors, shops and exporters. Families can buy the same food in small packs from our shop, HariBhari, at haribhari.com.
-- **Show on the page:** three doors, one each for bulk buyers, exporters and home buyers. A table of what is available now, with quantity. The farm in four photos. Phone and WhatsApp.
-- **Search words:** HariLeaf, Harileaf Agri Tech LLP, HariLeaf Wada, farm in Wada Palghar.
-
-### About the company: `/about/`
-
-- **Title now:** "About HariLeaf Agritech — Precision Agriculture Startup, Mumbai India"
-- **Title:** `About Harileaf Agri Tech LLP | Farm at Wada, Palghar`
-- **Description:** `Who runs Harileaf Agri Tech LLP, where we farm, what we grow and how to buy from us. Registered office in Mumbai. Farm at Pinjal, Wada, Palghar district.`
-- **Main heading now:** "Cultivating a Sustainable Legacy."
-- **Main heading:** About Harileaf Agri Tech LLP
-- **Show on the page:** the partners' names and photos, the year the LLP was formed, the registered office, the farm location, the GSTIN and the FSSAI number, and the link between HariLeaf (the company) and HariBhari (the shop brand).
-- **Remove:** the retailer logos, "10+ Farms", the 90% water figure and the timeline that mentions 12 countries.
+- **Title (56):** `HariLeaf Agritech | Precision and Natural Farming, India`
+- **Description (148):** `Harileaf Agri Tech LLP farms 60 leased acres at Pinjal, Wada, Palghar district, Maharashtra, with soil testing, drip irrigation and natural farming.`
+- **Main heading:** Farming with soil science, precision and natural methods
+- **Search words:** HariLeaf, Harileaf Agri Tech LLP, HariLeaf Agritech, farm in Wada Maharashtra, precision farming India, natural farming Maharashtra.
+- **Search data in the page code:** Organization, WebSite.
 
 ### Our farm: `/our-farm/`
 
-- **Title:** `Our Farm at Pinjal, Wada, Palghar District | HariLeaf`
-- **Description:** `Our farm at Pinjal village in Wada taluka: 350 Kesar mango trees, more than 250 chikoo trees, rice, turmeric and groundnut. Location, crops and seasons.`
-- **Main heading:** Our farm at Pinjal, Wada
-- **Opening lines:**
-  > The farm is at Pinjal village in Wada taluka, Palghar district, [OWNER: number] km from Mumbai. It covers [OWNER: number] acres. We have 350 Kesar mango trees and more than 250 chikoo trees, and we grow Karjat 3 rice, Kolam rice, turmeric and Girnar 4 groundnut. [OWNER: number] people from Pinjal and nearby villages work here.
-- **Show on the page:** a map, the crop calendar by month, the water source, photos of each crop and of people at work (with their consent), and the farm videos.
-- **Search words:** farm in Wada Palghar, Pinjal village farm, mango orchard Palghar, chikoo farm Palghar.
+- **Title (57):** `Our Farm at Pinjal, Wada, Palghar, Maharashtra | HariLeaf`
+- **Description (142):** `60 acres on a registered 10-year lease at Pinjal village, Wada, Palghar district, Maharashtra. 45 acres are cultivable. See the crops we grow.`
+- **Main heading:** Our farm at Pinjal, Wada, Palghar district
+- **Search words:** farm in Wada, farm in Palghar, Pinjal village farm, leased farm land Maharashtra, mango orchard Palghar, chikoo farm Palghar.
 
-### Bulk supply in India: `/bulk-supply/`
+### How we farm: `/how-we-farm/`
 
-Put this page up by late January 2027. Wholesale searches for mango are highest in April.
+- **Title (60):** `How We Farm: Soil Tests, Drip and Natural Methods | HariLeaf`
+- **Description (150):** `How Harileaf Agri Tech LLP farms at Pinjal, Wada: soil testing, a nutrient plan for each crop, drip irrigation with soil sensors, and natural farming.`
+- **Main heading:** How we farm
+- **Search words:** soil testing for farms, nutrient plan for crops, drip irrigation with soil moisture sensor, natural farming for fruit orchards.
 
-- **Title:** `Bulk Rice, Kesar Mango, Chikoo and Groundnut | HariLeaf`
-- **Description:** `Buy rice, Kesar mango, chikoo and groundnut in bulk from our farm at Wada, Palghar. See this season's quantity, packing and dates. Call or WhatsApp us.`
-- **Main heading:** Bulk supply from our farm at Wada, Palghar
-- **Opening lines:**
-  > We sell in bulk to fruit traders, mandi buyers, processors, online grocers, shops, hotels and caterers. Everything comes from our own farm at Pinjal, Wada, Palghar. The table shows what we have this season, how it is packed and when it is ready. Call or WhatsApp [number] with the crop, the quantity and your city.
-- **Table to show:**
+### Research and technology: `/technology/`
 
-  | Crop | Quantity this season | Ready in | Packing | Smallest order |
-  |---|---|---|---|---|
-  | Kesar mango | 350 trees, about [OWNER] kg | [OWNER] | [OWNER] | [OWNER] |
-  | Chikoo | 250 trees, about [OWNER] kg | [OWNER] | [OWNER] | [OWNER] |
-  | Karjat 3 rice | 3,500 kg | In stock | [OWNER] | [OWNER] |
-  | Raw groundnut, Girnar 4 | 200 kg | In stock | [OWNER] | [OWNER] |
+- **Title (49):** `Farm Technology We Use and Plan to Add | HariLeaf`
+- **Description (151):** `Technology on the HariLeaf farm at Pinjal, Wada: soil testing, drip irrigation, soil sensors and drones today. Planned: sensors that spot crop disease.`
+- **Main heading:** Technology we use today, and what we plan to add
+- **Search words:** farm technology India, soil moisture sensor for farm, drone spraying of Jeevamrut, low-cost farm technology, crop disease sensor.
+- **Rule on this page:** each tool is marked "Doing now" or "Planned". Do not move a tool to "Doing now" until it works on the farm.
 
-- **Also show:** the loading point at Pinjal and the road distance to Vashi, Bhiwandi, Nashik and Surat [OWNER], payment terms, GST invoice, and a dated line: "Updated on [date]".
-- **Enquiry form fields:** name, company, phone, crop, quantity, city, date needed.
-- **Search words:** kesar mango wholesale price, kesar mango wholesalers in Mumbai, kesar mango wholesale suppliers, chikoo wholesale price, chikoo wholesale market, rice wholesale price, kolam rice wholesale price, raw groundnut wholesale price, fruit supplier in Mumbai.
+### Bulk supply: `/produce/`
 
-3.5 tonnes of rice is less than one truck load, so the rice line should speak to shops, restaurants and caterers who buy 25 kg to 500 kg. Mango and chikoo are the crops with enough quantity for traders.
+- **Title (60):** `Bulk Farm Produce from Wada, Palghar, Maharashtra | HariLeaf`
+- **Description (154):** `Rice, millets, pulses, mangoes, chikoo, melons, vegetables and flowers grown at Wada, Palghar district, Maharashtra. Bulk and wholesale enquiries welcome.`
+- **Main heading:** Bulk farm produce from Wada, Palghar district
+- **Search words:** bulk farm produce Maharashtra, Kesar mango wholesale, Alphonso mango bulk, chikoo wholesale, rice bulk supplier Maharashtra, fruit supplier Mumbai, marigold flowers wholesale.
+- **Why the address stays `/produce/`:** other sites and the shop already link to it. A new address would need one more redirect.
 
-### Supply for export: `/export/`
+### Natural farming: `/natural-farming/`
 
-- **Title:** `Indian Rice, Pulses, Spices and Fruit for Export | HariLeaf`
-- **Description:** `We supply exporters and overseas buyers with rice, pulses, turmeric, groundnut, Kesar mango and chikoo from Maharashtra, India. Specifications on request.`
-- **Main heading:** Farm produce from Maharashtra, India, for export
-- **Opening lines:**
-  > Harileaf Agri Tech LLP supplies farm produce from Maharashtra, India, to export houses and to buyers outside India. Our own farm is at Wada, Palghar, [OWNER: number] km from Nhava Sheva port and [OWNER: number] km from Mumbai airport. This page lists each product with its season, quantity and packing. Today we supply through registered exporters. [OWNER: registrations held, with numbers.]
-- **Show on the page:** one row for each product with a link to its own page, the papers we can give (FSSAI licence, lab reports, field records), what we do not hold yet (for example organic certification for export), and a trade form: company, country, product, quantity, delivery terms, date.
-- **Search words:** agricultural products exporter from India, agro products exporters in India, Indian rice suppliers, pulses exporters in India, turmeric supplier India, kesar mango exporter, sapota export from India.
+- **Title (56):** `Natural Farming and Farm Care for Land Owners | HariLeaf`
+- **Description (140):** `Own farm land in Maharashtra or Gujarat but live in the city? HariLeaf looks after it with natural farming, at low input cost. From 3 acres.`
+- **Main heading:** Natural farming and farm care for land owners who live in the city
+- **Search words:** natural farming consultancy, natural farming consultant Maharashtra, natural farming consultant Gujarat, farm management for land owners, who will look after my farm land, farm caretaker service Maharashtra, Jeevamrut, mulching, Whapasa.
+- **Search data in the page code:** FAQPage, with the five questions shown on the page.
+- This page has the most search demand of the new pages. People search these words when they have the problem the page answers.
 
-### One page for each export product
+### Investors: `/investors/`
 
-Each page follows the same pattern and answers what a trade buyer asks first.
+- **Title (53):** `For Investors | HariLeaf Agritech, Maharashtra, India`
+- **Description (144):** `Harileaf Agri Tech LLP is raising funds for organic, precision and natural farming, farm research and bulk export. Pitch deck shared on request.`
+- **Main heading:** A working farm that is ready to grow
+- **Search words:** HariLeaf investors, agriculture company raising funds India, natural farming company Maharashtra, precision farming startup India.
+- **Rule on this page:** no return figure, no valuation and no promise. The page ends with the line that it is not an offer to invest.
 
-| Page | Title |
-|---|---|
-| `/export/kesar-mango/` | `Kesar Mango Supplier for Export, Maharashtra | HariLeaf` |
-| `/export/chikoo-sapota/` | `Chikoo (Sapota) Supplier from Palghar, India | HariLeaf` |
-| `/export/rice/` | `Indian Rice Supplier: Kolam, Karjat 3, Indrayani | HariLeaf` |
-| `/export/pulses/` | `Indian Pulses Supplier: Tur, Urad, Moong, Masoor | HariLeaf` |
-| `/export/turmeric/` | `Turmeric Powder and Turmeric Finger Supplier | HariLeaf` |
-| `/export/groundnut/` | `Groundnut and Cold-Pressed Groundnut Oil Supplier | HariLeaf` |
-| `/export/moringa-powder/` | `Moringa Powder Bulk Supplier from India | HariLeaf` |
-| `/export/chikoo-powder/` | `Chikoo (Sapota) Powder Supplier from India | HariLeaf` |
+### About: `/about/`
 
-Build a page only when the product exists and can be supplied. The moringa powder and chikoo powder pages wait until the owners are making those products. The growth plan file gives the order.
+- **Title (52):** `About HariLeaf | Harileaf Agri Tech LLP, Maharashtra`
+- **Description (152):** `Harileaf Agri Tech LLP farms at Pinjal, Wada, Palghar district, Maharashtra. Read who we are and how HariLeaf and our shop brand HariBhari fit together.`
+- **Main heading:** About Harileaf Agri Tech LLP
 
-What every product page shows:
+### Registrations: `/registrations/`
 
-| Section | Content |
-|---|---|
-| What it is | Product, variety, where it is grown, who grows it |
-| Specification | A table: grade or size, moisture, purity, and for powders the mesh size. Use lab values only. Leave a row out if there is no test |
-| Season and quantity | Months available, and tonnes or kilograms per season |
-| Packing | Bag, box or drum sizes, and what a pallet or container holds [OWNER] |
-| Papers | Licences and certificates held, each with its number. A plain line on what is not held |
-| Trade terms | Smallest order, delivery terms offered, nearest port and airport, sample policy, payment terms [OWNER] |
-| Photos | The crop, the sorted lot and the packed lot |
-| Enquiry | The trade form, the phone number and WhatsApp |
-
-The HS code for each product is useful on these pages. Ask the company's accountant or customs agent for the right code. Do not copy one from another website.
-
-### Work and wages: `/impact/`
-
-- **Title:** `Work and Wages in Pinjal Village: Our Impact | HariLeaf`
-- **Description:** `How many people from Pinjal and nearby villages work on our farm, in which seasons, how they are paid and trained, and what we buy from nearby farmers.`
-- **Main heading:** Work for Pinjal and nearby villages
-- **Show on the page:** number of workers by season, how many are women, how many are from adivasi families (in words the owners approve), how wages are paid, training given, what is bought from neighbouring farmers, and soil and water practices. Give a date and a source for each number.
-- **Why:** this is the page a government officer or a bank opens. The longer report explains the schemes it supports.
-
-### Registrations and reports: `/certifications/`
-
-- **Title:** `Registrations, Certificates and Lab Reports | HariLeaf`
-- **Description:** `Every licence, registration and lab report of Harileaf Agri Tech LLP in one place, each with its number, date and a copy to view.`
-- **Main heading:** Registrations, certificates and lab reports
-- **Show on the page:** LLP registration, GSTIN, FSSAI, Udyam, and any export or organic registration, each with its number and a copy. A table of lab reports by product and batch. A plain list of what is not yet held.
-
-### Press and company facts: `/press/`
-
-- **Title:** `Press and Company Facts | HariLeaf`
-- **Description:** `Company facts, photos and logos of Harileaf Agri Tech LLP and its brand HariBhari for journalists, officers and partners. Press contact included.`
-- **Main heading:** Press and company facts
-- **Show on the page:** one paragraph on the company, a fact sheet, logos and photos to download, links to any news coverage, and a contact.
-
-### Technology: `/technology/`, with `/solutions/` forwarded to it
-
-- **Title now:** "Technology | HariLeaf Agritech — IoT Sensors, Drone Monitoring & Smart Irrigation"
-- **Title:** `How We Measure Soil and Water on Our Farm | HariLeaf`
-- **Description:** `What we measure on our farm at Wada, Palghar: [OWNER: for example soil moisture, rainfall, field records], and how we use it to decide when to water.`
-- **Main heading:** How we measure soil and water on our farm
-- **Rule:** write only what is installed and working on the farm today, with photos. Remove the product names, the trade mark signs, the percentage claims and the "live" panels. If nothing is installed yet, remove both pages and forward them to "Our farm".
+- **Title (49):** `Registrations and Certificates: Status | HariLeaf`
+- **Description (153):** `Status of each registration and certificate of Harileaf Agri Tech LLP. PGS-India organic certification and FSSAI registration: applied, approval awaited.`
+- **Main heading:** Registrations and certificates
 
 ### Contact: `/contact/`
 
-- **Title now:** "Contact HariLeaf Agritech | Partnerships, Farm Deployments & Investor Inquiries"
-- **Title:** `Contact HariLeaf: Bulk Supply and Export Enquiries`
-- **Description:** `Call, WhatsApp or write to Harileaf Agri Tech LLP about bulk supply, export, press or government enquiries. Office in Mumbai. Farm at Pinjal, Wada.`
-- **Main heading:** Contact HariLeaf
-- **Form subjects:** bulk supply in India, export, press, government or bank, something else. For order help, send the visitor to haribhari.com.
-- **Show on the page:** the registered office, the farm location with a map, phone, WhatsApp with the country code, and an email address at the company's own domain.
+- **Title (54):** `Contact HariLeaf | Investors, Bulk Buyers, Land Owners`
+- **Description (148):** `Contact Harileaf Agri Tech LLP about investment, bulk supply or natural farming. Office in Borivali, Mumbai. Farm at Pinjal, Wada, Palghar district.`
+- **Main heading:** Contact us
+- **Search data in the page code:** ContactPage.
 
-## Part 4: Links between the two sites
+### Privacy and terms: `/privacy/`, `/terms/`
 
-- Every harileaf.org page has "Shop at haribhari.com" in the menu and the footer.
-- Every haribhari.com page has "Grown by HariLeaf Farms" in the footer, linked to harileaf.org. This exists today.
-- haribhari.com's "Our farm" page links to harileaf.org's "Our farm" page for the full story.
-- haribhari.com's "Outside India" page sends importers and shops to harileaf.org's export page.
-- The company block in the page code of each site names the other: HariBhari as a brand of Harileaf Agri Tech LLP, and the LLP as the parent of HariBhari.
-- Never put the same text on both sites. Write the farm story once in full on harileaf.org and a short version on the shop.
+- **Titles:** `Privacy Policy | HariLeaf Agritech` (34), `Terms of Use | HariLeaf Agritech` (32).
+- Both were rewritten for this site. The owner said on 2 December 2026 that the lawyer has read the privacy page and the terms and approved them.
 
-## Part 5: Accounts for the company site
+## Part 3: What was fixed in the code
+
+| No. | Problem on the live site | What the new code does |
+|---|---|---|
+| 1 | Two farm pages described farms that do not exist (Norway and wine grapes) | Both pages are deleted. `/farms/…` forwards to `/our-farm/` with a permanent redirect (301) |
+| 2 | `/solutions` showed public weather data as "Live Telemetry" | Page deleted. `/solutions` forwards to `/technology/` (301) |
+| 3 | Six retailer logos, "10+ farms", "12,400+ nodes", "12 countries", product names with trade mark signs | All removed |
+| 4 | Water saving was written as 40%, 65%, 68%, 72% and 90% on different pages | One line everywhere: "can save up to 50% of water compared with flood irrigation" |
+| 5 | Titles were 60 to 81 characters | All 60 or fewer |
+| 6 | The Contact page had two main headings | One |
+| 7 | The WhatsApp link on the Contact page was broken | Fixed: `https://wa.me/919820966177` |
+| 8 | The home page form had an empty key | The home page has no form now. Four pages have forms, each with the key |
+| 9 | LinkedIn and Twitter icons opened those networks' home pages | Removed. Instagram stays |
+| 10 | The company block in the page code said founded 2023, served the UAE and gave "Mumbai" as the state | Rewritten: legal name, India only, Mumbai in Maharashtra, brand HariBhari, no founding year |
+| 11 | A 4 MB icon font loaded on every page | Removed. Pages use text and small drawings |
+| 12 | AI-made drone and field pictures | Removed (16 picture files, and the 6 retailer logo files). Pages show real farm photos from the admin page |
+| 13 | Both share pictures had old lines ("farming reimagined", "heritage rice, stone-ground turmeric") | New text on both. These show when a link is posted on WhatsApp or LinkedIn |
+| 14 | `llms.txt` described a technology company | Rewritten from the confirmed facts, with the new page list |
+| 15 | The menu wrapped onto two lines on tablets | The phone menu is used below 1024 px |
+| 16 | The phone menu showed only its first five items | Fixed. All six show |
+| 17 | Some links and breadcrumbs had no closing slash | One form everywhere: `/page/` |
+| 18 | The pages named Wada without its district | "Palghar district" is written next to Wada, as the owner approved. People search "farm in Palghar" |
+| 19 | The crop list saved in the admin page (19 old items) replaced the confirmed list on the Bulk Supply page | The site reads the list from a new storage name, so the confirmed 30 crops show. See Part 5 |
+
+Each page also has breadcrumb data in the page code, and its own address marked as the original (canonical).
+
+## Part 4: Rules for anyone who edits the pages
+
+1. The facts are in one file: `src/lib/facts.ts`. Change a fact there, and only when the owners confirm it.
+2. Do not write "organic" for the produce until the PGS-India certificate is issued. Write "we are moving the farm to organic methods".
+3. Write "applied, approval awaited" for PGS-India and FSSAI until the numbers are issued.
+4. BigBasket and Reliance Fresh: use the approved line only. Do not write "tie-up" or "partner".
+5. Write "Kesar mango". Do not write "Gir Kesar". That name is protected for mangoes from Junagadh.
+6. Do not write "we export". Write "we plan to export in bulk".
+7. No farm outside India, and no location in India other than Pinjal, Wada, Palghar district, Maharashtra. Gujarat is "in the process of leasing".
+8. No income promise on the natural farming page, and no return figure on the investors page.
+9. Plain words. No "premium", "curated", "seamless" or similar.
+
+## Part 5: How it was published, and how to publish the next change
+
+Published on 2 December 2026 by pushing the `main` branch. GitHub then builds the site and deploys it to Cloudflare. This takes about one minute.
+
+To publish a later change:
+
+1. Run `npm test`, then `npm run check`, then `npm run build`. All three must pass.
+2. Commit with the GitHub noreply address, because the repo is public.
+3. Push `main`. Watch the "Deploy to Cloudflare Workers" run on GitHub until it is green.
+4. Open the changed pages on harileaf.org.
+
+**The crop list.** The Cloudflare login on Ankur's computer belongs to a different account, so the saved list could not be changed from there. Instead the code was changed:
+
+- The site now reads and saves the crop list under the storage name `produce:catalogue:v2`.
+- Nothing is saved under that name yet, so the site shows the built-in list in `src/lib/cms.ts`. That is the confirmed list in Part 6.
+- The old list (19 items) is still stored under `produce:catalogue`. It is not read and not deleted. A copy is in `reports/backups/live crop list before 2 Dec 2026.json`.
+- The admin page `/admin/produce` works as before. When the owners save a change there, their saved list is shown.
+- The old list had "Cilantro" and "Red Amaranth". The confirmed list has "Leafy Vegetables" in their place. Add them by name in the admin page if the owners want them shown.
+
+**Still to do by hand:** send one test message from each of the four forms (Contact, Investors, Bulk Supply, Natural Farming) and see that it reaches the company inbox.
+
+## Part 6: The confirmed crop list for `/admin/produce`
+
+| Category | Crops |
+|---|---|
+| Grain | Rice, Red Rice, Other Rice Varieties, Millets, Corn |
+| Pulse | Dals, Pulses, Chavli (Cow Pea) |
+| Fruit | Kesar Mango, Alphonso Mango, Payri Mango, Langda Mango, Rajapuri Mango, Badami Mango, Chikoo, Patasha Muskmelon, Watermelon, Dragon Fruit, Papaya, Lemon, Black Jamun, Laxman Fruit |
+| Vegetable | Methi, Leafy Vegetables, Okra, Suran (Elephant Foot), Moringa |
+| Flower | Roses, Marigold, Lilies |
+
+This list is live now. Marked "Seasonal" in the built-in list: all six mangoes, Patasha Muskmelon, Watermelon, Black Jamun, Marigold and Lilies. The owners should correct this if a crop is wrongly marked.
+
+## Part 7: Search accounts, after publishing
 
 | Account | What to do |
 |---|---|
-| Google Search Console | Add harileaf.org as its own "Domain" property, in the same company Google account as haribhari.com |
-| Bing Webmaster Tools | Import it from Search Console |
-| Google Business Profile | No second profile. One profile, named HariBhari, covers the farm. A second one for the company would need its own staffed office, phone and customers |
-| LinkedIn | A company page named Harileaf Agri Tech LLP. This is the main social page for the company site. Post crop availability, packing photos and season dates |
-| Trade listings | IndiaMART, TradeIndia, ExportersIndia and Justdial under the company name, each linking to harileaf.org |
+| Google Search Console | Partly done on 2 December 2026. `https://harileaf.org/sitemap-index.xml` was submitted again, and the old `sitemap-store.xml` was removed from Google's list. "Request indexing" was done for `/` only, because Google's daily limit was reached. Nine pages are left, and `/` is asked once more because its farm photo was added after the request (farm photos went live on six pages on 2 December, see `reports/Farm photos used on both websites.md`): run Prompt A3, which now has ten addresses, in `reports/Search Console and Bing prompts for the Chrome agent.md` on 3 December after 14:00 |
+| Google Search Console | Check the "Pages" report about 9 December 2026 and again two weeks later. On 2 December it was still dated 27 November: 35 indexed, 26 not indexed. The indexed count should fall towards 12, because the shop pages and guides moved to haribhari.com. The old `/farms/…` and `/solutions` addresses should move to "Page with redirect" |
+| Google Search Console | Expect fewer views on harileaf.org. In the last 28 days it had 12 clicks and 1,220 views, and nine of the top ten searches were for rice, turmeric, masala and mango guides. Those guides now forward to haribhari.com, so the searches will be counted there. This is planned |
+| Bing | Done on 2 December 2026: harileaf.org was added to Bing Webmaster Tools by import from Google Search Console, the sitemap was submitted and 10 addresses were sent. Details in `reports/Search Console and Bing prompts for the Chrome agent.md`. Look again about 5 December. The IndexNow notice has not been sent: it waits for the owner's yes |
+| Google Analytics | Already in the page code (property for harileaf.org). Nothing to do |
+| Cloudflare and `robots.txt` | Follow `reports/Cloudflare and robots settings for both sites.md`. Not changed by this work |
+| Google Business Profile | No change. One profile, as in `reports/Google Business Profile and Search Console setup.md` |
 
-## Part 6: Order of work
+## Part 8: What the owners still need to give
 
-1. Do the shop file first: redirects, Cloudflare and `robots.txt`.
-2. Remove the two invented farm pages and the technology claims (Part 2, points 3 and 4).
-3. New home page, About, Our farm and Contact.
-4. Bulk supply page by late January 2027.
-5. Export page and the product pages for what exists today: Kesar mango, chikoo, rice, turmeric, groundnut.
-6. Work and wages, registrations, and press pages.
-7. Pulses, moringa powder and chikoo powder pages when those products can be supplied.
+| No. | Item | Why |
+|---|---|---|
+| 1 | Real photos of the drip lines, the sensors, a soil test and the drone at work, loaded through the admin page | The farm photos already show on the home, Our Farm and Bulk Supply pages. Photos of the technology are the proof an investor looks for |
+| 2 | Crop seasons by month | For a crop calendar on the Our Farm and Bulk Supply pages |
+| 3 | The PGS-India and FSSAI numbers, when issued | To change "applied" to the number on the Registrations page |
+| 4 | The X (Twitter) name `@harileafagri` | It stays in the page code. Ankur will check that he can log in to it and will report back. If it is not ours, remove it from `src/components/seo/SEO.astro` |
+| 5 | A LinkedIn company page for Harileaf Agri Tech LLP | Investors look for it. Add the link to the footer when it exists |
+
+Closed on 2 December 2026:
+
+- haribhari.org keeps forwarding to harileaf.org. The owner decided this. It is no longer an open item.
+- "Palghar district" is on the pages, next to Wada. The owner approved it.
+- The lawyer has read the privacy page and the terms and approved them.
+
+## Part 9: Pages to add later
+
+Add a page only when its facts exist.
+
+| Page | Add it when |
+|---|---|
+| Export page | The LLP holds its import-export code and the APEDA registration |
+| Team page | The owners agree to show names, photos and training |
+| Guides on natural farming: Jeevamrut, mulching, moving an orchard to natural farming, the cost of keeping a farm you cannot visit | Any time. Each guide brings land owners to the Natural Farming page. One guide a month is enough |
+| Case study of one of our two natural farming orchards, with dated photos and input cost | When the owners can share the records |
+| News page | When there is a certificate, a grant or press coverage to report |
 
 ## What was not checked
 
-- Where harileaf.org ranks today for any search word.
-- Whether any technology described on the site is installed on the farm.
-- Which registrations the LLP holds today.
-- Distances from the farm to the port, the airport and the market towns.
+- Where harileaf.org ranks for any search word.
+- Whether a form message reaches the inbox. A test sends a real message, so it is left for the owners (Part 5).
+- Whether the X (Twitter) name in the page code belongs to the company.
+- The Keystatic editor (`npm run cms`). The editors for the deleted home, About and farm-profile content were removed from its settings. The editor itself was not opened.
+- Google Search Console and Bing (Part 7). These need the company login.

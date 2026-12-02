@@ -2,7 +2,7 @@
 
 Checked against the live pages of haribhari.com on 30 November 2026.
 
-This file lists the changes that will help haribhari.com get found on Google, Bing and AI assistants such as ChatGPT, Gemini, Copilot and Perplexity. For each page it gives the title, the description, the main heading, the opening lines and the search words to use. It also lists new pages to add and the accounts to open. No website code was changed while preparing it.
+This file lists the changes that will help haribhari.com get found on Google, Bing and AI assistants such as ChatGPT, Gemini, Copilot and Perplexity. For each page it gives the title, the description, the main heading, the opening lines and the search words to use. It also lists new pages to add and the accounts to open. No website code was changed while preparing it. The first fixes were coded on 2 December 2026: see "Status on 2 December 2026" below.
 
 The longer report, `reports/HariLeaf SEO leads and funding plan.md`, covers bulk buyers, export and government schemes. This file covers only the pages and the accounts of the shop.
 
@@ -14,7 +14,186 @@ Three files go with this one:
 
 **What "setting keywords" means.** Google does not read the old "keywords" tag, so there is nothing to fill in there. A page is found for a phrase when that phrase is in the page title, the main heading, the first two lines, the photo descriptions and the links that point to the page. That is what the rest of this file sets out.
 
-**How the parts are ordered.** Part 1 has the fixes to do first. Part 2 has the accounts and social pages. Part 3 has the writing rules. Part 4 goes through each page that exists today. Part 5 lists new pages. Part 6 is the full list of search words. Part 7 covers the product facts that search engines read. Part 8 is the order of work.
+**How the parts are ordered.** The status section says what is fixed and what is still open. Part 1 has the fixes to do first. Part 2 has the accounts and social pages. Part 3 has the writing rules. Part 4 goes through each page that exists today. Part 5 lists new pages. Part 6 is the full list of search words. Part 7 covers the product facts that search engines read. Part 8 is the order of work.
+
+## Status on 2 December 2026
+
+The live site was checked again on 2 December 2026. It has grown since 30 November:
+
+- Dals, groundnut oil and raw groundnuts are on sale. There are 11 product pages now.
+- Google Analytics is on every page. Point 1.10 is closed for analytics.
+- The shop pages on harileaf.org forward to haribhari.com. Point 1.1 is closed.
+
+### Fixed in code and published on 2 December 2026
+
+| Item | Detail |
+|---|---|
+| Where | Shop repo `harileaf/haribhari`, pull request #1, merged into `main` as `7d82925`. Six commits: `9357702` (redirects), `5fc3ea5` (titles, company block, icons), `7367776` (notes in the shop's own SEO file), `38d0c00` (one link, found in review), `50c09f8` (a warm-up step for the browser tests) and `5fbb259` (Gujarat wording) |
+| Published | Yes, on 2 December 2026, after the owner said "Publish everything on the branch". GitHub built and deployed it without an error |
+| Unit tests | 329 of 329 pass. 298 were there before, 31 are new |
+| Browser tests | On GitHub and on Ankur's computer: 27 pass, 2 fail, 3 are skipped. The 2 that fail are one test on desktop and on phone: "the `/groundnut-oil/` page links four sizes". It fails in the same way on the old `main`, so it is not from this work. The order test (add to cart, cash on delivery, cancel) passes |
+| Second review | A separate review of the branch found no fault in the redirects. It found one link that took an extra redirect. That link is fixed and a test now checks every link |
+| `astro check` | 0 errors, 0 warnings. On GitHub the build job and the Lighthouse job passed |
+| Build | Passes |
+| Checked on the live site after the deploy | 42 pages read. Redirects work for `www`, `/shop`, `/rice`, `/rice/karjat-3/`, `/grievance` and `/turmeric`. Cart, checkout, order pages and the cart price check still open, on both addresses. No page loads the icon font. Each page has one company block. No address is in both sitemaps. New titles show. One main heading on each page, no sideways scroll on a phone |
+
+| Point | Problem | What was done |
+|---|---|---|
+| 1.3 | `www.haribhari.com` opened as a second copy | The shop now answers the `www` address with a permanent redirect to `haribhari.com`. This covers the home page, the shop, category and product pages. The other pages are covered by a Cloudflare rule added on 2 December 2026 (see below) |
+| 1.4 | `/shop` and `/shop/` both opened. So did `/rice/karjat-3` and `/rice/karjat-3/` | The other form now redirects to the main one. Product pages keep the address without the last slash, because the Google Shopping feed and the order emails already use it. All other pages end with a slash |
+| 1.4 | `/grievance/`, `/refund-policy/` and `/shipping-policy/` told Google their main address had no slash | They now name the address with the slash, like the sitemap and the links |
+| 1.4 | 22 addresses were in both sitemaps | Each address is in one sitemap. `sitemap-index.xml` lists 9 pages. `sitemap-store.xml` lists the rest, with the date each last changed |
+| 1.5 | The home page had two company blocks with different addresses | One block on every page. Office: Mumbai, Maharashtra. Grower: HariLeaf Farms, Wada, with a link to harileaf.org |
+| 1.7 | The footer had no contact details | The footer shows the email, the phone and WhatsApp number, the office and the farm. The farm pincode and the FSSAI number are still to add (see "Owners decide") |
+| 1.9 | Every page loaded a 4 MB icon font | Removed. The icons are small drawings inside the page. Ten unused components that needed the font were deleted |
+| Part 4 | The home title was 71 characters. The seven guide titles were 68 to 79. Five descriptions were cut off | Every title in code is 60 characters or less. Every description is 120 to 155. A test checks this on each build |
+| Part 4 | Contact had two main headings | One heading: "Contact HariBhari customer care" |
+| Part 4 | The main headings "Learn" and "Recipes" named nothing | "Guides on rice, turmeric and mangoes" and "Recipes with our rice, dals and turmeric" |
+| Part 4 | Terms page: title "Terms of Sale", heading "Terms of Service" | Both say "Terms of Service" |
+| Part 7 | `llms.txt` said the turmeric holds a PGS-India certificate and is lab-tested | Both lines removed. Dals, groundnut oil and groundnuts added |
+| 3.3 | The shop description said "lab reports on every batch". The keywords said "PGS-certified turmeric" | Both removed. No report and no certificate is on a product page yet |
+
+New titles in code (characters in brackets):
+
+| Page | Title |
+|---|---|
+| `/` | `HariBhari \| Unpolished Rice, Dals, Turmeric & Groundnut Oil` (59) |
+| `/shop/` | `Buy Rice, Dals, Turmeric and Groundnut Oil \| HariBhari` (54) |
+| `/about/` | `Our Farm at Pinjal, Wada, Palghar \| HariBhari` (45) |
+| `/contact/` | `Contact HariBhari: Phone, WhatsApp and Email` (44) |
+| `/learn/` | `Guides on Rice, Turmeric and Mangoes \| HariBhari` (48) |
+| `/recipes/` | `Recipes with Our Rice, Dals and Turmeric \| HariBhari` (52) |
+| `/our-process/` | `How We Grow, Mill and Grind Rice and Turmeric \| HariBhari` (57) |
+| `/international/` | `Order from Outside India: Rice and Turmeric \| HariBhari` (55) |
+| Guides | The seven short titles from Part 4. One was changed: `How to Check Turmeric Powder for Adulteration at Home` |
+
+These differ from Part 4 on purpose. Part 4 was written on 30 November, before dals and groundnut oil went on sale. Chikoo, prices, Pune and Surat are left out of titles until the owners confirm them.
+
+To change a title or a description later: `src/lib/page-meta.ts` for most pages, `src/lib/home-seo.ts` for the home page, and the `seo` block in `src/content/*-page.json` for About, Contact, Privacy and Terms.
+
+### Two notes on the browser tests, for Nishit
+
+1. **A new file, `e2e/global-setup.ts`.** The order test failed on a cold dev server on Ankur's computer, 5 times in 8 full runs. The click on a product was sent, but the product page came back after the 5 seconds the test waits. The old icon font delayed every page load and hid this. Proof: `main` with the font blocked in the test browser fails the same test. The new file opens the first pages once before the tests start. With it, three cold full runs passed the order test each time. If you do not want this file, drop commit `50c09f8`. Nothing else depends on it.
+2. **`storefront.spec.ts` line 219 fails on `main` too.** The test expects four "Choose 1 L" style links in the sizes part of `/groundnut-oil/`. With the local sample data the page shows two product cards there. Either the test or the sample data is out of date. Not changed.
+
+   **Found and fixed on 2 December 2026, in pull request #2, merged into `main` as `eb01e04` the same evening.** All three GitHub checks passed on it (build, browser tests, Lighthouse), the first fully green run on this repo. The pull request also carried the `robots.txt` with 18 AI crawler names and the Bing verification file `public/BingSiteAuth.xml`. Checked on the live shop after the deploy: the Bing file answers 200, `robots.txt` has the new names, 18 addresses open, and the cart price check answers. The test was out of date, not the page. Nishit wrote the test on 29 November. On 30 November (commit `4fb30e7`) he gave `/groundnut-oil/` the same shape as `/turmeric/` and `/rice/`: a photo, then the product card, with sizes chosen on the product page. The test still looked for the old size tiles. It now checks what the page does today. With it, the full browser run on Ankur's computer is 29 passed, 3 skipped, 0 failed.
+
+3. **The cart and checkout pages block the Cloudflare visitor counter.** The browser reports that `static.cloudflareinsights.com/beacon.min.js` is refused by the security rule of these two pages (`src/lib/store/csp.ts`). This was so before this work and it harms no shopper. It only means Cloudflare Web Analytics does not count the cart and checkout pages. Allow that address in the rule if you want them counted.
+
+To run the browser tests on a new computer, make the `.dev.vars` file first, as the shop's README says. Without it the checkout answers 503 and four tests fail.
+
+### After publishing
+
+1. Done: the owner said yes on 2 December 2026.
+2. Done: pull request #1 was merged and GitHub deployed it.
+3. Done, except the test order, which needs a person: `https://www.haribhari.com/shop/` forwards to `https://haribhari.com/shop/`, `/shop` forwards to `/shop/`, the cart and a test order still work, and both sitemaps open.
+4. One thing a shopper may see once: a shopper who filled a cart on `www.haribhari.com` before 2 December finds it empty on `haribhari.com`, because the browser keeps the cart for each address apart. The shop code itself never redirects the cart, checkout and order pages. Since the Cloudflare rule of 2 December (below), these pages on `www` forward too. An order link with its token keeps working, because the rule keeps the path and the query. The addresses the checkout posts to are under `/api/` and are not forwarded.
+
+### Search Console on 2 December 2026
+
+Both shop sitemaps were submitted again in Google Search Console, and "Request indexing" was done for ten addresses: `/`, `/shop/`, `/rice/`, `/rice/karjat-3`, `/turmeric/`, `/dals-pulses/`, `/groundnut-oil/`, `/about/`, `/learn/`, `/recipes/`. Before that, Google had only four of the ten: `/`, `/shop/`, `/rice/` and `/rice/karjat-3`, all read on 30 November. The other six were not on Google yet. Google has today's `robots.txt` (fetched at 21:04, no error). No manual action, no security issue. The Pages report has no data yet, because the property is new. Last 28 days: 0 clicks and 3 views.
+
+One finding to use: the search "stone ground vs machine ground masala which brand" had 189 views and no click on harileaf.org in 28 days. The guide is now `https://haribhari.com/learn/stone-ground-vs-machine-ground-spices/`. Its title and description do not answer "which brand". Rewrite this guide first when the guides work starts.
+
+The full result, the checks from outside and the next prompt are in `reports/Search Console and Bing prompts for the Chrome agent.md`. Look at the Pages report again about 9 December 2026.
+
+### Still open: one test order
+
+Nobody has placed an order on the live shop since the publish. The cart and checkout pages open and the cart price check answers, but please place one small cash-on-delivery order and cancel it, to see the whole path once.
+
+### Done on 2 December 2026: the Cloudflare rule for `www`
+
+The pages that are built in advance (About, Contact, guides, recipes, Privacy, Terms, Outside India, How we grow) are sent as plain files, so the shop code cannot redirect them. Until this rule was added they still opened on `www.haribhari.com`.
+
+The rule is in the Cloudflare dashboard for haribhari.com: Rules, then Redirect Rules, named "Redirect from WWW to root".
+
+| Part | Value |
+|---|---|
+| When | `(http.host eq "www.haribhari.com" and not starts_with(http.request.uri.path, "/api/"))` |
+| Then | Dynamic redirect to `concat("https://haribhari.com", http.request.uri.path)` |
+| Status | 301, query string kept |
+
+Tested from outside after it went live:
+
+- 21 addresses on `www` forward in one step to the same address on `haribhari.com`, with the query kept: the eight page groups above, the home page, the shop, a product, cart, checkout, order search, `robots.txt`, `llms.txt` and both sitemaps.
+- Addresses under `/api/` on `www` are not forwarded. The Razorpay and courier addresses answer the same on both names (401 and 403 to a request with no signature), and the cart price check answers 200 on both.
+- The main address is unchanged: 13 addresses answer 200.
+- `http://www.haribhari.com/about/` reaches `https://haribhari.com/about/` in one step.
+- Two steps instead of one for a `www` address that also has the wrong last slash, for example `www.haribhari.com/shop`. It still ends on the right page.
+
+Why not the ready-made rule: this file first said to use Cloudflare's ready-made "Redirect from WWW to root". That one also forwards `/api/`. Razorpay and the courier post to `/api/webhooks/…`, and if their dashboards hold the `www` address a redirect would stop those messages. So the rule leaves `/api/` alone, as the shop's own redirect does.
+
+For Nishit: check which address the Razorpay and courier webhooks use in their dashboards. If either uses `www.haribhari.com`, change it to `haribhari.com`.
+
+### Still open: text kept in the database
+
+Product, category and story pages keep their title and description in the shop database. They are changed in `/admin/products` and `/admin/pages`, not in code. Prices are left out on purpose.
+
+| Page | Now | Change to |
+|---|---|---|
+| `/spices/` description (93 characters) | Ends "Red chilli coming soon." | `Turmeric powder and whole turmeric fingers from our farm. Boiled, dried in the sun and ground slowly on stone. Delivered across India.` (134) |
+| `/spices/` title | `Spices from Our Farm \| HariBhari` | `Stone-Ground Turmeric and Spices from Our Farm \| HariBhari` (58) |
+| `/turmeric/` description | Ends "curcumin lab-tested" | `Turmeric boiled and sun-cured on our farm, then ground slowly on a stone chakki so it keeps its aroma. Powder and whole fingers, in dated packs.` (144) |
+| `/spices/turmeric-powder` description | Ends "Curcumin lab-tested." | `Turmeric boiled and sun-cured on our farm, then stone-ground slowly and cool in small lots. No added colour. Packed-on date on every pack.` (138) |
+| `/spices/turmeric-fingers` description | Ends "Curcumin lab-tested." | `Whole turmeric fingers, boiled and sun-cured on our farm. Unpolished and uncoloured, ready to grind at home as you need it.` (123) |
+| Both turmeric product pages | A "Curcumin lab-tested" label under the name | Remove it until the lab report is uploaded to the page. Put it back the same day the report goes up |
+| `/groundnuts/` and `/oils-oilseeds/raw-groundnuts` title (62 characters) | `Raw Groundnuts (Girnar 4), Sun-Dried & Hand-Sorted \| HariBhari` | `Raw Girnar 4 Groundnuts, Sun-Dried, Hand-Sorted \| HariBhari` (59) |
+| `/oils-oilseeds/raw-groundnuts` description (117 characters) | Short | `Raw shelled Girnar 4 groundnuts, sun-dried and hand-sorted on our farm in Wada, Palghar. 250 g, 500 g and 1 kg packs with the packed-on date.` (141) |
+| Product pages, customer care line | A Gmail address | `care@haribhari.com`, the same as the Contact page. Change it in `/admin/settings` |
+
+**Parked on 2 December 2026.** The owner wants to do this table and the Pune and Surat pincodes himself, through the Claude extension in Chrome, as was done for Cloudflare. It waits for Nishit to give him the login to `https://haribhari.com/admin`. Before the prompt is written, the live pages must be read again, and the owner has six questions to answer:
+
+1. Does `https://haribhari.com/admin` open for him in Chrome?
+2. Should the "Curcumin lab-tested" label come off until the report is uploaded, or stay?
+3. Is `care@haribhari.com` a working mailbox that someone reads?
+4. Which areas get fruit: Pune city and Surat city only, or the districts too?
+5. In Pune and Surat, does fruit go by courier or by the partners' own delivery? The shop sells fruit only when the courier offers an express service within the zone's day limit. It cannot book a delivery by our own partners.
+6. Are the delivery charges for Pune and Surat decided? The numbers come from the owners.
+
+How the pincodes work in the shop: `/admin/settings` holds the delivery zones. A zone is a name, a list of pincodes or pincode prefixes (at most 100), a day limit and an on or off switch. Each fruit product is tied to one zone, so Pune and Surat are added to the mango's zone as prefixes. Nishit should be told before this is changed, because it decides which orders the shop accepts.
+
+### Still open: owners decide
+
+These were found on 2 December. They add to the list in Part 8.
+
+1. **Gujarat. Decided on 2 December.** The Gujarat land belongs to one of the partners. Its lease to the company is in progress. His produce is already sold under HariBhari. The shop now says "our farm in Wada (Palghar) and our partner's farm in Gujarat" on the home page, in the footer, on the About page and in the "coming soon" card for cumin and chilli. harileaf.org keeps "in the process of leasing". Left for Nishit: when cumin and chilli go on sale, their descriptions in `/admin/products` still say "our farm in Gujarat". Change them to "our partner's farm in Gujarat".
+2. **Lab reports. Owner on 2 December: "we will upload soon".** Nothing was changed. Until a report is on the product page, the home page still says "Lab reports, published" and both turmeric products still show "Curcumin lab-tested". Upload the report in `/admin/products` on the turmeric products first.
+3. **Fruit delivery. Owner on 2 December:** chikoo and mango both go to Mumbai, Pune and Surat. Mangoes also go to other cities in India. The fruit page still says Mumbai MMR only. Order of work: (a) Nishit allows the Pune and Surat pincodes in the delivery settings of the admin page, (b) then the fruit page title and description in `src/lib/page-meta.ts` change from "Mumbai" to the three cities. If the text goes first, the page promises a delivery that the checkout refuses. Chikoo is not on the site yet. It needs a product page and prices from the owners.
+4. **Home and shop headings.** "Grown slowly. Milled gently." and "Shop the farm" name no product. They were left as they are, because they are part of the new design. A line that names the products would help Google: for example "Rice, dals and turmeric from our own farm".
+5. **Farm pincode and FSSAI number in the footer.** The footer says "Farm: Wada, Palghar district, Maharashtra". Add the full address with pincode once the owners confirm the wording, and the FSSAI number when it is issued.
+6. **Social pages.** The list of social links is empty. When the Instagram and other pages exist, add them in `src/content/site-settings.json`. They then show in the footer and in the company block.
+
+### Search and AI crawlers, https: checked on 2 December
+
+Both sites were tested from outside on 2 December 2026.
+
+| Check | haribhari.com | harileaf.org |
+|---|---|---|
+| `https` with a valid certificate | Yes | Yes |
+| `http` forwards to `https` | Yes, 301 | Yes, 301 |
+| Browsers told to use `https` only (HSTS) | Yes, for one year | Yes, for one year |
+| `robots.txt` | Yes. Allows every crawler. Names six AI crawlers. Closes only admin, cart, checkout and order pages | Yes. Allows every crawler. Closes only admin and API paths |
+| `llms.txt` | Yes | Yes |
+| Sitemap named in `robots.txt` | Two sitemaps | One sitemap |
+| `www` address | Forwards to `haribhari.com` for every page: the shop code does most, and the Cloudflare rule of 2 December does the rest. Addresses under `/api/` are left alone | Forwards to `harileaf.org` |
+
+Each site was also asked for its home page and its `llms.txt` under the names of twelve crawlers: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Googlebot, Bingbot, Applebot, CCBot, meta-externalagent and Bytespider. Every request got a normal answer (200). None was blocked.
+
+Two things to know:
+
+- `llms.txt` does not allow or block anything. It is a short guide that tells an AI assistant what the site is and which pages matter. `robots.txt` and the Cloudflare settings are what allow or block a crawler.
+- The test came from Ankur's computer, not from the crawlers' own servers. It shows that Cloudflare does not block these crawlers by name. The Cloudflare bot settings themselves can only be seen in the dashboard. They were read there later on 2 December: all AI crawler policies are on Allow, nothing is blocked, and managed `robots.txt` is off on both sites. The details are in `reports/Cloudflare and robots settings for both sites.md`, under "Status on 2 December 2026".
+
+### Corrections to Part 1
+
+- **1.8, photos without a description.** Checked in the code. The main photo of each product has a description. The small pictures beside it, the category pictures on the home page and one picture on the fruit page have an empty description on purpose: they sit next to text that says the same thing. Nothing to fix. When a new product photo is uploaded, type its description in `/admin/products`.
+- **1.10, visitor counting.** Google Analytics is on every page. Verification through a DNS record cannot be seen from outside, so it was not checked.
+
+### What was not checked on 2 December
+
+- A real order on the live shop after the publish. The `www` redirect was checked on the real domain after the deploy and works.
+- The Keystatic editor. The new "Short title for search results" field was added to its settings. The editor itself was not opened.
+- A real payment. The cart, checkout and payment code were not changed.
 
 ## What we have to sell this season
 
@@ -56,7 +235,9 @@ What to do:
 3. harileaf.org keeps only the company pages.
 4. Before redirecting `/order`, `/cart`, `/checkout` and `/api/` on harileaf.org, check two things. First, whether old order emails link to harileaf.org; those links must keep working. Second, where the Razorpay and Shiprocket callbacks point; change them in those dashboards first.
 
-### 1.2 haribhari.org goes to the wrong place
+### 1.2 haribhari.org: no change
+
+**Owner's decision on 2 December 2026: a person who types haribhari.org should land on harileaf.org. That is what happens today, so there is nothing to do.** The earlier advice below is kept only for the record.
 
 `haribhari.org` sends visitors to harileaf.org. It should send them to the same page on haribhari.com with a permanent redirect. haribhari.com is the one main address. The .org name should only be a second door into it. Checked again at midday on 30 November 2026: haribhari.org still goes to harileaf.org, not to the shop. This does not affect ranking, because Google does not list a name that only forwards. It only decides where a person who types the .org name lands, so it can wait until the other fixes are done.
 
@@ -158,7 +339,7 @@ Three rules for the accounts:
 
 | Account | Why | What to do |
 |---|---|---|
-| Google Search Console | Shows which searches bring people, and which pages Google has read | Add haribhari.com as a "Domain" property and verify it with a DNS record in Cloudflare. Submit `sitemap-index.xml` and `sitemap-store.xml`. Check the "Pages" report once a week for the first month. Also add haribhari.org as a "Domain" property, only to confirm it redirects to haribhari.com. Keep a separate property for harileaf.org, the company site |
+| Google Search Console | Shows which searches bring people, and which pages Google has read | Add haribhari.com as a "Domain" property and verify it with a DNS record in Cloudflare. Submit `sitemap-index.xml` and `sitemap-store.xml`. Check the "Pages" report once a week for the first month. Also add haribhari.org as a "Domain" property, only to see where it forwards. It forwards to harileaf.org, by the owner's decision of 2 December 2026. Keep a separate property for harileaf.org, the company site |
 | Bing Webmaster Tools | Same for Bing. Copilot and ChatGPT's search also draw on Bing's results | Sign in and import the site from Google Search Console. Submit the same sitemaps. Turn on IndexNow so Bing hears about new pages the same day. The code repository has a branch named `feat/indexnow`; check whether it is live on haribhari.com |
 | Google Business Profile | Puts the farm on Google Maps and in "near me" searches. Customers can call, message and leave reviews | Details in 2.3 |
 | Bing Places | The farm on Bing Maps | Import the Google Business Profile |
@@ -396,7 +577,7 @@ The prices shown are the ones on the site on 30 November 2026.
 - **Description:** `HariBhari is the shop of HariLeaf Farms at Pinjal, Wada, Palghar. 350 Kesar mango trees, 250 chikoo trees, rice and turmeric. Meet the farm and its people.`
 - **Main heading now:** "Our Farm Story & how we care for the soil"
 - **Main heading:** Our farm at Pinjal, Wada
-- **Add these facts:** village, taluka, district and pincode. Land in acres [OWNER]. Year farming began [OWNER]. Crops with numbers. The owners' names and photos. The number of local people who work on the farm [OWNER], in words the owners approve, with photos taken with consent. A map.
+- **Add these facts:** village, taluka, district and pincode. Land: 60 acres on a registered 10-year lease, of which 45 acres are cultivable (confirmed by the owner on 2 December 2026). Year farming began [OWNER]. Crops with numbers. The owners' names and photos. The number of local people who work on the farm [OWNER], in words the owners approve, with photos taken with consent. A map.
 - **Why:** this is the page a bulk buyer, a bank or a government officer opens to check that the farm is real.
 
 ### How we grow: `/our-process/`
@@ -691,17 +872,17 @@ Each page carries a hidden block of facts for search engines, called structured 
 
 ### Owners decide first
 
-1. Where the turmeric is grown: Wada or Gujarat.
+1. Where the turmeric is grown: Wada or Gujarat. Partly answered by the owner on 2 December 2026: Salem variety turmeric has been grown on the Gujarat farm near Junagadh, and the crop is expected in February 2027. Still open: which variety and which farm the turmeric on sale today comes from, the expected quantity, and the forms it will be sold in (fingers, powder).
 2. The right word for the rice: "unpolished" or "single polished".
 3. Whether any product is bought from other farmers, and which.
 4. For each fruit: which cities get our own delivery (Mumbai, Pune, Surat), which get courier (last season Delhi, Bangalore, Chennai, Kolkata, Lucknow, Bhopal, Ahmedabad, Rajkot and Junagadh), how many days each takes, the delivery charge, and how many boxes went to each city last season.
 5. For Kesar mango, chikoo and groundnut: season months, box or pack sizes, prices, expected quantity in kg.
-6. The farm address with pincode, land in acres, year farming began, number of local workers.
+6. The farm address with pincode, year farming began, number of local workers. (Land is confirmed: 60 acres on a registered 10-year lease, 45 acres cultivable.)
 7. Whether the page text may mention the name "Wada Kolam" once (see 3.3).
 
 ### Nishit, in this order
 
-1. Redirects: harileaf.org shop pages, haribhari.org and `www` (1.1 to 1.3).
+1. Redirects: harileaf.org shop pages and `www` (1.1 and 1.3). haribhari.org stays as it is (owner's decision, 2 December 2026).
 2. One address style and one sitemap entry per page (1.4).
 3. One company block, footer details, missing photo descriptions (1.5, 1.7, 1.8).
 4. Remove the icon font (1.9).
