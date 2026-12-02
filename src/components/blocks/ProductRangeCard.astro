@@ -1,0 +1,86 @@
+---
+/**
+ * ProductRangeCard — one HariBhari product card (infographic) with its words as text.
+ *
+ * The picture opens at full size when it is clicked. Under it, "Read this card as text"
+ * repeats every word of the card, because search engines and screen readers cannot read
+ * words inside a picture.
+ *
+ * Props:
+ *   name  — a key of PRODUCT_CARDS (src/lib/product-cards.ts)
+ *   sizes — how wide the picture is on screen, e.g. "(min-width: 1024px) 380px, 100vw"
+ *   eager — load at once; only for a card at the top of a page
+ */
+import { PRODUCT_CARDS, STATUS_LABEL, productCardSrc, type ProductCard, type ProductCardName } from '../../lib/product-cards';
+
+interface Props {
+  name: ProductCardName;
+  sizes: string;
+  eager?: boolean;
+  class?: string;
+}
+
+const { name, sizes, eager = false, class: className } = Astro.props;
+const card: ProductCard = PRODUCT_CARDS[name];
+const largest = card.widths[card.widths.length - 1];
+const set = (ext: 'avif' | 'webp') => card.widths.map((w) => `${productCardSrc(name, w, ext)} ${w}w`).join(', ');
+---
+
+<figure class:list={['m-0', className]}>
+  <a href={productCardSrc(name, largest, 'webp')} class="block rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" aria-label={`Open the card "${card.title}" at full size`}>
+    <picture>
+      <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+      <img
+        src={productCardSrc(name, largest, 'webp')}
+        srcset={set('webp')}
+        sizes={sizes}
+        width={card.width}
+        height={card.height}
+        alt={card.alt}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding={eager ? 'sync' : 'async'}
+        class="block h-auto w-full rounded-xl border border-outline-variant/30 bg-surface-container"
+      />
+    </picture>
+  </a>
+  <figcaption class="mt-3 text-sm leading-relaxed text-on-surface-variant">{card.caption}</figcaption>
+
+  <details class="mt-2 text-sm leading-relaxed text-on-surface-variant">
+    <summary class="cursor-pointer font-bold text-primary underline-offset-4 hover:underline">Read this card as text</summary>
+    <div class="mt-3 space-y-3">
+      <h3 class="text-base font-bold text-on-surface">{card.title}</h3>
+      <ul class="list-disc space-y-1 pl-5">
+        {card.items.map((item) => (
+          <li>
+            <strong class="text-on-surface">{item.name}</strong>{item.detail && <>: {item.detail}</>}{item.status && <> ({STATUS_LABEL[item.status]})</>}
+          </li>
+        ))}
+      </ul>
+      {card.extra && <p>{card.extra}</p>}
+      {card.table && (
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-left">
+            <caption class="pb-1 text-left font-bold text-on-surface">{card.table.title}, standard reference values</caption>
+            <thead>
+              <tr class="border-b border-outline-variant/40">
+                <th scope="col" class="py-1 pr-3 font-bold">Nutrient</th>
+                {card.table.columns.map((c) => <th scope="col" class="py-1 pr-3 text-right font-bold">{c}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {card.table.rows.map((row) => (
+                <tr class="border-b border-outline-variant/20">
+                  <th scope="row" class="py-1 pr-3 font-normal">{row[0]}</th>
+                  {row.slice(1).map((cell) => <td class="whitespace-nowrap py-1 pr-3 text-right tabular-nums">{cell}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="mt-2">{card.table.note}</p>
+        </div>
+      )}
+      {card.made && <p><strong class="text-on-surface">How it is made.</strong> {card.made}</p>}
+      {card.source && <p class="text-xs">{card.source}</p>}
+    </div>
+  </details>
+</figure>

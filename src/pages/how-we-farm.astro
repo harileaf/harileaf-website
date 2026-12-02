@@ -6,7 +6,7 @@ import Block from '../components/blocks/Block.astro';
 import Card from '../components/blocks/Card.astro';
 import LinkButton from '../components/blocks/LinkButton.astro';
 import FarmPhoto from '../components/blocks/FarmPhoto.astro';
-import { LINES } from '../lib/facts';
+import { LINES, SHOP_URL } from '../lib/facts';
 import { FARM_PHOTOS } from '../lib/farm-photos';
 
 const title = 'How We Farm: Soil Tests, Drip and Natural Methods | HariLeaf';
@@ -81,6 +81,58 @@ const riceSeason = [
         </li>
       ))}
     </ol>
+  </Block>
+
+  <Block
+    id="how-it-is-made"
+    label="After the harvest"
+    title="How each food is made"
+    intro="We process in small lots, with slow and simple methods. These are the steps we follow today. The product pages of our shop give each step in full."
+  >
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <Card title="Rice: dried in the sun, milled once" href={`${SHOP_URL}rice/`} linkLabel="Rice at the shop">
+        <ol class="list-decimal space-y-1 pl-5">
+          <li>The paddy is cut when the grain is golden and hard.</li>
+          <li>It dries in the sun, then is threshed and winnowed by hand.</li>
+          <li>It is milled in a single pass. It is not polished again for a glossy white look.</li>
+        </ol>
+      </Card>
+      <Card title="Turmeric: boiled, sun-cured, stone-ground" href={`${SHOP_URL}turmeric/`} linkLabel="Turmeric at the shop">
+        <ol class="list-decimal space-y-1 pl-5">
+          <li>The rhizomes are dug about nine months after planting.</li>
+          <li>The fingers are boiled until just soft.</li>
+          <li>They dry in the sun for about two weeks, turned every day, until they snap cleanly.</li>
+          <li>Small lots are ground slowly on a stone chakki, so the powder stays cool.</li>
+        </ol>
+        <p>Nothing is added: no colour and no fillers.</p>
+      </Card>
+      <Card title="Groundnut oil: pressed cold" href={`${SHOP_URL}groundnut-oil/`} linkLabel="Groundnut oil at the shop">
+        <ol class="list-decimal space-y-1 pl-5">
+          <li>Girnar 4 groundnuts are dried in the sun, shelled, cleaned and sorted.</li>
+          <li>A steel screw expeller presses the kernels slowly, in small batches. The seed and the press are not heated, and no solvent is used.</li>
+          <li>The oil is left to settle, then filtered. It is not refined, bleached or deodorised.</li>
+        </ol>
+        <p>Wood-pressed oil is made when a buyer asks for it.</p>
+      </Card>
+      <Card title="Kesar mangoes: ripened in hay">
+        <ol class="list-decimal space-y-1 pl-5">
+          <li>The mangoes are picked by hand.</li>
+          <li>They ripen in hay.</li>
+        </ol>
+        <p>No carbide is used.</p>
+      </Card>
+      <Card title="Ghee: the bilona method">
+        <p>We make ghee in limited quantity by the bilona method.</p>
+        <ol class="list-decimal space-y-1 pl-5">
+          <li>Milk is set to curd.</li>
+          <li>The curd is churned to butter.</li>
+          <li>The butter is heated slowly until it becomes ghee.</li>
+        </ol>
+      </Card>
+      <Card title="Every pack is dated">
+        <p>Each pack carries a batch code and the date it was packed or pressed. A buyer can see which lot a pack came from.</p>
+      </Card>
+    </div>
   </Block>
 
   <Block tint label="Why it matters" title="Good soil gives good food" narrow>

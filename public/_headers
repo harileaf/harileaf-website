@@ -8,3 +8,7 @@
 # Farm photos keep their file name; a changed photo gets a new name. So a browser may keep them for 30 days.
 /images/farm/*
   Cache-Control: public, max-age=2592000
+
+# The product cards also keep their file name; a changed card gets a new name.
+/images/infographics/*
+  Cache-Control: public, max-age=2592000

@@ -1,0 +1,225 @@
+/**
+ * The six HariBhari product cards (infographics), shown through <ProductRangeCard name="…" />.
+ *
+ * The pictures are in public/images/infographics/ as <file>-<width>.avif and <file>-<width>.webp.
+ * The owners made the cards on 30 November 2026. Search engines and screen readers cannot read
+ * words inside a picture, so every word on a card is repeated here and shown as text under it.
+ *
+ * Rules for the words (tests/product-cards.test.ts checks them):
+ *   - The text is the text on the card. Change both together.
+ *   - No "organic" before the certificate is issued, no praise words, no health promises.
+ *   - Nutrition figures are standard reference values, not tests of our batches. Say so.
+ */
+
+/** "now": in stock on the date of the cards. "season": sold only in season. "coming": not on sale yet. */
+export type CardStatus = 'now' | 'season' | 'coming';
+
+export interface CardItem {
+  name: string;
+  detail?: string;
+  status?: CardStatus;
+}
+
+export interface CardTable {
+  /** Heading of the table, e.g. "In 100 g of raw rice". */
+  title: string;
+  columns: readonly string[];
+  /** First cell is the nutrient with its unit; the rest follow `columns`. */
+  rows: readonly (readonly string[])[];
+  note: string;
+}
+
+export interface ProductCard {
+  file: string;
+  width: number;
+  height: number;
+  widths: readonly number[];
+  title: string;
+  alt: string;
+  caption: string;
+  items: readonly CardItem[];
+  /** A line under the list, as on the card. */
+  extra?: string;
+  table?: CardTable;
+  /** The "How it is made" line on the card. */
+  made?: string;
+  /** Where the figures come from. */
+  source?: string;
+}
+
+/** The date the cards were made. Stock on the cards is the stock on this date. */
+export const CARDS_DATE = '30 November 2026';
+
+export const STATUS_LABEL: Readonly<Record<CardStatus, string>> = {
+  now: 'In stock',
+  season: 'In season only',
+  coming: 'Coming',
+};
+
+const size = { width: 1080, height: 1350, widths: [540, 1080] } as const;
+const IFCT = 'Figures are from the Indian Food Composition Tables 2017 (ICMR-NIN).';
+
+export const PRODUCT_CARDS = {
+  range: {
+    ...size,
+    file: 'haribhari-product-range',
+    title: 'What we sell',
+    alt: 'HariBhari product range card: edible oils and oilseeds, rice and grains, dals and pulses, spices and masalas, and seasonal fruits',
+    caption: 'The five groups of food sold by HariBhari.',
+    items: [
+      { name: 'Edible oils and oilseeds', detail: 'Groundnut oil, cold-pressed, and wood-pressed to order. Raw Girnar 4 groundnuts.' },
+      { name: 'Rice and grains', detail: 'Karjat 3, Kolam rice from Wada, red rice, Indrayani and Suvarna.' },
+      { name: 'Dals and pulses', detail: 'Urad dal, tur dal, moong dal and masoor dal.' },
+      { name: 'Spices and masalas', detail: 'Turmeric powder and whole turmeric, cumin powder, red chilli powder.' },
+      { name: 'Seasonal fruits', detail: 'Kesar, Alphonso, Paayri, Bitki, Badami and Rajapuri mangoes. Chikoo and muskmelon.' },
+    ],
+    extra: 'Some products are on sale now and others are coming. Fruit is sold only in season.',
+  },
+  oils: {
+    ...size,
+    file: 'haribhari-edible-oils-oilseeds',
+    title: 'Edible oils and oilseeds',
+    alt: 'HariBhari card for edible oils and oilseeds: cold-pressed and wood-pressed groundnut oil and raw Girnar 4 groundnuts, with a nutrition table for 100 g',
+    caption: 'Groundnut oil and raw Girnar 4 groundnuts.',
+    items: [
+      { name: 'Groundnut oil, cold-pressed', detail: '1 kg, 5 kg and 15 kg containers', status: 'coming' },
+      { name: 'Groundnut oil, wood-pressed', detail: 'Made when you ask for it', status: 'coming' },
+      { name: 'Raw groundnuts', detail: 'Girnar 4 variety, 200 kg this season', status: 'now' },
+    ],
+    table: {
+      title: 'In 100 g',
+      columns: ['Raw groundnuts', 'Groundnut oil'],
+      rows: [
+        ['Protein', '23.6 g', '0 g'],
+        ['Total fat', '39.6 g', '100 g'],
+        ['of which monounsaturated', '18.3 g', '53.9 g'],
+        ['Dietary fibre', '10.4 g', '0 g'],
+        ['Magnesium', '197 mg', '0 mg'],
+      ],
+      note: 'Raw groundnuts are about 24% protein and 40% fat.',
+    },
+    made: "The oil is pressed cold from Girnar 4 groundnuts. Girnar 4 is a high-oleic variety bred by ICAR's groundnut research centre at Junagadh.",
+    source: `${IFCT} They are for ordinary groundnut and its oil, not tests of our batches. Contains peanuts.`,
+  },
+  rice: {
+    ...size,
+    file: 'haribhari-rice-grains',
+    title: 'Rice and grains',
+    alt: 'HariBhari card for rice and grains: Karjat 3 rice, Kolam rice from Wada, red rice, Indrayani and Suvarna rice, with a nutrition table for 100 g of raw rice',
+    caption: 'Karjat 3, Kolam and red rice: cut by hand, dried in the sun and milled once.',
+    items: [
+      { name: 'Karjat 3 rice', detail: '1 kg and 5 kg. 3,500 kg this season', status: 'now' },
+      { name: 'Kolam rice from Wada', detail: '1 kg and 5 kg. Only 150 kg this season', status: 'now' },
+      { name: 'Red rice', detail: '1 kg and 5 kg', status: 'now' },
+      { name: 'Indrayani rice, Suvarna rice', status: 'coming' },
+    ],
+    table: {
+      title: 'In 100 g of raw rice',
+      columns: ['Bran left on', 'Milled white'],
+      rows: [
+        ['Energy', '354 kcal', '356 kcal'],
+        ['Protein', '9.2 g', '7.9 g'],
+        ['Dietary fibre', '4.4 g', '2.8 g'],
+        ['Magnesium', '94 mg', '19 mg'],
+        ['Niacin (vitamin B3)', '3.4 mg', '1.7 mg'],
+      ],
+      note: 'Rice with the bran left on has more fibre, magnesium and B vitamins.',
+    },
+    made: 'Karjat 3, Kolam and red rice are cut by hand, dried in the sun and milled once. Karjat 3 was bred for the Konkan by the rice station at Karjat.',
+    source: `${IFCT} The tables list rice by milling, not by variety. They are not tests of our batches.`,
+  },
+  dals: {
+    ...size,
+    file: 'haribhari-dals-pulses',
+    title: 'Dals and pulses',
+    alt: 'HariBhari card for dals and pulses: urad, tur, moong and masoor dal, with a nutrition table for 100 g of raw dal',
+    caption: 'Urad, tur, moong and masoor dal.',
+    items: [
+      { name: 'Urad dal', detail: 'Black gram', status: 'coming' },
+      { name: 'Tur dal', detail: 'Pigeon pea', status: 'coming' },
+      { name: 'Moong dal', detail: 'Green gram', status: 'coming' },
+      { name: 'Masoor dal', detail: 'Red lentil', status: 'coming' },
+    ],
+    table: {
+      title: 'In 100 g of raw dal',
+      columns: ['Urad', 'Tur', 'Moong', 'Masoor'],
+      rows: [
+        ['Protein (g)', '23.1', '21.7', '23.9', '24.4'],
+        ['Dietary fibre (g)', '11.9', '9.1', '9.4', '10.4'],
+        ['Iron (mg)', '4.7', '3.9', '3.9', '7.1'],
+        ['Potassium (mg)', '1,157', '1,395', '1,268', '786'],
+        ['Folate (µg)', '89', '108', '92', '50'],
+      ],
+      note: 'Each dal has 22 to 24 g of protein and 9 to 12 g of fibre in 100 g.',
+    },
+    made: 'Harvested, cleaned and packed. Each product page names where the dal was grown.',
+    source: `${IFCT} They are for split dal, not tests of our batches.`,
+  },
+  spices: {
+    ...size,
+    file: 'haribhari-spices-masalas',
+    title: 'Spices and masalas',
+    alt: 'HariBhari card for spices and masalas: turmeric powder, whole turmeric fingers, cumin powder and red chilli powder, with a nutrition table for 100 g',
+    caption: 'Turmeric: boiled, dried in the sun and ground slowly on a stone chakki.',
+    items: [
+      { name: 'Turmeric powder', detail: 'Salem variety. 100 g, 250 g and 500 g', status: 'now' },
+      { name: 'Whole turmeric fingers', detail: '250 g and 500 g', status: 'now' },
+      { name: 'Cumin powder', status: 'coming' },
+      { name: 'Red chilli powder', status: 'coming' },
+    ],
+    extra: 'Planned for later: black pepper, hing, elaichi, dalchini, lavang, dhania, saunf, methi, rai, ajwain, tej patta, jaiphal, sonth and chakra phool.',
+    table: {
+      title: 'In 100 g',
+      columns: ['Turmeric', 'Cumin', 'Red chilli'],
+      rows: [
+        ['Dietary fibre (g)', '21.4', '30.4', '31.1'],
+        ['Iron (mg)', '46.1', '20.6', '6.2'],
+        ['Calcium (mg)', '122', '878', '100'],
+        ['Potassium (mg)', '2,374', '1,886', '2,245'],
+      ],
+      note: 'A dish uses only a few grams, so one serving gives a small part of this.',
+    },
+    made: 'Turmeric is boiled, dried in the sun and ground slowly on a stone chakki in small lots.',
+    source: `${IFCT} They are not tests of our batches.`,
+  },
+  fruits: {
+    ...size,
+    file: 'haribhari-seasonal-fruits',
+    title: 'Seasonal fruits',
+    alt: 'HariBhari card for seasonal fruits: Kesar, Alphonso, Paayri, Bitki, Badami and Rajapuri mangoes, chikoo and muskmelon, with a nutrition table for 100 g of ripe fruit',
+    caption: 'Mangoes, chikoo and muskmelon, sold only in season.',
+    items: [
+      { name: 'Kesar mango', detail: '350 trees at our farm in Wada', status: 'season' },
+      { name: 'Chikoo (sapota)', detail: 'More than 250 trees in Wada', status: 'season' },
+      { name: 'Alphonso mango', detail: 'Ratnagiri and Wada', status: 'season' },
+      { name: 'Paayri mango', detail: 'Ratnagiri and Wada', status: 'season' },
+      { name: 'Bitki mango', detail: 'Ratnagiri', status: 'season' },
+      { name: 'Badami mango', status: 'season' },
+      { name: 'Rajapuri mango', detail: 'For pickles', status: 'season' },
+      { name: 'Muskmelon', detail: 'Kharbuja', status: 'coming' },
+    ],
+    table: {
+      title: 'In 100 g of ripe fruit',
+      columns: ['Kesar mango', 'Chikoo', 'Muskmelon'],
+      rows: [
+        ['Energy (kcal)', '55', '73', '23'],
+        ['Dietary fibre (g)', '2.0', '9.6', '1.5'],
+        ['Vitamin C (mg)', '29', '21', '23'],
+        ['Beta-carotene (µg)', '1,264', '81', '771'],
+      ],
+      note: 'Ripe mango is about 85% water. Chikoo has nearly 10 g of fibre in 100 g.',
+    },
+    made: 'Kesar mangoes are picked by hand and ripened in hay, without carbide.',
+    source: `${IFCT} Muskmelon is the orange-fleshed kind. They are not tests of our fruit.`,
+  },
+} as const satisfies Record<string, ProductCard>;
+
+export type ProductCardName = keyof typeof PRODUCT_CARDS;
+
+/** The cards in the order they are numbered: the range first, then 1 to 5. */
+export const PRODUCT_CARD_ORDER: readonly ProductCardName[] = ['range', 'oils', 'rice', 'dals', 'spices', 'fruits'];
+
+/** Address of one file of a card. */
+export function productCardSrc(name: ProductCardName, width: number, ext: 'avif' | 'webp'): string {
+  return `/images/infographics/${PRODUCT_CARDS[name].file}-${width}.${ext}`;
+}
