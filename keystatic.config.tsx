@@ -143,6 +143,10 @@ export default config({
           label: 'Phone Number',
           description: 'Include country code, e.g. +91 98765 43210.',
         }),
+        phone2: fields.text({
+          label: 'Second Phone Number',
+          description: 'Optional. Include country code. Goes into the company details that search engines read.',
+        }),
         address: fields.text({
           label: 'Physical Address',
           multiline: true,
@@ -485,6 +489,7 @@ export default config({
               {
                 title: fields.text({ label: 'Title', validation: { isRequired: true } }),
                 number: fields.text({ label: 'Phone Number', validation: { isRequired: true } }),
+                number2: fields.text({ label: 'Second Phone Number', description: 'Optional. Shown beside the first number.' }),
                 note: fields.text({ label: 'Note', description: 'Short note shown below the number.' }),
                 link: fields.url({ label: 'WhatsApp Link (wa.me URL)' }),
               },

@@ -68,6 +68,10 @@ const orgSchema = {
       contactType: 'customer support',
       availableLanguage: 'English',
     },
+    // The second number we answer, when site-settings.json has one.
+    ...(siteJson.phone2
+      ? [{ '@type': 'ContactPoint', telephone: siteJson.phone2, contactType: 'customer support', availableLanguage: 'English' }]
+      : []),
     {
       '@type': 'ContactPoint',
       contactType: 'investor relations',

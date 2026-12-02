@@ -13,7 +13,8 @@ const { hero, form, contactInfo: info, seo } = contactJson;
 const title = seo.metaTitle;
 const description = seo.metaDescription;
 const canonical = new URL('/contact/', Astro.site ?? 'https://harileaf.org').href;
-const phoneHref = `tel:${info.whatsapp.number.replace(/\s/g, '')}`;
+// Every number we answer, in the order shown. The WhatsApp link belongs to the first one.
+const phones = [info.whatsapp.number, info.whatsapp.number2].filter(Boolean).map((n) => ({ shown: n, href: `tel:${n.replace(/\s/g, '')}` }));
 ---
 
 <PageLayout {title} {description} path="/contact/" crumb="Contact" noIndex={seo.noIndex}>
@@ -56,7 +57,12 @@ const phoneHref = `tel:${info.whatsapp.number.replace(/\s/g, '')}`;
           <div>
             <dt class="font-bold text-on-surface">{info.whatsapp.title}</dt>
             <dd class="mt-1">
-              <a href={phoneHref} class="hover:text-primary">{info.whatsapp.number}</a>
+              {phones.map((p, i) => (
+                <>
+                  {i > 0 && <span class="mx-2 text-outline" aria-hidden="true">|</span>}
+                  <a href={p.href} class="whitespace-nowrap hover:text-primary">{p.shown}</a>
+                </>
+              ))}
               <span class="mx-2" aria-hidden="true">·</span>
               <a href={info.whatsapp.link} target="_blank" rel="noopener noreferrer" class="font-bold text-primary underline-offset-4 hover:underline">Open WhatsApp</a>
             </dd>
