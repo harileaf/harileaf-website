@@ -63,7 +63,8 @@ const phones = [info.whatsapp.number, info.whatsapp.number2].filter(Boolean).map
                   <a href={p.href} class="whitespace-nowrap hover:text-primary">{p.shown}</a>
                 </>
               ))}
-              <span class="mx-2" aria-hidden="true">·</span>
+            </dd>
+            <dd class="mt-1">
               <a href={info.whatsapp.link} target="_blank" rel="noopener noreferrer" class="font-bold text-primary underline-offset-4 hover:underline">Open WhatsApp</a>
             </dd>
             <dd class="mt-1 text-sm">{info.whatsapp.note}</dd>
