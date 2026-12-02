@@ -71,6 +71,16 @@ export const FARM_PHOTOS = {
     alt: 'Cut paddy stacked in a tall heap on a blue sheet at the edge of the field',
     caption: 'Stacking: the cut paddy is heaped before threshing.',
   },
+  'paddy-threshing-by-hand': {
+    width: 800, height: 600, widths: [480, 800],
+    alt: 'Workers beat bundles of cut paddy on a frame by hand, and the grain falls on a sheet below',
+    caption: 'Threshing: the bundles are beaten on a frame by hand to free the grain.',
+  },
+  'paddy-winnowing': {
+    width: 800, height: 600, widths: [480, 800],
+    alt: 'Two workers sit on a blue sheet and winnow paddy with hand trays, with a heap of clean grain in front',
+    caption: 'Winnowing: the grain is cleaned of chaff with hand trays.',
+  },
   'paddy-grain-close-up': {
     width: 800, height: 600, widths: [480, 800],
     alt: 'Close view of threshed paddy, the rice grain still in its husk',
@@ -89,7 +99,7 @@ export const FARM_PHOTOS = {
   'raw-mangoes-crate-hay': {
     width: 800, height: 800, widths: [400, 800],
     alt: 'Raw green mangoes packed in rows in a wooden crate lined with hay',
-    caption: 'Mangoes, packed in hay.',
+    caption: 'Mangoes from our farm, packed in hay.',
   },
   'chikoo-fruit-on-tree': {
     width: 800, height: 800, widths: [400, 800],

@@ -20,6 +20,8 @@ const riceSeason = [
   'paddy-field-ripening',
   'rice-harvest-reaper',
   'paddy-sheaves-stack',
+  'paddy-threshing-by-hand',
+  'paddy-winnowing',
   'paddy-grain-close-up',
 ] as const;
 ---
@@ -65,16 +67,16 @@ const riceSeason = [
 
   <Block
     label="In photos"
-    title="One rice season at Pinjal, from nursery to harvest"
-    intro="Six photos from our own fields, in the order the work is done."
+    title="One rice season at Pinjal, from nursery to grain"
+    intro="Eight photos from our own farm, in the order the work is done."
   >
-    <ol class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+    <ol class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
       {riceSeason.map((name, i) => (
         <li>
           <FarmPhoto
             {name}
             caption={`${i + 1}. ${FARM_PHOTOS[name].caption}`}
-            sizes="(min-width: 1280px) 395px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 100vw"
+            sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, 100vw"
           />
         </li>
       ))}
