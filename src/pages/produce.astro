@@ -11,6 +11,7 @@ import LinkButton from '../components/blocks/LinkButton.astro';
 import EnquiryForm from '../components/forms/EnquiryForm.astro';
 import Field from '../components/forms/Field.astro';
 import PhotoStrip from '../components/produce/PhotoStrip.astro';
+import FarmPhoto from '../components/blocks/FarmPhoto.astro';
 import { DEFAULT_PRODUCE } from '../lib/cms';
 import { groupProduce } from '../lib/produce-groups';
 import { LINES, SHOP_URL } from '../lib/facts';
@@ -20,6 +21,7 @@ const description =
   'Rice, millets, pulses, mangoes, chikoo, melons, vegetables and flowers grown at Wada, Palghar district, Maharashtra. Bulk and wholesale enquiries welcome.';
 
 const groups = groupProduce(DEFAULT_PRODUCE);
+const cropPhotos = ['raw-mangoes-crate-hay', 'chikoo-fruit-on-tree', 'paddy-in-hand', 'methi-bunch'] as const;
 ---
 
 <PageLayout {title} {description} path="/produce/" crumb="Bulk Supply">
@@ -33,6 +35,11 @@ const groups = groupProduce(DEFAULT_PRODUCE);
   </PageHero>
 
   <Block tint label="Our crops" title="What we grow at Pinjal">
+    <div class="mb-10 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+      {cropPhotos.map((name) => (
+        <FarmPhoto {name} sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, 46vw" />
+      ))}
+    </div>
     <div id="produce-groups" class="grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
       {groups.map((g) => (
         <div class="rounded-xl border border-outline-variant/20 bg-surface-container-lowest p-7">

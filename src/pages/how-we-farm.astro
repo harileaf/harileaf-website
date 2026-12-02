@@ -5,11 +5,23 @@ import PageHero from '../components/blocks/PageHero.astro';
 import Block from '../components/blocks/Block.astro';
 import Card from '../components/blocks/Card.astro';
 import LinkButton from '../components/blocks/LinkButton.astro';
+import FarmPhoto from '../components/blocks/FarmPhoto.astro';
 import { LINES } from '../lib/facts';
+import { FARM_PHOTOS } from '../lib/farm-photos';
 
 const title = 'How We Farm: Soil Tests, Drip and Natural Methods | HariLeaf';
 const description =
   'How Harileaf Agri Tech LLP farms at Pinjal, Wada: soil testing, a nutrient plan for each crop, drip irrigation with soil sensors, and natural farming.';
+
+// One rice season, in the order the work is done.
+const riceSeason = [
+  'rice-seedling-mats',
+  'rice-transplanting-monsoon',
+  'paddy-field-ripening',
+  'rice-harvest-reaper',
+  'paddy-sheaves-stack',
+  'paddy-grain-close-up',
+] as const;
 ---
 
 <PageLayout {title} {description} path="/how-we-farm/" crumb="How We Farm">
@@ -51,7 +63,25 @@ const description =
     </div>
   </Block>
 
-  <Block label="Why it matters" title="Good soil gives good food" narrow>
+  <Block
+    label="In photos"
+    title="One rice season at Pinjal, from nursery to harvest"
+    intro="Six photos from our own fields, in the order the work is done."
+  >
+    <ol class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      {riceSeason.map((name, i) => (
+        <li>
+          <FarmPhoto
+            {name}
+            caption={`${i + 1}. ${FARM_PHOTOS[name].caption}`}
+            sizes="(min-width: 1280px) 395px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 100vw"
+          />
+        </li>
+      ))}
+    </ol>
+  </Block>
+
+  <Block tint label="Why it matters" title="Good soil gives good food" narrow>
     <div class="space-y-4 text-lg text-on-surface-variant leading-relaxed">
       <p>A crop can take from the soil only what the soil holds. When the soil is tested and fed correctly, the fruit, vegetable or grain carries the nutrients, vitamins and minerals it should.</p>
       <p>This is the aim of our soil work. We state nutrient figures only from a lab report, and we share the reports on request.</p>

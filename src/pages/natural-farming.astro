@@ -7,6 +7,7 @@ import PageHero from '../components/blocks/PageHero.astro';
 import Block from '../components/blocks/Block.astro';
 import Card from '../components/blocks/Card.astro';
 import LinkButton from '../components/blocks/LinkButton.astro';
+import FarmPhoto from '../components/blocks/FarmPhoto.astro';
 import EnquiryForm from '../components/forms/EnquiryForm.astro';
 import Field from '../components/forms/Field.astro';
 import { SHOP_URL } from '../lib/facts';
@@ -197,6 +198,11 @@ const faqs = [
   </Block>
 
   <Block label="About us" title="Why HariLeaf">
+    <FarmPhoto
+      class="mb-10 max-w-3xl"
+      name="sowing-kadu-vaal-by-hand"
+      sizes="(min-width: 768px) 768px, 100vw"
+    />
     <ul class="grid gap-4 md:grid-cols-2">
       {why.map((w) => (
         <li class="flex gap-3 text-on-surface-variant leading-relaxed">

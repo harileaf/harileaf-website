@@ -7,11 +7,14 @@ import Card from '../components/blocks/Card.astro';
 import FactTable from '../components/blocks/FactTable.astro';
 import LinkButton from '../components/blocks/LinkButton.astro';
 import PhotoStrip from '../components/produce/PhotoStrip.astro';
+import FarmPhoto from '../components/blocks/FarmPhoto.astro';
 import { CROP_GROUPS, LINES } from '../lib/facts';
 
 const title = 'Our Farm at Pinjal, Wada, Palghar, Maharashtra | HariLeaf';
 const description =
   '60 acres on a registered 10-year lease at Pinjal village, Wada, Palghar district, Maharashtra. 45 acres are cultivable. See the crops we grow.';
+
+const cropPhotos = ['mango-tree-orchard', 'chikoo-tree-orchard', 'methi-beds-drip'] as const;
 
 const facts = [
   { name: 'Place', value: 'Pinjal village, Wada taluka, Palghar district, Maharashtra, India' },
@@ -34,11 +37,27 @@ const facts = [
     <LinkButton href="/how-we-farm/" variant="secondary">How we farm</LinkButton>
   </PageHero>
 
+  <section class="px-6 pb-16">
+    <div class="mx-auto max-w-7xl">
+      <FarmPhoto
+        name="paddy-plots-bund-monsoon"
+        eager
+        sizes="(min-width: 1280px) 1232px, 100vw"
+        imgClass="aspect-[3/2] sm:aspect-auto"
+      />
+    </div>
+  </section>
+
   <Block tint label="The farm in facts" title="What an investor or buyer asks first" narrow>
     <FactTable rows={facts} />
   </Block>
 
   <Block label="Crops" title="What we grow at Pinjal">
+    <div class="mb-10 grid gap-6 sm:grid-cols-3">
+      {cropPhotos.map((name) => (
+        <FarmPhoto {name} sizes="(min-width: 1280px) 395px, (min-width: 640px) 31vw, 100vw" />
+      ))}
+    </div>
     <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {CROP_GROUPS.map((g) => (
         <Card title={g.group}>

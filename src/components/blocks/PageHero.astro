@@ -2,7 +2,8 @@
 /**
  * PageHero — the top of a page: a small label, the one main heading (h1),
  * an opening paragraph and, in the slot, buttons.
- * Text only, so no page depends on a stock or AI-made picture.
+ * The slot named "photo" takes one real farm photo (see FarmPhoto). It sits beside the text
+ * on a wide screen and under it on a phone. No stock or AI-made pictures.
  */
 interface Props {
   label: string;
@@ -11,6 +12,7 @@ interface Props {
 }
 
 const { label, title, intro } = Astro.props;
+const hasPhoto = Astro.slots.has('photo');
 ---
 
 <section class="relative overflow-hidden px-6 pt-36 pb-16 lg:pt-44 lg:pb-20">
@@ -18,15 +20,22 @@ const { label, title, intro } = Astro.props;
     class="absolute -top-28 -right-28 h-[30rem] w-[30rem] rounded-full brand-gradient opacity-10 blur-3xl pointer-events-none"
     aria-hidden="true"
   ></div>
-  <div class="relative max-w-7xl mx-auto">
-    <p class="text-xs uppercase tracking-widest text-secondary font-bold">{label}</p>
-    <h1 class="mt-4 max-w-4xl text-4xl md:text-6xl font-extrabold tracking-tighter leading-[1.1] text-on-surface">
-      {title}
-    </h1>
-    {intro && <p class="mt-6 max-w-2xl text-lg md:text-xl text-on-surface-variant leading-relaxed">{intro}</p>}
-    {Astro.slots.has('default') && (
-      <div class="mt-8 flex flex-wrap gap-4">
-        <slot />
+  <div class:list={['relative max-w-7xl mx-auto', hasPhoto && 'grid items-center gap-10 lg:grid-cols-12 lg:gap-14']}>
+    <div class:list={[hasPhoto && 'lg:col-span-7']}>
+      <p class="text-xs uppercase tracking-widest text-secondary font-bold">{label}</p>
+      <h1 class="mt-4 max-w-4xl text-4xl md:text-6xl font-extrabold tracking-tighter leading-[1.1] text-on-surface">
+        {title}
+      </h1>
+      {intro && <p class="mt-6 max-w-2xl text-lg md:text-xl text-on-surface-variant leading-relaxed">{intro}</p>}
+      {Astro.slots.has('default') && (
+        <div class="mt-8 flex flex-wrap gap-4">
+          <slot />
+        </div>
+      )}
+    </div>
+    {hasPhoto && (
+      <div class="lg:col-span-5">
+        <slot name="photo" />
       </div>
     )}
   </div>

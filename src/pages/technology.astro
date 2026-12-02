@@ -5,6 +5,7 @@ import PageHero from '../components/blocks/PageHero.astro';
 import Block from '../components/blocks/Block.astro';
 import Card from '../components/blocks/Card.astro';
 import LinkButton from '../components/blocks/LinkButton.astro';
+import FarmPhoto from '../components/blocks/FarmPhoto.astro';
 import { LINES } from '../lib/facts';
 
 const title = 'Farm Technology We Use and Plan to Add | HariLeaf';
@@ -38,6 +39,12 @@ const description =
         <p>{LINES.drones}</p>
       </Card>
     </div>
+    <FarmPhoto
+      class="mx-auto mt-10 max-w-5xl"
+      name="drip-lines-methi-rows"
+      sizes="(min-width: 1024px) 1024px, 100vw"
+      imgClass="aspect-[3/2] sm:aspect-auto"
+    />
   </Block>
 
   <Block label="Planned" title="What we plan to add">

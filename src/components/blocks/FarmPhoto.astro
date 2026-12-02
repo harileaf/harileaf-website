@@ -1,0 +1,49 @@
+---
+/**
+ * FarmPhoto — one real photo from the farm, with its caption.
+ *
+ * The browser picks the smallest file that fits (AVIF first, WebP for older browsers).
+ * `width` and `height` are set, so the page does not jump when the photo loads.
+ *
+ * Props:
+ *   name    — a key of FARM_PHOTOS (src/lib/farm-photos.ts)
+ *   sizes   — how wide the photo is on screen, e.g. "(min-width: 1024px) 400px, 100vw"
+ *   eager   — load at once; only for a photo at the top of a page
+ *   caption — false hides the caption; a string replaces the stored one
+ *   imgClass — extra classes for the picture itself, e.g. "aspect-[4/3] lg:aspect-auto" to crop it on a phone
+ */
+import { FARM_PHOTOS, farmPhotoSrc, type FarmPhotoName } from '../../lib/farm-photos';
+
+interface Props {
+  name: FarmPhotoName;
+  sizes: string;
+  eager?: boolean;
+  caption?: boolean | string;
+  class?: string;
+  imgClass?: string;
+}
+
+const { name, sizes, eager = false, caption = true, class: className, imgClass } = Astro.props;
+const photo = FARM_PHOTOS[name];
+const set = (ext: 'avif' | 'webp') => photo.widths.map((w) => `${farmPhotoSrc(name, w, ext)} ${w}w`).join(', ');
+const text = typeof caption === 'string' ? caption : caption ? photo.caption : '';
+---
+
+<figure class:list={['m-0', className]}>
+  <picture>
+    <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+    <img
+      src={farmPhotoSrc(name, photo.widths[photo.widths.length - 1], 'webp')}
+      srcset={set('webp')}
+      sizes={sizes}
+      width={photo.width}
+      height={photo.height}
+      alt={photo.alt}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding={eager ? 'sync' : 'async'}
+      fetchpriority={eager ? 'high' : undefined}
+      class:list={['block h-auto w-full rounded-xl bg-surface-container object-cover', imgClass]}
+    />
+  </picture>
+  {text && <figcaption class="mt-3 text-sm leading-relaxed text-on-surface-variant">{text}</figcaption>}
+</figure>

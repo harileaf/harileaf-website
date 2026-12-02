@@ -7,6 +7,7 @@ import Block from '../components/blocks/Block.astro';
 import Card from '../components/blocks/Card.astro';
 import LinkButton from '../components/blocks/LinkButton.astro';
 import PhotoStrip from '../components/produce/PhotoStrip.astro';
+import FarmPhoto from '../components/blocks/FarmPhoto.astro';
 import { LINES, SHOP_URL } from '../lib/facts';
 
 const title = 'HariLeaf Agritech | Precision and Natural Farming, India';
@@ -51,6 +52,13 @@ const plan = [
   >
     <LinkButton href="/investors/">For investors</LinkButton>
     <LinkButton href="/our-farm/" variant="secondary">See our farm</LinkButton>
+    <FarmPhoto
+      slot="photo"
+      name="rice-panicles-reaper-harvest"
+      eager
+      sizes="(min-width: 1280px) 490px, (min-width: 1024px) 40vw, 100vw"
+      imgClass="aspect-[4/3] shadow-xl lg:aspect-auto"
+    />
   </PageHero>
 
   <!-- The farm in numbers -->
