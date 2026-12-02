@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>HariBhari product range cards</title>
+<title>HariBhari product range and company cards</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* Six cards, each 1080 x 1350. Text lives in the HTML below; render.mjs turns each card into a PNG. */
+  /* Ten cards, each 1080 x 1350: six product cards, then four company cards. Text lives in the HTML below; render.mjs turns each card into a PNG. */
   :root {
     --leaf: #196a5e;
     --soil: #2e2118;
@@ -101,6 +101,26 @@
   .band .mini { margin-left: auto; width: 146px; height: 146px; flex: none; }
   .band .mini svg { width: 100%; height: 100%; display: block; }
   .range .foot { margin-top: 22px; }
+
+  /* company cards: objective, vision and approach are one statement each; practice is a numbered list */
+  body.sheet .card.about { display: none; }
+  /* the drawing sits in the open space between the statement and the panel, so it never covers a word */
+  .about .art { width: 290px; height: 290px; top: auto; bottom: 482px; right: 64px; }
+  .fruits.about .art { top: auto; right: 64px; }
+  .about h1 { max-width: none; }
+  .about .say { font-size: 76px; line-height: 1.08; font-weight: 800; letter-spacing: -0.025em; margin-top: 48px; max-width: 940px; }
+  .about .panel { padding: 22px 30px 18px; }
+  .about .points { list-style: none; }
+  .about .points li { padding: 14px 0; border-top: 2px solid color-mix(in srgb, var(--ink) 16%, transparent); }
+  .about .points li:first-child { border-top: 0; }
+  .about .points b { display: block; font-size: 34px; line-height: 1.15; font-weight: 800; letter-spacing: -0.01em; }
+  .about .points span { display: block; font-size: 28px; line-height: 1.3; font-weight: 500; color: var(--soft); margin-top: 4px; }
+  .about .foot p { max-width: 700px; }
+  .range.about h1 { font-size: 92px; max-width: none; }
+  .range.about .lead { margin-top: 26px; }
+  .range.about .band h3 { font-size: 36px; }
+  .range.about .band p { font-size: 25px; max-width: 700px; }
+  .range.about .band .mini { width: 118px; height: 118px; }
 </style>
 </head>
 <body>
@@ -462,11 +482,105 @@
     </div>
   </section>
 
+  <!-- Our objective -->
+  <section class="card dals about" id="card-6">
+    <div class="top"><div class="tab"><img src="haribhari-logo.png" alt="HariBhari"></div><div class="count">How we work</div></div>
+    <div class="art"><svg><use href="#art-rice"/></svg></div>
+    <h1>Our objective</h1>
+    <p class="say">To produce food with a high content of nutrients and vitamins.</p>
+    <div class="panel">
+      <ul class="points">
+        <li><b>On the farm</b><span>We test the soil and plan the nutrients for each crop.</span></li>
+        <li><b>After the harvest</b><span>We process the food so that its nutrients and vitamins are not destroyed.</span></li>
+      </ul>
+    </div>
+    <div class="foot">
+      <p>We state our own nutrient figures only from a lab report. HariBhari is a brand of Harileaf Agri Tech LLP. Our farm is at Pinjal, Wada, in Palghar district.</p>
+      <strong>haribhari.com</strong>
+    </div>
+  </section>
+
+  <!-- Our vision -->
+  <section class="card fruits about" id="card-7">
+    <div class="top"><div class="tab"><img src="haribhari-logo.png" alt="HariBhari"></div><div class="count">How we work</div></div>
+    <div class="art"><svg><use href="#art-fruits"/></svg></div>
+    <h1>Our vision</h1>
+    <p class="say">As a consumer, you pay for nutrients.</p>
+    <div class="panel">
+      <ul class="points">
+        <li><b>How we measure value</b><span>By the nutrients in each gram of food, for each rupee you pay.</span></li>
+      </ul>
+    </div>
+    <div class="foot">
+      <p>HariBhari is a brand of Harileaf Agri Tech LLP. Our farm is at Pinjal, Wada, in Palghar district.</p>
+      <strong>haribhari.com</strong>
+    </div>
+  </section>
+
+  <!-- Our approach -->
+  <section class="card spices about" id="card-8">
+    <div class="top"><div class="tab"><img src="haribhari-logo.png" alt="HariBhari"></div><div class="count">How we work</div></div>
+    <div class="art"><svg><use href="#art-spices"/></svg></div>
+    <h1>Our approach</h1>
+    <p class="say">We follow the old methods, not regular commercial processing.</p>
+    <div class="panel">
+      <ul class="points">
+        <li><b>Why</b><span>Regular commercial processing can destroy nutrients and vitamins in food.</span></li>
+        <li><b>What we do instead</b><span>We mill once, grind on stone, press cold and churn by hand, in small lots.</span></li>
+      </ul>
+    </div>
+    <div class="foot">
+      <p>HariBhari is a brand of Harileaf Agri Tech LLP. Our farm is at Pinjal, Wada, in Palghar district.</p>
+      <strong>haribhari.com</strong>
+    </div>
+  </section>
+
+  <!-- Our practice -->
+  <section class="card range about" id="card-9">
+    <div class="top"><div class="tab"><img src="haribhari-logo.png" alt="HariBhari"></div><div class="count">How we work</div></div>
+    <h1>Our practice</h1>
+    <p class="lead">What we do on the farm and after the harvest.</p>
+    <div class="bands">
+      <div class="band card dals" style="height:auto;width:auto;flex-direction:row;padding:0 64px;overflow:visible">
+        <div class="n">1</div>
+        <div><h3>Soil</h3><p>Tested. Nutrients are planned for each crop.</p></div>
+      </div>
+      <div class="band card rice" style="height:auto;width:auto;flex-direction:row;padding:0 64px;overflow:visible">
+        <div class="n">2</div>
+        <div><h3>Rice</h3><p>Cut by hand, dried in the sun, milled once.</p></div>
+        <div class="mini"><svg><use href="#art-rice"/></svg></div>
+      </div>
+      <div class="band card spices" style="height:auto;width:auto;flex-direction:row;padding:0 64px;overflow:visible">
+        <div class="n">3</div>
+        <div><h3>Turmeric</h3><p>Boiled, dried in the sun, ground slowly on a stone chakki.</p></div>
+        <div class="mini"><svg><use href="#art-spices"/></svg></div>
+      </div>
+      <div class="band card oils" style="height:auto;width:auto;flex-direction:row;padding:0 64px;overflow:visible">
+        <div class="n">4</div>
+        <div><h3>Groundnut oil</h3><p>Pressed cold. Not refined.</p></div>
+        <div class="mini"><svg><use href="#art-oils"/></svg></div>
+      </div>
+      <div class="band card range" style="height:auto;width:auto;flex-direction:row;padding:0 64px;overflow:visible">
+        <div class="n">5</div>
+        <div><h3>Ghee</h3><p>Milk of our Gir cows and desi cows. Churned by hand by the bilona method.</p></div>
+      </div>
+      <div class="band card fruits" style="height:auto;width:auto;flex-direction:row;padding:0 64px;overflow:visible">
+        <div class="n">6</div>
+        <div><h3>Mangoes</h3><p>Picked by hand and ripened in hay, without carbide.</p></div>
+        <div class="mini"><svg><use href="#art-fruits"/></svg></div>
+      </div>
+    </div>
+    <div class="foot">
+      <p>HariBhari is a brand of Harileaf Agri Tech LLP. Our farm is at Pinjal, Wada, in Palghar district.</p>
+      <strong>haribhari.com</strong>
+    </div>
+  </section>
+
 </main>
 
 <script>
   // ?organic=1 switches the dals wording. Use it only when the certificate covers the dals.
-  // ?sheet=1 lays the six cards out on one sheet.
+  // ?sheet=1 lays the six product cards out on one sheet (the four company cards are left out).
   const q = new URLSearchParams(location.search);
   if (q.get('organic') === '1') {
     document.querySelectorAll('[data-organic]').forEach((el) => { el.textContent = el.dataset.organic; });

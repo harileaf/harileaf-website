@@ -1,5 +1,6 @@
 // Turns infographic.html into PNG files.
 // Run from the repository folder:  node "reports/HariBhari infographic/render.mjs"
+// To draw only the four company cards (objective, vision, approach, practice), add the word: company
 // It needs the internet once, to load the Manrope font.
 import { chromium } from 'playwright';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -8,7 +9,10 @@ import { mkdirSync } from 'node:fs';
 
 const dir = dirname(fileURLToPath(import.meta.url));
 const page_url = pathToFileURL(join(dir, 'infographic.html')).href;
-const names = ['0-product-range', '1-oils-oilseeds', '2-rice-grains', '3-dals-pulses', '4-spices-masalas', '5-seasonal-fruits'];
+const names = ['0-product-range', '1-oils-oilseeds', '2-rice-grains', '3-dals-pulses', '4-spices-masalas', '5-seasonal-fruits',
+  '6-our-objective', '7-our-vision', '8-our-approach', '9-our-practice'];
+// Cards 6 to 9 are the company cards.
+const companyOnly = process.argv[2] === 'company';
 
 let browser;
 try { browser = await chromium.launch(); }
@@ -33,8 +37,14 @@ async function checkFit() {
 
 await open('');
 const fits = await checkFit();
-for (let i = 0; i < names.length; i++) {
+for (let i = companyOnly ? 6 : 0; i < names.length; i++) {
   await page.locator(`#card-${i}`).screenshot({ path: join(dir, `haribhari-${names[i]}.png`) });
+}
+
+if (companyOnly) {
+  await browser.close();
+  console.log(fits ? 'Done. All cards fit.' : 'Done, with cards that do not fit (see above).');
+  process.exit(0);
 }
 
 await open('?organic=1');

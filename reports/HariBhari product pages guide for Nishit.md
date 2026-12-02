@@ -275,3 +275,5 @@ The pictures on the cards are drawings, because no photos of most products were 
 ### The cards on the websites (3 December 2026)
 
 The six cards are on harileaf.org at `/produce/`. On haribhari.com they are in pull request https://github.com/harileaf/haribhari/pull/6, one on each category page and beside each making story on `/our-process/`. The web copies are in `public/images/infographics/` and the words of each card are in `src/lib/product-cards.ts` in both repositories. When a card is changed, make the web copies again and change that file too. The full note is in `HariBhari making stories and search wording.md`.
+
+Four company cards were added on 3 December 2026: `haribhari-6-our-objective.png`, `haribhari-7-our-vision.png`, `haribhari-8-our-approach.png` and `haribhari-9-our-practice.png`. They are in the same `infographic.html`. To draw only these four again, run `node "reports/HariBhari infographic/render.mjs" company`. The sheet of all cards still shows the six product cards only.

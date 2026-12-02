@@ -18,8 +18,11 @@ This report says what is done, what words we may use, and what facts are still m
 |---|---|---|---|
 | harileaf.org | `/produce/` | New section "What our shop HariBhari sells" with the six cards. Each card has "Read this card as text" under it. A new line says moringa grows along the farm fence and leafy vegetables are grown mainly for visitors | Live since 3 December 2026 (commit `6e4fa81`) |
 | harileaf.org | `/how-we-farm/` | New section "How each food is made": rice, turmeric, groundnut oil, Kesar mangoes, ghee by the bilona method, and the date on every pack | Live since 3 December 2026 (commit `6e4fa81`) |
-| haribhari.com | `/our-process/` | Rewritten. One story for each food: the variety, the steps in order, "What we do not do", links, and the card beside it | In pull request https://github.com/harileaf/haribhari/pull/6. Not live until Ankur says yes |
-| haribhari.com | `/shop/`, `/rice/`, `/spices/`, `/oils-oilseeds/`, `/dals-pulses/`, `/produce/` | One new section on each page with the card of that category and every word of it as text | Same pull request. Not live until Ankur says yes |
+| haribhari.com | `/our-process/` | Rewritten. One story for each food: the variety, the steps in order, "What we do not do", links, and the card beside it | Live since 3 December 2026 (pull request https://github.com/harileaf/haribhari/pull/6, merge commit `6d98d22`, merged on Ankur's word "Yes") |
+| haribhari.com | `/shop/`, `/rice/`, `/spices/`, `/oils-oilseeds/`, `/dals-pulses/`, `/produce/` | One new section on each page with the card of that category and every word of it as text | Live since 3 December 2026 (same pull request) |
+| harileaf.org | `/about/`, `/how-we-farm/`, `/produce/`, home page | Ankur's answers of 3 December applied, and four new cards on `/about/` (sections 7 and 9) | Live since 3 December 2026 (commit `3cb3426`) |
+| harileaf.org | `/how-we-farm/`, `/produce/` | Ankur's second set of answers: where turmeric, spices and oil come from, the ghee fuel, and the crops sown at Pinjal (section 7) | Live since 3 December 2026 (commit `b45184f`) |
+| haribhari.com | `/about/`, `/our-process/` | Both sets of answers and the four new cards | Live since 3 December 2026 (pull request https://github.com/harileaf/haribhari/pull/7, merge commit `430fcd0`, merged on Ankur's words "yes merge") |
 
 ### Why the words of each card are also on the page as text
 
@@ -35,6 +38,7 @@ A search engine and an AI search tool cannot read words inside a picture. A blin
 | `haribhari-3-dals-pulses.png` | `/produce/` | `/dals-pulses/`, `/our-process/` |
 | `haribhari-4-spices-masalas.png` | `/produce/` | `/spices/`, `/our-process/` |
 | `haribhari-5-seasonal-fruits.png` | `/produce/` | `/produce/`, `/our-process/` |
+| `haribhari-6-our-objective.png` to `haribhari-9-our-practice.png` (new, section 9) | `/about/` | `/about/` |
 | `haribhari-product-range-sheet.png` | Not used. It is for print | Not used |
 | `organic-version/` (two cards) | Not used | Not used |
 
@@ -42,9 +46,9 @@ The two cards in `organic-version/` say "Organic dals and pulses" and "Organical
 
 The web copies are in `public/images/infographics/` in each repository: AVIF and WebP, 540 and 1080 pixels wide, 22 to 100 KB each. The text of the cards is in `src/lib/product-cards.ts`. When a card is changed, change the picture and this file together. A test fails if they do not match in number or if a banned word is used.
 
-### What the folder does not have
+### The cards on objective, vision, approach and practice
 
-All cards in the folder are product cards. There is no card yet on our approach, our practice, our vision or our objective. If Ankur wants these, he should first confirm the sentences for each (see section 7, question 9). Then the cards can be made with the same `infographic.html` source.
+The folder had product cards only. On 3 December 2026 Ankur gave his statements, and four company cards were made from the same `infographic.html` source. They are described in section 9.
 
 ---
 
@@ -114,7 +118,7 @@ The rule book is the Food Safety and Standards (Advertising and Claims) Regulati
 | Ayurveda benefits | Not allowed for an ordinary food. A separate set of rules (Ayurveda Aahara, 2022) covers foods made to recipes in the Ayurveda texts, with its own licence. It does not cover our products as they are | Nothing |
 | A2 (for ghee or milk) | The food regulator moved against A1 and A2 labels in August 2024 and then paused that order. The position is not settled | Do not use "A2" until an adviser confirms the present position. Name the breed instead, if Ankur confirms it |
 | Gir Kesar, Wada Kolam, Dahanu Gholvad Chikoo, Byadgi chilli, Guntur Sannam chilli | Registered place names (GI). Only registered users may use them | "Kesar mango", "Kolam rice from Wada", "chikoo from Wada" |
-| desi seed, native seed | True only for a crop that is really grown from such seed. Karjat 3, our Kolam and Girnar 4 are not | Name the seed source for each crop (see section 7, question 1) |
+| desi seed, native seed | True only for a crop that is really grown from such seed | Name the seed source: "selected seed from the Konkan Krishi Vidyapeeth, Konkan varieties" for red rice, okra and Karjat 3 (Ankur, 3 December 2026) |
 
 ### Nutrition numbers
 
@@ -128,13 +132,13 @@ I could not measure how many people search each phrase. No keyword tool is conne
 
 | Product | Phrases people type | What we can say today | What is missing |
 |---|---|---|---|
-| Ghee | bilona ghee, desi cow ghee bilona method, hand churned ghee, wood fired ghee, Gir cow ghee, A2 ghee | "Ghee made in limited quantity by the bilona method: milk is set to curd, the curd is churned to butter, the butter is heated slowly" | Whose cows and which breed. How the curd is set. Churned by hand or by motor. Fuel and vessel. Quantity a month. Pack sizes. Whether the food licence covers dairy. Until then there is no product page, and no page can rank for ghee |
-| Turmeric | stone ground turmeric powder, Salem turmeric powder, haldi powder without colour, whole turmeric fingers, boiled and sun dried turmeric, high curcumin turmeric | "Salem variety. Boiled, dried in the sun for about two weeks, ground slowly on a stone chakki in small lots. The only ingredient is turmeric" | The curcumin figure. It needs our own lab report. Do not write a percentage before that |
-| Jeera | jeera powder, cumin powder stone ground, whole jeera, Gujarat jeera | "Cumin powder from our partner's farm in Gujarat. Coming" | Variety, place, how it is cleaned, dried and ground, pack sizes |
-| Red chilli powder | stone ground red chilli powder, lal mirch powder without colour, Kashmiri chilli powder, Resham Patti chilli | "Red chillies dried whole in the sun and ground slowly on stone, in small lots. Coming" | Variety (it decides colour and heat), place, whether stems and seeds are removed, pack sizes. Avoid Byadgi and Guntur Sannam as names: both are registered |
-| Cooking oil | cold pressed groundnut oil, wood pressed groundnut oil, kachi ghani groundnut oil, lakdi ghana oil, unrefined groundnut oil, filtered groundnut oil | "Pressed cold from Girnar 4 groundnuts on a steel screw expeller, in small batches, without heat. No solvent. Settled and filtered. Not refined, bleached or deodorised" | For wood-pressed oil: whose ghani, where, what wood. Whether the oil is filtered through cloth or only settled |
-| Rice | unpolished rice, single polished rice, semi polished rice, hand pounded rice, Karjat 3 rice, Kolam rice, red rice, Indrayani rice | "Dried in the sun, threshed and winnowed by hand, milled in a single pass. Not polished again" | Whether the paddy is cut by hand or by the tractor reaper (see section 7, question 3). Do not use "hand pounded": the rice is milled |
-| Millets | unpolished millets, ragi flour stone ground, jowar flour, bajra flour, chakki fresh millet flour | Nothing yet. Millets are not in the shop | Which millets, grown where, how they are dehusked and ground |
+| Ghee | bilona ghee, desi cow ghee bilona method, hand churned ghee, wood fired ghee, Gir cow ghee, A2 ghee | "Ghee made in limited quantity by the bilona method, from the milk of our Gir cows and desi cows. The milk is set to curd, the curd is churned by hand, the butter is heated slowly over a fire of dried cow dung cakes. Packed in 5 kg, 10 kg and 15 kg tins" | The vessel. The quantity a month. Where the cows are kept. A product page: until ghee is on sale there is none, and no page can rank well for ghee |
+| Turmeric | stone ground turmeric powder, Salem turmeric powder, haldi powder without colour, whole turmeric fingers, boiled and sun dried turmeric, high curcumin turmeric | "Salem variety, from our partner's farm in Gujarat. Boiled, dried in the sun for about two weeks, ground slowly on a stone chakki in small lots. The only ingredient is turmeric" | The curcumin figure. It needs our own lab report. Do not write a percentage before that |
+| Jeera | jeera powder, cumin powder stone ground, whole jeera, Gujarat jeera | "Cumin powder from our partner's farm in Gujarat. The seed is bought from the government Krishi centre near that farm. Coming" | The name of the variety, how it is cleaned, dried and ground, pack sizes |
+| Red chilli powder | stone ground red chilli powder, lal mirch powder without colour, Kashmiri chilli powder, Resham Patti chilli | "Red chillies from our partner's farm in Gujarat, dried whole in the sun and ground slowly on stone, in small lots. The seed is bought from the government Krishi centre near that farm. Coming" | The name of the variety (it decides colour and heat), whether stems and seeds are removed, pack sizes. Avoid Byadgi and Guntur Sannam as names: both are registered |
+| Cooking oil | cold pressed groundnut oil, wood pressed groundnut oil, kachi ghani groundnut oil, lakdi ghana oil, unrefined groundnut oil, filtered groundnut oil | "Pressed cold from Girnar 4 groundnuts on a steel screw expeller, in small batches, without heat. No solvent. Settled and filtered. Not refined, bleached or deodorised. The cold-pressed oil comes from our partner's farm in Gujarat. Wood-pressed oil is made on order" | The product pages still say the groundnuts are grown in Wada; Ankur says the Gujarat farm (section 6). Whether the oil is filtered through cloth or only settled |
+| Rice | unpolished rice, single polished rice, semi polished rice, hand pounded rice, Karjat 3 rice, Kolam rice, red rice, Indrayani rice | "Cut by hand, dried in the sun, threshed and winnowed by hand, milled in a single pass. Not polished again. Seed for Karjat 3 and red rice from the Konkan Krishi Vidyapeeth" | Nothing for now. Do not use "hand pounded": the rice is milled |
+| Millets | unpolished millets, ragi flour stone ground, jowar flour, bajra flour, chakki fresh millet flour | "Millets are grown on our farm at Pinjal." Millets are not in the shop yet | Which millets, and how they are dehusked and ground |
 
 ### Titles and headings that follow from this
 
@@ -160,7 +164,7 @@ The making steps on the shop's product pages are in the database. Rice, turmeric
 
 ### Red chilli powder
 
-1. **Grown.** [[ANKUR: variety and place]]
+1. **Grown.** The chillies are grown on our partner's farm in Gujarat. The seed is bought from the government Krishi centre near that farm. [[ANKUR: name of the variety]]
 2. **Dried whole in the sun.** The red chillies are dried whole in the sun. [[ANKUR: for how many days]]
 3. **Ground slowly on stone.** They are ground slowly on stone, in small lots. [[ANKUR: with or without stems and seeds]]
 4. **Packed with its batch.** Every pack carries a batch code and the date it was packed.
@@ -169,42 +173,193 @@ What we do not do: [[ANKUR: confirm "no added colour, no oil"]]
 
 ### Cumin powder
 
-1. **Grown.** [[ANKUR: variety and place]]
+1. **Grown.** The cumin is grown on our partner's farm in Gujarat. The seed is bought from the government Krishi centre near that farm. [[ANKUR: name of the variety]]
 2. **Cleaned.** [[ANKUR: how the seed is cleaned and sorted]]
 3. **Ground.** [[ANKUR: on stone or by machine, roasted or not]]
 4. **Packed with its batch.** Every pack carries a batch code and the date it was packed.
 
 ### Ghee
 
-1. **The milk.** [[ANKUR: whose cows, which breed, how many]]
+1. **The milk.** The milk is from our Gir cows and desi cows.
 2. **Set to curd.** The milk is set to curd. [[ANKUR: with a starter, in what vessel, for how long]]
-3. **Churned.** The curd is churned to bring out the butter. [[ANKUR: by hand or by motor, wooden churner or not]]
-4. **Heated slowly.** The butter is heated slowly until it becomes ghee. [[ANKUR: on what fuel, in what vessel]]
-5. **Packed with its batch.** [[ANKUR: glass jar or other, sizes]]
+3. **Churned by hand.** The curd is churned by hand to bring out the butter.
+4. **Heated slowly.** The butter is heated slowly over a fire of dried cow dung cakes until it becomes ghee. [[ANKUR: in what vessel]]
+5. **Packed in tins.** The ghee is packed in 5 kg, 10 kg and 15 kg tins (dabbas).
 
 Prices are given by Ankur. Do not fill them in.
 
+### Lines on the live product pages that do not match Ankur's answers
+
+These lines are in the database. They were read on the live site on 3 December 2026. Nishit changes them through the admin pages. The exact lines and their new wording are in `Update for Nishit 3 December 2026.md`, part 3.
+
+| Page | Line on the page today | Ankur's answer | What to do |
+|---|---|---|---|
+| `/groundnut-oil/` and the oil product page | "Girnar 4 groundnuts from our farm in Wada, pressed in small batches…", "grown at HariLeaf Farms in Wada, Palghar", "From our own farm, HariLeaf Farms in Wada, Palghar" | "grown at our Guj farms" | Change to "our partner's farm in Gujarat" |
+| `/groundnuts/` and the raw groundnut product page | "Girnar 4, grown in Wada, Palghar", "We grow it on our farm in Wada, Palghar", "Grown, dried and sorted on our farm." | "grown at our Guj farms" | Change to "our partner's farm in Gujarat" |
+| `/turmeric/`, `/spices/` | "Turmeric from our farm", "Boiled and sun-cured on our farm" | The turmeric is from the Gujarat farm | Change "our farm" to "our partner's farm in Gujarat". A visitor reads "our farm" as Wada, because the foot of the page says "Farm: Wada" |
+| `/spices/` | "Red chilli from our farm is coming soon." | Chilli is from the Gujarat farm | Change to "Red chilli from our partner's farm in Gujarat is coming soon." |
+| `/dals-pulses/` | "Tur, urad, moong and masoor dal from our farm in Wada, Palghar: …" | "in Gujarat farm and at our Pinjal farm" | Change to "from our farm in Wada (Palghar) and our partner's farm in Gujarat" |
+
 ---
 
-## 7. Questions for Ankur
+## 7. Ankur's answers of 3 December 2026, and what is still open
 
-1. **Desi seed.** Which crops are grown from desi (native) seed? Please name each crop and where its seed comes from. Karjat 3 was bred at the Karjat rice station and released in 1994. Our Kolam seed first came from the Konkan agricultural university. Girnar 4 was bred by ICAR at Junagadh. So "desi original seeds" cannot be said for these three.
-2. **Ghee.** The questions are in section 6. Also: does the food licence we applied for cover dairy products? When will ghee be on sale?
-3. **Paddy harvest.** The cards and the shop's product pages say "cut by hand". The photo of October 2026 on harileaf.org shows a tractor reaper cutting the paddy. Which is right: by hand, by reaper, or both on different plots? Until this is answered, the new `/our-process/` text says only "the paddy is cut when the grain is golden and hard".
-4. **Raw groundnuts.** The oils card says "in stock, 200 kg this season". The shop shows raw groundnuts as sold out today. Which is right?
-5. **Cumin and red chilli.** Variety, place and method (section 6).
-6. **Millets.** Which millets do we grow, and are they for sale?
-7. **Wood-pressed oil.** Whose ghani is used, and where?
-8. **Leafy vegetables and moringa.** harileaf.org now says moringa grows along the fence and leafy vegetables are grown mainly for visitors. Is this the right wording?
-9. **Cards on approach, practice, vision and objective.** The folder has product cards only. Should these four cards be made? If yes, please give one or two true sentences for each.
+Pull request 7 was merged on 3 December 2026 (`430fcd0`). Everything marked "pull request 7" below is live. Both sites were checked from outside after that publish.
+
+### Answers, and what was done with each
+
+| Question | Ankur's answer | What was done |
+|---|---|---|
+| Merge pull request 6? | Yes | Merged (`6d98d22`) and live on haribhari.com |
+| Paddy: by hand or by reaper? | "We have reaper but was used to clean grass, paddy is cut by hand" | harileaf.org: the two photo descriptions and one caption are corrected, and `/how-we-farm/` says "cut by hand" (live). Shop: "Cut by hand" is back on `/our-process/` (pull request 7). The cards were right |
+| Raw groundnuts: in stock or sold out? | "We have them in stock" | The card is right. The shop shows "sold out" because the stock figure in the database is zero. **Nishit: set the stock of raw groundnuts in the admin pages** |
+| Which crops are from desi seed? | "Laal tandul, bhindi, karjat 3 seeds are from Konkan Krishi Vidyapeeth handpicked seeds, original konkan variety" | Written as: "The seed for our red rice (laal tandul), okra (bhindi) and Karjat 3 rice is selected seed from the Konkan Krishi Vidyapeeth, the agricultural university of the Konkan. All three are Konkan varieties." On harileaf.org `/produce/` (live) and on the shop's rice story (pull request 7) |
+| Ghee: whose cows, which breed? | "We have Gir cows and desi cows both" | "from the milk of our Gir cows and desi cows" |
+| Ghee: churned by hand or motor? | "hand" | "The curd is churned by hand" |
+| Ghee: fuel and vessel? | "Organic manure used as fuel" | First written as "The fuel is manure", with the word "organic" left out. Later the same day Ankur confirmed dried cow dung cakes (second set, below). The vessel was not answered |
+| Ghee: quantity and packs? | "Ghee packed in 5Kg, 10Kg, 15Kg dabbas" | "packed in 5 kg, 10 kg and 15 kg tins (dabbas)". The quantity a month was not answered |
+| Does the food licence cover dairy? | "Yes" | Recorded. The sites still say the FSSAI registration is applied for. The shop says ghee is not on sale on the site yet. See section 10 |
+| Cumin, red chilli, millets: variety, place, method? | "We procured from nearest government Krishi center in Wada and they said its local" | Recorded only, at first. Ankur made it clear later the same day (second set, below) |
+| Cards on approach, practice, vision and objective? | "Yes", with his statements | Four cards made. See section 9 |
+
+### Second set of answers (3 December 2026, later the same day)
+
+| Question | Ankur's answer | What was done |
+|---|---|---|
+| Ghee: the vessel, the kg a month, is the fuel dried cow dung cakes? | "yes" | Read as the answer to the last part. Both sites now say "over a fire of dried cow dung cakes". The vessel and the kg a month are still open |
+| Cumin, red chilli, millets: where are they grown? | "Millets grown in Pinjal. Other spices from Gujarat farm. Turmeric is Salem variety, others are bought from local gujarat govt krishi center and they said original." | Turmeric: "the Salem variety. It comes from our partner's farm in Gujarat." Chilli and cumin: "The seed is bought from the government Krishi centre near that farm." Millets were already on the Pinjal crop list. "Original" is not used: it is a reserved word and it is not the name of a variety |
+| (added by Ankur) | "We have also sown turmeric, pepper, cummin, in our Pinjal farm but output will start coming from Feb 2027 onwards." | "We have also sown turmeric, pepper and cumin at Pinjal. We expect the first harvest from February 2027." On harileaf.org `/produce/` and `/how-we-farm/` (live), and on the shop's turmeric and cumin stories (pull request 7) |
+| Wood-pressed oil: whose ghani, and where? | "Cold pressed oil from Gujarat farm (we can do wood pressed also on order)" | "The cold-pressed oil comes from our partner's farm in Gujarat." The line "Wood-pressed oil is made when you ask for it" was already there |
+| Dairy licence and FSSAI | "Dairy license and FSSAI we can say we have it as our 5th partner who is from Gujarat has already FSSAI and PSG India organic license so produce grown in Guj farm meets these criteria. Ours is on the way" | Nothing was changed on the sites. This is a legal point for Ankur's decision. See section 10 |
+
+harileaf.org now names "our partner's farm in Gujarat" for turmeric, cumin, chilli and oil. Before this it named only Pinjal, and said that more land in Gujarat is being leased. The line was added so that an investor does not read the turmeric and the oil as produce of Pinjal.
+
+### Third set of answers (3 December 2026, after the update for Nishit was drafted)
+
+| Question | Ankur's answer | What was done |
+|---|---|---|
+| The stock to enter for raw groundnuts, for each pack size | "1Kg to 5 Kg" | Read as pack sizes from 1 kg to 5 kg. The page sells 250 g, 500 g and 1 kg packs today. The exact sizes and the number of packs are still open |
+| Where the groundnuts for the oil are grown, and where the raw groundnuts are grown | "grown at our Guj farms with PGS certificate and FSSAI we have there" | Shop pull request 9: "pressed from Girnar 4 groundnuts grown on that farm", and the link card on `/oils-oilseeds/` names the Gujarat farm. The database pages are Nishit's job (section 6). The certificate and the licence are not written on any page (section 10) |
+| Where each dal is grown | "in Gujarat farm and at our Pinjal farm" | Shop pull request 9: "They are grown on our farm in Wada and on our partner's farm in Gujarat." Which dal comes from which farm is still open |
+
+### Fourth set of answers (3 December 2026, after pull requests 8 and 9 were ready)
+
+| Point | Ankur's answer | What was done |
+|---|---|---|
+| Pull requests 8 and 9, and the copy of the reports on GitHub | "all your recommendations are accepted" | Pull request 8 merged and live, then pull request 9. The reports went to the branch `docs/seo-reports` |
+| Raw groundnut pack sizes | "packaging for groundnuts accepted" | The pack sizes stay 250 g, 500 g and 1 kg. The number of packs in stock is still open |
+| The Gujarat farm's PGS-India certificate and FSSAI licence | "PGS cerfiticate and FSSAI for Gujarat farm you can bypass no need to hold, we will print on our packaging" | No work waits for this point any more. The details go on the pack. The sites say nothing about that farm's licence or certificate (section 10) |
+| Email addresses | "replace with harileafagritech@gmail.com on both website" | harileaf.org: done and live. Shop Privacy page: pull request 10. The sender of order emails cannot be a Gmail address (`Email addresses and enquiry forms.md`) |
+| Enquiry forms on harileaf.org | "Other pages inquiry also should come at harileafagritech@gmail.com" | The four forms use one key, so they send to one inbox. A test from each form settles it (the same note, part 3) |
+
+### Still open
+
+1. **Raw groundnuts.** The number of packs of 250 g, 500 g and 1 kg in stock.
+2. **Ghee.** The vessel. The quantity a month. Where the cows are kept: Pinjal or the Gujarat farm. When ghee goes on sale on the site, and the price (Ankur gives prices).
+3. **Dals.** Which dal comes from which farm.
+4. **Chilli and cumin.** The name of each variety. How they are dried and ground.
+5. **The vision card.** Ankur gave no separate vision sentence. The card uses his second sentence ("you as consumer pay for nutrient, we value per gram nutrient per 1 rupee"). If he has another sentence for the vision, the card is changed.
+6. **Order emails of the shop.** haribhari.com is not set up to send mail (`Email addresses and enquiry forms.md`, part 2).
 
 ---
 
 ## 8. Order of work
 
-1. Ankur reads pull request 6 and says yes or no to the merge.
-2. Ankur answers the questions in section 7.
-3. The pages and cards are corrected from his answers (harvest wording, groundnut stock).
-4. Nishit enters the dal steps in the admin pages. Chilli, cumin and ghee wait for the facts.
-5. One article for `/learn/` on each of these, after the facts are in: how bilona ghee is made; cold-pressed and wood-pressed oil; what "milled once" means.
-6. After the merge, ask Google to read `/our-process/` again in Search Console. harileaf.org `/produce/` and `/how-we-farm/` can be asked now.
+1. Done: pull requests 7, 8 and 9 are merged and live (3 December 2026).
+2. Pull request 10 (https://github.com/harileaf/haribhari/pull/10): the shop's Privacy page shows the Gmail address.
+3. Nishit checks whether order emails have failed, and verifies haribhari.com in Resend (`Email addresses and enquiry forms.md`, part 2).
+4. Nishit corrects the product page lines listed at the end of section 6, and sets the stock of raw groundnuts when Ankur gives the number of packs.
+5. Ankur answers the open points in section 7.
+6. Nishit enters the dal steps in the admin pages when a dal goes on sale. Chilli and cumin wait for the variety names. Ghee gets a product page when Ankur says it is on sale.
+7. One article for `/learn/` on each of these: how bilona ghee is made; cold-pressed and wood-pressed oil; what "milled once" means.
+8. In Search Console, ask Google to read these pages again: harileaf.org `/about/`, `/produce/`, `/how-we-farm/`; haribhari.com `/our-process/`, `/about/`.
+
+---
+
+## 9. The four company cards (3 December 2026)
+
+Ankur's statements were: "Our objective is to produce high nutrient, high vitamin content. You as consumer pay for nutrient, we value per gram nutrient per 1 rupee. Our objective is not to kill the nutrient and vitamin value in food through regular commercial process but follow ancient traditional practices." He asked for them to be reframed without changing the meaning.
+
+| Card | File | Statement on the card | Points on the card |
+|---|---|---|---|
+| Our objective | `haribhari-6-our-objective.png` | To produce food with a high content of nutrients and vitamins. | On the farm: we test the soil and plan the nutrients for each crop. After the harvest: we process the food so that its nutrients and vitamins are not destroyed. Foot: we state our own nutrient figures only from a lab report |
+| Our vision | `haribhari-7-our-vision.png` | As a consumer, you pay for nutrients. | How we measure value: by the nutrients in each gram of food, for each rupee you pay |
+| Our approach | `haribhari-8-our-approach.png` | We follow the old methods, not regular commercial processing. | Why: regular commercial processing can destroy nutrients and vitamins in food. What we do instead: we mill once, grind on stone, press cold and churn by hand, in small lots |
+| Our practice | `haribhari-9-our-practice.png` | What we do on the farm and after the harvest. | Soil, rice, turmeric, groundnut oil, ghee, mangoes: one line each |
+
+Two wording choices:
+
+- "Ancient traditional practices" is written as "the old methods", and each method is named. "Traditional" and "ancient" need proof of age under the food rules (section 4), and the shop's checker blocks "traditional".
+- "High nutrient, high vitamin" is kept as the objective, which is an aim. It is not written as a tested fact about a product. The card adds that our own figures come only from a lab report.
+
+Where the cards are: harileaf.org `/about/#objective` (live, commit `3cb3426`). haribhari.com `/about/#objective` (live, merge commit `430fcd0`).
+
+To draw only these four cards again after a change of text: `node "reports/HariBhari infographic/render.mjs" company`.
+
+---
+
+## 10. FSSAI and PGS-India: what a partner's licence lets us say
+
+This is a legal point. Ankur decides. Please check it with the consultant who filed our FSSAI application before any wording goes on a site or a pack.
+
+Ankur's words (3 December 2026): "Dairy license and FSSAI we can say we have it as our 5th partner who is from Gujarat has already FSSAI and PSG India organic license so produce grown in Guj farm meets these criteria. Ours is on the way."
+
+### What the rules say
+
+- An FSSAI licence is issued to one food business, for the place and the kind of business written on it. It does not cover another business, even when the holder is a partner in that business.
+- A brand owner whose food is made or packed by another business needs its own registration or licence. The pack shows both numbers: the brand owner's and the maker's. Source: FSSAI's questions and answers on licensing, https://www.fssai.gov.in/upload/uploadfiles/files/FAQs_Licensing_Registration_26_07_2022.pdf
+- A business that sells food through its own website is an e-commerce food business. It needs its own licence and shows the number on the site and on each invoice.
+- A PGS-India certificate is issued to the farmers of a local group, for the land listed in it. A pack sold as PGS-India organic carries the name of the group and its unique ID code. Source: PGS-India guidelines, https://pgsindia-ncof.gov.in/uploads/operational_manuals/165217720544Revised_PGS_India_Guidlines.pdf and FSSAI on organic food, https://fssai.gov.in/cms/organic-food.php
+
+### What follows
+
+| True, and can be said once the details are in hand | Not true today, so not to be said |
+|---|---|
+| "Our partner's farm in Gujarat holds FSSAI licence no. [[ANKUR: number]]." | "We have an FSSAI licence", "HariBhari is FSSAI licensed": the licence of Harileaf Agri Tech LLP is applied for |
+| "Our partner's farm in Gujarat is certified under PGS-India: [[ANKUR: name of the group and its ID]]." | "Our products are organic", for the brand as a whole |
+| On a pack that holds only produce of that farm: the PGS-India details of that farm, if the certificate covers that crop | "Organic" on rice, mangoes or any other produce of Pinjal, until the Pinjal certificate is issued |
+| "For Harileaf Agri Tech LLP and the farm at Pinjal: applied, approval awaited." This is on both sites today | |
+
+### What Ankur needs to give
+
+1. FSSAI: the name of the holder as printed on the licence, the 14-digit number, the kind of business (maker, dairy unit, trader), the kinds of food it covers, and the date it is valid till.
+2. PGS-India: the name of the local group, its unique ID, the crops and the land it covers, the date it is valid till, and whether it says "PGS-India Organic" or "PGS-India Green" (land still in conversion).
+3. Who packs the food of the Gujarat farm: the partner's unit, or we in Mumbai. The pack must name the packer and its licence number.
+4. Whether the ghee is made on the Gujarat farm, under that licence.
+
+A copy of each certificate can be shown on the site as proof, if Ankur and the partner agree. Keep the copies outside this folder until then.
+
+### What was done
+
+Nothing on this point was changed on either site. Both still say "applied, approval awaited".
+
+### Ankur's decision (3 December 2026)
+
+In his words: "PGS cerfiticate and FSSAI for Gujarat farm you can bypass no need to hold, we will print on our packaging".
+
+- No work waits for this point any more.
+- The licence and certificate details of the Gujarat farm go on the pack. The sites say nothing about them.
+- Both sites keep "applied, approval awaited" for Harileaf Agri Tech LLP and the farm at Pinjal.
+- For the person who makes the label: the list under "What Ankur needs to give" is the list of details the pack needs. The pack names the business that holds each number.
+
+---
+
+## 11. The fault of 3 December 2026: shop pages without styles
+
+**What Ankur saw.** At 2:52 in the morning, a few minutes after pull request 7 was published, `/produce/` and `/dals-pulses/` opened without styles: blue links and a plain list for the menu.
+
+**What was checked.** In a clean browser, all 18 pages of the shop menu and all 12 pages of harileaf.org opened with their styles, with no failed file and no broken picture. So a new visitor saw correct pages. The fault was in browsers that had opened a page earlier.
+
+**The cause.**
+
+1. Every publish gives the style files new names and removes the old ones. Before pull request 7 the main file was `org-schema.BrZlxfDo.css`. After it, `org-schema.C7njmETs.css`. The old name now answers "not found".
+2. The shop's code tells a browser to ask for a page again each time (`max-age=0`). But a page read back from the shop's page cache left with `max-age=14400`, which is 4 hours. Cloudflare's cache puts its "Browser Cache TTL" of 4 hours on a stored page.
+3. So a browser that had opened a page before a publish kept that copy for up to 4 hours. The copy names the old style file.
+
+Pages on the 4-hour value: the home page, `/shop/`, each product group page, each product page, `/turmeric/`, `/groundnut-oil/`, `/groundnuts/` and `/recipes/`. Pages built at publish time, such as `/about/`, `/our-process/`, `/learn/` and `/contact/`, were not affected. harileaf.org was not affected.
+
+**The fix.** Pull request 8 (https://github.com/harileaf/haribhari/pull/8), merged and live on 3 December 2026. When a page is served from the page cache, the shop now sends the browser the value the page itself asked for. A test that copies Cloudflare's change failed before the fix and passes after it. Checked on the live shop after the publish: 11 pages served from the cache carried `max-age=0`.
+
+**If a browser still holds an old copy.** A copy kept before the fix shows the page without styles until it is 4 hours old. Ctrl+F5 on that page clears it at once.
+
+**What I got wrong.** My check after the publish read only the words of each page. It did not load the style files, so it said "all live" while Ankur's browser showed a broken page. The check now opens every page in a browser and counts failed files.
