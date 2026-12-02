@@ -1,4 +1,34 @@
+# HariLeaf - https://harileaf.org
+# Company site of Harileaf Agri Tech LLP. The shop is at https://haribhari.com
+# Every search engine and AI assistant may read this site.
+# Only the admin pages and the API are closed.
+
 User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /keystatic
+Disallow: /api/
+
+# AI search, assistant and training crawlers: all welcome, with the same closed pages.
+# A crawler that finds its own name reads only this group, so it repeats every Disallow line.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: GoogleOther
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: meta-webindexer
+User-agent: DuckAssistBot
+User-agent: CCBot
+User-agent: Bytespider
 Allow: /
 Disallow: /admin
 Disallow: /keystatic
