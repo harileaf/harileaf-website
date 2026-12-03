@@ -14,8 +14,3 @@ body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .sub  { fill: var(--sub); }
 .mark { color: var(--mark); }
 
-/* The GSTIN line shows only in the file "with GSTIN". The instruction sheet shows the word GSTIN
-   and a dashed box at the place of the number. */
-.gst, .gst-place { display: none; }
-.gstin .gst, .gstin-place .gst, .gstin-place .gst-place { display: inline; }
-.gstin-place .gst-number { display: none; }

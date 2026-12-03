@@ -56,8 +56,3 @@ pnpm-debug.log*
 .dev.vars
 .dev.vars.*
 .playwright-mcp/
-
-# Print designs: the GST number and the board file that carries it are not published.
-# See print-designs/README.md, "The GST number".
-print-designs/private/
-print-designs/gate-board/*with-GSTIN*
