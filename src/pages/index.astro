@@ -65,9 +65,9 @@ const plan = [
   <section class="px-6 pb-16">
     <dl class="mx-auto grid max-w-7xl grid-cols-2 gap-4 lg:grid-cols-4">
       {numbers.map((n) => (
-        <div class="rounded-xl border border-outline-variant/20 bg-surface-container-lowest p-6">
+        <div class="rounded-xl border border-outline-variant/20 bg-surface-container-lowest p-4 sm:p-6">
           <dt class="text-sm text-on-surface-variant">{n.label}</dt>
-          <dd class="mt-2 text-3xl font-extrabold tracking-tight text-primary">{n.value}</dd>
+          <dd class="mt-2 text-2xl font-extrabold tracking-tight text-primary sm:text-3xl">{n.value}</dd>
         </div>
       ))}
     </dl>
