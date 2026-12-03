@@ -121,11 +121,17 @@ After you save a change in the admin pages, the page on the site shows it within
 
 A shorter list of all admin jobs, with the state of each and a read-only prompt for the Chrome agent, is in `reports/Admin jobs on haribhari.com and the prompt for the Chrome agent.md`.
 
-**Update, 4 December 2026: do not type jobs 2, 3, 4 and 8 by hand.** Ankur ran the read-only prompt. The old lines are in more fields than this list shows: 98 fields in 23 admin pages. The exact old and new line of each field, checked with the shop's wording checker, is in `reports/Chrome agent prompts B1 to B6 - new lines for the admin pages.md`. Ankur runs the six prompts in Chrome and says yes before each save. State on 4 December 2026:
+**Update, 4 December 2026: do not type jobs 2, 3, 4 and 8 by hand.** Ankur ran the read-only prompt. The old lines are in more fields than this list shows: 98 fields in 23 admin pages. The exact old and new line of each field, checked with the shop's wording checker, is in `reports/Chrome agent prompts B1 to B6 - new lines for the admin pages.md`. Ankur runs the six prompts in Chrome. B1 and B2 asked for his yes before each save; from B3 on the agent saves and moves to the next page, as he asked. State on 4 December 2026:
 
 - Prompt B1 (the second drying on the rice pages, job 5) is done and checked on the live shop.
-- The field "Scheme" of the two groundnut products and the four dals becomes "None" until the certificate is issued. Ankur decided this. Prompt B6 makes the change.
-- Still needed from you or Ankur: the best-before days of groundnut oil and of raw groundnuts, as printed on the pack. The admin page does not save these two products without it.
+- Prompts B2 and B3 (groundnut oil and raw groundnuts: the story part of the two products, the category text and the two landing pages) are done and checked on the live shop. These pages now name our partner's farm in Gujarat.
+- Prompt B5 (dals: the category text and the story part of the four products) is done and checked on the live shop. These pages now name both farms.
+- Prompt B4 (turmeric and spices) is not on the live shop yet. The four pages still show the old lines.
+- Prompt B6 (the product form of the four dals, and one corrected heading on the tur dal page) is done and checked on the live shop. The dal pages now name both farms in every line.
+- B6 skipped groundnut oil and raw groundnuts, because their best-before field was empty. A short prompt, B7, was added for them. Ankur ran it and gave the two numbers: 365 days for groundnut oil and 180 days for raw groundnuts. It is done and checked on the live shop. The packs must carry the same numbers.
+- So only prompt B4 is left. 87 of the 99 fields are live.
+- The field "Scheme" of the two groundnut products and the four dals is "None" until the certificate is issued. Ankur decided this. The agent found "None" already on all six products, so nothing had to change.
+- Found on 4 December 2026 and still open: on a small phone, the panel "Product information" on a product page is wider than the screen when a shopper opens it. It is in the shop's code. Pull request 18 of the shop is open and waits for Ankur's yes to merge.
 - One line came from the shop's code: "From our farm" over "About …" on every product page. It now reads "From the farm". Pull request 17 of the shop was merged on 4 December 2026 and is live.
 - Two facts from Ankur, 4 December 2026: the turmeric from our partner's farm in Gujarat is also grown without synthetic fertilisers or pesticides. Orders are packed in Gujarat, at Pinjal or in Mumbai, by work load.
 

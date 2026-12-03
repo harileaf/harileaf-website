@@ -28,10 +28,10 @@ Checked on the live shop on 3 December 2026. "Old line still there" means the pa
 
 | No. | Where on the site | What to change | State on 4 December |
 |---|---|---|---|
-| 1 | `/groundnut-oil/`, `/groundnuts/`, `/oils-oilseeds/`, `/oils-oilseeds/cold-pressed-groundnut-oil`, `/oils-oilseeds/raw-groundnuts` | The pages say the groundnuts are grown in Wada. They are grown on our partner's farm in Gujarat | **Partly done.** B2 ran on 4 December: the story part of the two products and the category text are live (16 fields). Still old: the two landing pages (B3, 11 fields) and the summary, description and search description of the two products (B6, 9 fields, waits for the best-before days) |
+| 1 | `/groundnut-oil/`, `/groundnuts/`, `/oils-oilseeds/`, `/oils-oilseeds/cold-pressed-groundnut-oil`, `/oils-oilseeds/raw-groundnuts` | The pages say the groundnuts are grown in Wada. They are grown on our partner's farm in Gujarat | **Done on 4 December.** B2: the story part of the two products and the category text (16 fields). B3: the two landing pages (11 fields). B7: the summary, description, search description and the row "Grown at" of the two products (9 fields). All are live. No line on these five pages names Wada or our own farm any more. Left: the line "Grown by HariLeaf Farms" over the title of `/oils-oilseeds/`, which is in the shop's code and waits for Ankur's decision |
 | 2 | `/turmeric/` and the two turmeric products | "Turmeric from our farm" becomes "Turmeric from our farm in Wada and our partner's farm in Gujarat". The products name both farms | Old lines still there. Prompt B4 (12 fields, with job 3) |
 | 3 | `/spices/` | "Boiled and sun-cured on our farm" (twice) becomes "Boiled and sun-cured on the farm". "Red chilli from our farm is coming soon." becomes "Red chilli from our partner's farm in Gujarat is coming soon." | Old lines still there. Prompt B4. The two "sun-cured" lines are stored on the turmeric products |
-| 4 | `/dals-pulses/` and the four dal products | "…from our farm in Wada, Palghar…" becomes "…from our farm in Wada (Palghar) and our partner's farm in Gujarat…" | Old lines still there. Prompts B5 and B6 (47 fields). The category text is in `/admin/categories` |
+| 4 | `/dals-pulses/` and the four dal products | "…from our farm in Wada, Palghar…" becomes "…from our farm in Wada (Palghar) and our partner's farm in Gujarat…" | **Done on 4 December.** B5: the category text and the story part of the four dals (31 fields). B6: the summary, description, search description and the row "Grown at" of the four dals, and one corrected heading (17 fields). All are live. Left: the line "Grown by HariLeaf Farms" over the title of `/dals-pulses/`, which is in the shop's code and waits for Ankur's decision |
 | 5 | `/rice/`, step "Sun-dried" | Add the second drying: "The paddy dries in the sun before threshing, and the grain is dried in the sun again after it, so it mills cleanly and stores well." | **Done on 4 December.** Ankur ran prompt B1. The new line is on `/rice/` and on the three rice product pages; the other 14 pages that were compared are unchanged |
 
 The rule for the place of the Gujarat farm, made more exact on 4 December: the full place, "our partner's farm at Sankrola, Junagadh district, Gujarat", is written once on a page, in the origin story or the first long text. Short lines use "our partner's farm in Gujarat".
@@ -58,14 +58,15 @@ The exact old and new line of every field is in `Chrome agent prompts B1 to B6 -
 
 | No. | Where | Point |
 |---|---|---|
-| 21 | Groundnut oil and raw groundnuts, "Best before (days from packing)" | The live pages show no best-before line. The admin page refuses "Save product" on an active product without it. Ankur gives the days printed on the pack |
-| 22 | The two groundnut products and the four dals, "Organic certification, Scheme" | The seed files set "PGS-India Organic" with no certificate number. If it is still so, "Save product" is refused. **Decided by Ankur on 4 December: "None" until the certificate is issued.** No page changes by this. Prompt B6 makes the change in the same save as the text |
+| 21 | Groundnut oil and raw groundnuts, "Best before (days from packing)" | **Done on 4 December.** Ankur gave 365 days for groundnut oil and 180 days for raw groundnuts. Prompt B7 entered them, and both product pages show the line. Before that, the pages showed no best-before line and the admin page refused "Save product" |
+| 22 | The two groundnut products and the four dals, "Organic certification, Scheme" | The seed files set "PGS-India Organic" with no certificate number. If it is still so, "Save product" is refused. **Closed.** Ankur decided on 4 December: "None" until the certificate is issued. The agent read the field on all six products the same day: each already held "None". Nothing had to change |
 
-### New on 4 December: one line in the shop's code
+### New on 4 December: two points in the shop's code
 
 | No. | Where | Point | State |
 |---|---|---|---|
 | 23 | Every product page, the small line over "About …" | "From our farm" becomes "From the farm". The line is in the code, so it is the same for every product, and it was wrong for groundnut oil and raw groundnuts | **Done and live.** Pull request 17 of the shop was merged on 4 December 2026 after Ankur's "Yes to merge". All 11 product pages show "From the farm" |
+| 24 | Every product page, the panel "Product information", on a phone | When a shopper opens the panel on a screen of 360 px or less, it is wider than the screen and the page scrolls sideways. The cause is the column rule of the panel, which is as old as the shop; today's saves did not cause it. The measurements are in `Chrome agent prompts B1 to B6 - new lines for the admin pages.md`, part 8 | Pull request 18 of the shop is open (4 December 2026). It waits for Ankur's yes to merge. After the merge, on a phone each label in the panel stands over its value; from 640 px up nothing changes |
 
 ### Waits for a fact or a date
 
@@ -125,14 +126,16 @@ End with a list of anything you could not open or could not find.
 
 1. Ankur pasted the agent's report on 4 December 2026.
 2. The exact new line was written for each old line: 98 fields in 23 admin pages, in six prompts, B1 to B6. Each prompt shows the old and the new line of a page and waits for Ankur's yes before the save. They are in `Chrome agent prompts B1 to B6 - new lines for the admin pages.md`.
-3. Ankur ran B1 on 4 December 2026. It is checked on the live shop (job 5).
-4. Next: Ankur runs B2 to B6, in order, and pastes the agent's last list after each one.
-5. The points of part 3 that need a decision stay with Ankur.
+3. Ankur ran B1, B2, B3, B5 and B6 on 4 December 2026. Each is checked on the live shop (jobs 1, 4 and 5). From B3 on, the prompts save without a yes on each page, as Ankur asked. One correction was added to B6: the origin heading of tur dal. That makes 99 fields.
+4. B6 skipped the two groundnut products, because their best-before field was empty. A seventh prompt, B7, was added for them. Ankur ran it on 4 December 2026 and gave the two numbers of days. It is checked on the live shop (jobs 1 and 21).
+5. B4 (turmeric and spices, jobs 2 and 3) is not on the live shop yet. Ankur pressed "Publish" on the two pages, and the live pages were read again after that: all four pages still show the old lines. "Publish" only puts a saved draft on the site, so the agent must run prompt B4 first.
+6. Next: B4 only. 87 of the 99 fields are live. The other 12 are the fields of B4.
+7. The points of part 3 that need a decision stay with Ankur.
 
 ## Check before sending
 
 - Open placeholders: none.
-- Waiting for Ankur: his decision on points 6, 7 and 8; the best-before days of the two groundnut products (point 21); his run of prompts B2 to B6.
+- Waiting for Ankur: his decision on points 6, 7 and 8; his run of prompt B4; his yes to merge pull request 18 of the shop (point 24).
 - Assumptions: "database" is read as the shop's database on Cloudflare. The admin pages are the place to change text.
 - Facts to verify: whether order emails go out (points 9 and 17).
 - Not checked: the admin pages themselves. They need a login, and Chrome is not connected to this session. Points 9 to 11 come from the report of Prompt A. The state of jobs 1 to 5 was read from the public pages on 4 December.
