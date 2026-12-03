@@ -76,6 +76,17 @@ describe('farm photos', () => {
     }
   });
 
+  it('keeps the space of every photo before it loads', () => {
+    // "aspect-auto" cancels the shape the browser takes from width and height, so the page would jump.
+    const pages = fileURLToPath(new URL('../src', import.meta.url));
+    const astro = (dir: string): string[] =>
+      readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+        e.isDirectory() ? astro(`${dir}/${e.name}`) : e.name.endsWith('.astro') ? [`${dir}/${e.name}`] : [],
+      );
+    const bad = astro(pages).filter((f) => /aspect-auto/.test(readFileSync(f, 'utf8')));
+    expect(bad).toEqual([]);
+  });
+
   it('uses no word the site may not use yet', () => {
     // "Organic" waits for the certificate. Mangoes get a micronutrient spray, so no "chemical-free" either.
     const banned = /organic|chemical[- ]free|pesticide[- ]free|natural(ly)? grown|premium|finest|best|pure|healthy|superfood/i;

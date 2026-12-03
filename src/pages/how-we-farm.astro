@@ -84,12 +84,18 @@ const SIZES_LAST = '(min-width: 1280px) 395px, (min-width: 1024px) 31vw, (min-wi
       {riceSeason.map(({ name, wide }, i) => {
         const last = i === riceSeason.length - 1;
         return (
-          <li class:list={[wide && 'sm:col-span-2', last && 'sm:col-span-2 lg:col-span-1']}>
+          <li
+            class:list={[
+              wide && 'wide sm:col-span-2',
+              riceSeason[i - 1]?.wide && 'beside-wide',
+              last && 'sm:col-span-2 lg:col-span-1',
+            ]}
+          >
             <FarmPhoto
               {name}
               caption={`${i + 1}. ${FARM_PHOTOS[name].caption}`}
               sizes={wide ? SIZES_WIDE : last ? SIZES_LAST : SIZES_ONE}
-              imgClass={wide ? 'aspect-[3/2] sm:aspect-auto' : last ? 'sm:aspect-[2/1] lg:aspect-auto' : undefined}
+              imgClass={wide ? 'aspect-[3/2] sm:aspect-[2/1]' : last ? 'sm:aspect-[2/1] lg:aspect-[4/3]' : undefined}
             />
           </li>
         );
@@ -170,7 +176,8 @@ const SIZES_LAST = '(min-width: 1280px) 395px, (min-width: 1024px) 31vw, (min-wi
 
 <style>
   /* On a wide screen, every photo in a row has the same height and every caption starts on the same line.
-     A wide photo sets the height of its row; the photo beside it is cropped to match. */
+     A wide photo sets the height of its row; the photo beside it is cropped to match.
+     The shape is set on the box around each photo, so a row has its height before the photo loads. */
   @supports (grid-template-rows: subgrid) {
     @media (min-width: 1024px) {
       .season > li,
@@ -178,11 +185,21 @@ const SIZES_LAST = '(min-width: 1280px) 395px, (min-width: 1024px) 31vw, (min-wi
         display: grid;
         grid-row: span 2;
         grid-template-rows: subgrid;
+        /* One column that may shrink: a photo that fails to load must not push its box wider. */
+        grid-template-columns: minmax(0, 1fr);
+        min-width: 0;
         row-gap: 0;
       }
       .season > li > :global(figure) > :global(picture) {
         display: block;
         min-height: 0;
+        aspect-ratio: 4 / 3;
+      }
+      .season > li.wide > :global(figure) > :global(picture) {
+        aspect-ratio: 2 / 1;
+      }
+      .season > li.beside-wide > :global(figure) > :global(picture) {
+        aspect-ratio: auto;
       }
       .season > li > :global(figure) :global(img) {
         height: 100%;

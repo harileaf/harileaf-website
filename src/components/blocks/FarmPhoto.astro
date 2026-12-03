@@ -10,7 +10,9 @@
  *   sizes   — how wide the photo is on screen, e.g. "(min-width: 1024px) 400px, 100vw"
  *   eager   — load at once; only for a photo at the top of a page
  *   caption — false hides the caption; a string replaces the stored one
- *   imgClass — extra classes for the picture itself, e.g. "aspect-[4/3] lg:aspect-auto" to crop it on a phone
+ *   imgClass — extra classes for the picture itself, e.g. "aspect-[4/3] lg:aspect-[4/5]" to crop it on a phone.
+ *              Give every shape as a ratio. Never use the "auto" shape class: it removes the space kept for the
+ *              photo before it loads, and the page jumps when the photo arrives.
  */
 import { FARM_PHOTOS, farmPhotoSrc, type FarmPhotoName } from '../../lib/farm-photos';
 
