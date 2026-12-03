@@ -8,23 +8,32 @@ import LinkButton from '../components/blocks/LinkButton.astro';
 import FarmPhoto from '../components/blocks/FarmPhoto.astro';
 import ProductRangeCard from '../components/blocks/ProductRangeCard.astro';
 import { LINES, PARTNER_FARM_PIN, PARTNER_FARM_PLACE, PARTNER_FARM_SHORT, SHOP_URL } from '../lib/facts';
-import { FARM_PHOTOS } from '../lib/farm-photos';
+import { FARM_PHOTOS, type FarmPhotoName } from '../lib/farm-photos';
 
 const title = 'How We Farm: Soil Tests, Drip and Natural Methods | HariLeaf';
 const description =
   'How Harileaf Agri Tech LLP farms at Pinjal, Wada: soil testing, a nutrient plan for each crop, drip irrigation with soil sensors, and natural farming.';
 
-// One rice season, in the order the work is done.
-const riceSeason = [
-  'rice-seedling-mats',
-  'rice-transplanting-monsoon',
-  'paddy-field-ripening',
-  'rice-harvest-reaper',
-  'paddy-sheaves-stack',
-  'paddy-threshing-by-hand',
-  'paddy-winnowing',
-  'paddy-grain-close-up',
-] as const;
+// One rice season, in the order the work is done. A wide photo takes two columns.
+// On a wide screen the rows go: wide + 1, then 3, then wide + 1, and so on. Keep that pattern when adding a photo.
+const riceSeason: { name: FarmPhotoName; wide?: boolean }[] = [
+  { name: 'paddy-plot-puddled-monsoon', wide: true },
+  { name: 'rice-nursery-seedlings' },
+  { name: 'rice-seedling-mats' },
+  { name: 'rice-transplanting-monsoon' },
+  { name: 'paddy-field-ripening' },
+  { name: 'paddy-field-ripe', wide: true },
+  { name: 'rice-harvest-reaper' },
+  { name: 'paddy-sheaves-stacked-dusk' },
+  { name: 'paddy-threshing-by-hand' },
+  { name: 'paddy-winnowing' },
+  { name: 'paddy-drying-in-sun', wide: true },
+  { name: 'paddy-grain-close-up' },
+];
+const SIZES_WIDE = '(min-width: 1280px) 814px, (min-width: 1024px) 64vw, (min-width: 640px) 92vw, 100vw';
+const SIZES_ONE = '(min-width: 1280px) 395px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 100vw';
+// The last photo: one column on a wide screen, the full row on a tablet.
+const SIZES_LAST = '(min-width: 1280px) 395px, (min-width: 1024px) 31vw, (min-width: 640px) 92vw, 100vw';
 ---
 
 <PageLayout {title} {description} path="/how-we-farm/" crumb="How We Farm">
@@ -68,19 +77,23 @@ const riceSeason = [
 
   <Block
     label="In photos"
-    title="One rice season at Pinjal, from nursery to grain"
-    intro="Eight photos from our own farm, in the order the work is done."
+    title="One rice season at Pinjal, from the flooded plot to the grain"
+    intro={`${riceSeason.length} photos from our own farm, in the order the work is done.`}
   >
-    <ol class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-      {riceSeason.map((name, i) => (
-        <li>
-          <FarmPhoto
-            {name}
-            caption={`${i + 1}. ${FARM_PHOTOS[name].caption}`}
-            sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, 100vw"
-          />
-        </li>
-      ))}
+    <ol class="season grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      {riceSeason.map(({ name, wide }, i) => {
+        const last = i === riceSeason.length - 1;
+        return (
+          <li class:list={[wide && 'sm:col-span-2', last && 'sm:col-span-2 lg:col-span-1']}>
+            <FarmPhoto
+              {name}
+              caption={`${i + 1}. ${FARM_PHOTOS[name].caption}`}
+              sizes={wide ? SIZES_WIDE : last ? SIZES_LAST : SIZES_ONE}
+              imgClass={wide ? 'aspect-[3/2] sm:aspect-auto' : last ? 'sm:aspect-[2/1] lg:aspect-auto' : undefined}
+            />
+          </li>
+        );
+      })}
     </ol>
   </Block>
 
@@ -154,3 +167,26 @@ const riceSeason = [
     </div>
   </Block>
 </PageLayout>
+
+<style>
+  /* On a wide screen, every photo in a row has the same height and every caption starts on the same line.
+     A wide photo sets the height of its row; the photo beside it is cropped to match. */
+  @supports (grid-template-rows: subgrid) {
+    @media (min-width: 1024px) {
+      .season > li,
+      .season > li > :global(figure) {
+        display: grid;
+        grid-row: span 2;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+      }
+      .season > li > :global(figure) > :global(picture) {
+        display: block;
+        min-height: 0;
+      }
+      .season > li > :global(figure) :global(img) {
+        height: 100%;
+      }
+    }
+  }
+</style>

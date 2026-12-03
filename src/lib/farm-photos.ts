@@ -3,7 +3,7 @@
  *
  * The files are in public/images/farm/ as <name>-<width>.avif and <name>-<width>.webp.
  * They were cropped, lightly corrected and resized from the owners' own photos on
- * 2 December 2026. Nothing was added to a photo or removed from it.
+ * 2 and 3 December 2026. Nothing was added to a photo or removed from it.
  *
  * Rules for the words here (tests/farm-photos.test.ts checks them):
  *   - `alt` says what the photo shows, for people who cannot see it.
@@ -49,7 +49,7 @@ export const FARM_PHOTOS = {
   'rice-seedling-mats': {
     width: 800, height: 600, widths: [480, 800],
     alt: 'Mats of young rice seedlings, rolled with their soil, stacked in a crate',
-    caption: 'Nursery: rice seedlings raised as mats, ready to go to the field.',
+    caption: 'Seedling mats: the seedlings are rolled with their soil, ready to go to the field.',
   },
   'rice-transplanting-monsoon': {
     width: 800, height: 600, widths: [480, 800],
@@ -67,10 +67,10 @@ export const FARM_PHOTOS = {
     // The owner, 3 December 2026: the paddy is cut by hand; the reaper was used to clear grass.
     caption: 'Harvest: the paddy is cut by hand. The reaper in the photo clears grass, October 2026.',
   },
-  'paddy-sheaves-stack': {
-    width: 800, height: 600, widths: [480, 800],
-    alt: 'Cut paddy stacked in a tall heap on a blue sheet at the edge of the field',
-    caption: 'Stacking: the cut paddy is heaped before threshing.',
+  'paddy-sheaves-stacked-dusk': {
+    width: 1200, height: 900, widths: [480, 800, 1200],
+    alt: 'Sheaves of cut paddy stacked on a blue sheet in the field at Pinjal, at dusk',
+    caption: 'Stacking: the cut paddy is tied in sheaves and stacked before threshing.',
   },
   'paddy-threshing-by-hand': {
     width: 800, height: 600, widths: [480, 800],
@@ -116,6 +116,32 @@ export const FARM_PHOTOS = {
     width: 800, height: 800, widths: [400, 800],
     alt: 'A fresh bunch of methi (fenugreek) leaves held in a hand',
     caption: 'Methi (fenugreek).',
+  },
+  // Added on 3 December 2026, from the owner's folder "other images".
+  'paddy-plot-puddled-monsoon': {
+    width: 1600, height: 800, widths: [640, 960, 1280, 1600],
+    alt: 'A flooded paddy plot at Pinjal with furrows of wet mud, trees behind it and monsoon clouds above',
+    caption: 'Field preparation: the plot is flooded in the monsoon and worked into soft mud.',
+  },
+  'rice-nursery-seedlings': {
+    width: 1080, height: 810, widths: [480, 800, 1080],
+    alt: 'Young rice seedlings growing as a thick green carpet beside a paved path',
+    caption: 'Nursery: the rice seedlings grow close together, as a green carpet.',
+  },
+  'paddy-field-ripe': {
+    width: 1600, height: 800, widths: [640, 960, 1280, 1600],
+    alt: 'A field of ripe golden paddy at Pinjal, with tall grass and trees behind it',
+    caption: 'Ripe: the field has turned golden and is ready to cut.',
+  },
+  'paddy-drying-in-sun': {
+    width: 1280, height: 640, widths: [640, 960, 1280],
+    alt: 'A worker spreads paddy grain to dry on a blue sheet in the farm yard, with a heap of straw behind',
+    caption: 'Drying: the threshed paddy is spread on a sheet in the sun.',
+  },
+  'river-view-pinjal': {
+    width: 1490, height: 745, widths: [640, 960, 1280, 1490],
+    alt: 'A river bend with sandbanks and wooded hills at Pinjal, and cattle grazing on the near bank',
+    caption: 'The river at Pinjal, with cattle grazing on its bank.',
   },
 } as const satisfies Record<string, FarmPhoto>;
 
