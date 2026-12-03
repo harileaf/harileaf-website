@@ -5,13 +5,14 @@
   <defs>
     <path id="bolt" d="M24,0 L-22,58 L-2,58 L-20,112 L34,42 L12,42 L30,0 Z"/>
     <clipPath id="disc"><circle cx="165" cy="263" r="97"/></clipPath>
-    <clipPath id="inside"><rect x="24" y="116" width="562" height="736"/></clipPath>
+    <clipPath id="inside"><rect x="24" y="116" width="562" height="775"/></clipPath>
   </defs>
 
-  <!-- yellow board, black frame, black top and bottom bands -->
+  <!-- yellow board, black frame 10 mm wide, black top band. The board carries the warning only:
+       no name and no phone number (owner, 3 December 2026). -->
   <rect width="610" height="915" fill="#FFD100"/>
   <rect x="14" y="14" width="582" height="887" rx="26" fill="#000000"/>
-  <rect x="24" y="116" width="562" height="736" fill="#FFD100"/>
+  <path d="M24,116 H586 V875 a16,16 0 0 1 -16,16 H40 a16,16 0 0 1 -16,-16 Z" fill="#FFD100"/>
 
   <!-- the signal word, Marathi first, then Hindi, then English: letters 35 mm high -->
   <g fill="#FFD100">
@@ -20,7 +21,7 @@
     <text class="lat" x="558" y="86" font-size="48.6" font-weight="800" text-anchor="end" letter-spacing="1">DANGER</text>
   </g>
 
-  <g clip-path="url(#inside)"><g transform="translate(42.7,4.16) scale(0.86)">
+  <g clip-path="url(#inside)"><g transform="translate(18.9,-2.5) scale(0.92)">
   <!-- picture 1: do not touch the wire -->
   <circle cx="165" cy="263" r="108" fill="#FFFFFF"/>
   <g clip-path="url(#disc)">
@@ -74,33 +75,30 @@
 
   <!-- Marathi -->
   <g fill="#000" text-anchor="middle">
-    <text class="dev" font-weight="700" x="305" y="411" font-size="54.9">विजेचे कुंपण</text>
+    <text class="dev" font-weight="700" x="305" y="432" font-size="54.9">विजेचे कुंपण</text>
     <text class="dev" font-weight="700" font-size="34.4">
-      <tspan x="305" y="458">तारेला हात लावू नका.</tspan>
-      <tspan x="305" y="497">विजेचा झटका बसेल.</tspan>
+      <tspan x="305" y="481">तारेला हात लावू नका.</tspan>
+      <tspan x="305" y="521">विजेचा झटका बसेल.</tspan>
     </text>
   </g>
-  <rect x="60" y="514" width="490" height="3" fill="#000"/>
+  <rect x="60" y="541" width="490" height="3" fill="#000"/>
 
   <!-- Hindi -->
   <g fill="#000" text-anchor="middle">
-    <text class="dev" font-weight="700" x="305" y="581" font-size="54.9">बिजली की बाड़</text>
+    <text class="dev" font-weight="700" x="305" y="610" font-size="54.9">बिजली की बाड़</text>
     <text class="dev" font-weight="700" font-size="34.4">
-      <tspan x="305" y="625">तार को हाथ न लगाएँ।</tspan>
-      <tspan x="305" y="664">करंट लगेगा।</tspan>
+      <tspan x="305" y="656">तार को हाथ न लगाएँ।</tspan>
+      <tspan x="305" y="696">करंट लगेगा।</tspan>
     </text>
   </g>
-  <rect x="60" y="686" width="490" height="3" fill="#000"/>
+  <rect x="60" y="720" width="490" height="3" fill="#000"/>
 
   <!-- English -->
   <g fill="#000" text-anchor="middle">
-    <text class="lat" x="305" y="746" font-size="55.6" font-weight="800" letter-spacing="-0.8">Electric fence</text>
+    <text class="lat" x="305" y="783" font-size="55.6" font-weight="800" letter-spacing="-0.8">Electric fence</text>
     <text class="lat" font-size="34.8" font-weight="700">
-      <tspan x="305" y="789">Do not touch the wire.</tspan>
-      <tspan x="305" y="827">You will get a shock.</tspan>
+      <tspan x="305" y="827">Do not touch the wire.</tspan>
+      <tspan x="305" y="866">You will get a shock.</tspan>
     </text>
   </g>
-
-  <!-- whose fence it is, and whom to call -->
-  <text class="lat" x="305" y="885" font-size="22" font-weight="700" fill="#FFD100" text-anchor="middle">HariBhari farm, Pinjal<tspan dx="26">Phone +91 98209 66177</tspan></text>
 </svg>

@@ -34,9 +34,11 @@
     <text x="1720" y="876" font-size="33.3" font-weight="600" fill="#22302A">haribhari.com<tspan dx="34">harileaf.org</tspan><tspan dx="34">harileafagritech@gmail.com</tspan></text>
   </g>
 
-  <!-- GSTIN: the label is printed; the board maker sets the 15 characters inside the box -->
+  <!-- GSTIN, letters 30 mm high. The number is not written in this file: the build puts it in
+       from private/gstin.txt, which is not in git. The dashed box shows only on the instruction
+       sheet, which does not carry the number. -->
   <g class="gst">
-    <text class="lat" x="110" y="876" font-size="38.9" font-weight="800" fill="#22302A">GSTIN</text>
-    <rect x="262" y="836" width="470" height="54" rx="6" fill="#FFFFFF" stroke="#9FB17D" stroke-width="2.5"/>
+    <text class="lat" x="110" y="876" font-size="41.7" fill="#22302A"><tspan font-weight="600">GSTIN</tspan><tspan class="gst-number" font-weight="800" dx="22" letter-spacing="2">{{GSTIN}}</tspan></text>
+    <rect class="gst-place" x="258" y="838" width="440" height="48" rx="4" fill="none" stroke="#22302A" stroke-width="3" stroke-dasharray="14 9"/>
   </g>
 </svg>

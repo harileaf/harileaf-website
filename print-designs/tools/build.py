@@ -17,6 +17,7 @@ Usage (from the print-designs folder, after `npm install` in the repo):
   python -I tools/build.py gate       only outputs whose name has "gate"
 
 Needs: Google Chrome, Python with PyMuPDF and numpy, and Windows (for the Nirmala UI font).
+The gate board with the GST number also needs private/gstin.txt, which is not in git.
 """
 import json
 import os
@@ -44,9 +45,14 @@ CHROME = [
     r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
 ]
 
+# The GST number is not in git: this repository is public. A design named in NEEDS_GSTIN is built
+# only on a computer that holds this file, and its output is kept out of git too (.gitignore).
+GSTIN_FILE = ROOT / "private" / "gstin.txt"
+NEEDS_GSTIN = {"gate-board-with-gstin"}
+
 # name: (source in src/, class of the page, width mm, height mm, output file without ending, PNG dpi, clear-ground PNG dpi or 0)
 DESIGNS = {
-    "gate-board-with-gstin": ("art/gate-board.svg", "gstin", 1830, 915, "gate-board/HariBhari-gate-board-6x3ft-with-GSTIN-box", 30, 0),
+    "gate-board-with-gstin": ("art/gate-board.svg", "gstin", 1830, 915, "gate-board/HariBhari-gate-board-6x3ft-with-GSTIN", 30, 0),
     "gate-board-no-gstin": ("art/gate-board.svg", "", 1830, 915, "gate-board/HariBhari-gate-board-6x3ft-no-GSTIN", 30, 0),
     "fence-warning": ("art/fence-warning.svg", "", 610, 915, "fence-warning/electric-fence-warning-2x3ft", 60, 0),
     "tshirt-front-dark": ("art/tshirt-front.svg", "on-dark", 100, 40, "staff-tshirt/print-1-front-left-chest-for-dark-shirt", 300, 300),
@@ -86,7 +92,28 @@ def expand(text, depth=0):
     return INCLUDE.sub(lambda m: expand((SRC / m.group(1)).read_text(encoding="utf-8"), depth + 1), text)
 
 
-def page_for(source, klass, w, h, block):
+def gstin():
+    """The GST number of private/gstin.txt, or None if this computer does not hold the file.
+
+    The number is checked before it goes on a board: 15 characters in the GSTIN pattern,
+    and the last character must be the check character of the first 14.
+    """
+    if not GSTIN_FILE.exists():
+        return None
+    number = GSTIN_FILE.read_text(encoding="utf-8").strip()
+    if not re.fullmatch(r"\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]", number):
+        sys.exit(f"private/{GSTIN_FILE.name}: this is not a GSTIN (2 digits, 5 letters, 4 digits, 1 letter, 1 character, Z, 1 character)")
+    signs = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    total = 0
+    for i, sign in enumerate(number[:14]):
+        product = signs.index(sign) * (1 + i % 2)
+        total += product // 36 + product % 36
+    if signs[(36 - total % 36) % 36] != number[14]:
+        sys.exit(f"private/{GSTIN_FILE.name}: the last character does not fit the first 14, so one character is wrong")
+    return number
+
+
+def page_for(source, klass, w, h, block, number=""):
     if source.endswith(".html"):
         html = expand((SRC / source).read_text(encoding="utf-8"))
     else:
@@ -96,6 +123,8 @@ def page_for(source, klass, w, h, block):
             ".sheet>svg{display:block;width:100%;height:100%}</style></head>"
             f'<body class="{klass}">{{{{SHAPES}}}}<div class="sheet">{{{{include {source}}}}}</div></body></html>')
     html = html.replace("{{SHAPES}}", block).replace("{{FONT_URL}}", FONT.as_uri()).replace("{{OUT_URL}}", ROOT.as_uri())
+    # Only a design of NEEDS_GSTIN is given the number. Every other page gets nothing in its place.
+    html = html.replace("{{GSTIN}}", number)
     assert "{{" not in html, f"{source}: a placeholder was not filled"
     return html
 
@@ -148,11 +177,18 @@ def unlike(first_pdf, final_pdf, page, w, h):
 
 def build(name, exe, work, block):
     source, klass, w, h, out, dpi, clear_dpi = DESIGNS[name]
+    number = (gstin() or "") if name in NEEDS_GSTIN else ""
+    assert number or name not in NEEDS_GSTIN, f"{name}: private/{GSTIN_FILE.name} is missing"
     first_html = work / f"{name}.html"
-    first_html.write_text(page_for(source, klass, w, h, block), encoding="utf-8")
+    first_html.write_text(page_for(source, klass, w, h, block, number), encoding="utf-8")
     first_pdf = work / f"{name}.fonts.pdf"
     profile = work / "chrome-profile"
     print_pdf(exe, first_html, first_pdf, profile)
+    if number:
+        doc = pymupdf.open(first_pdf)
+        drawn = "".join(str(doc[0].get_text("text")).split())
+        doc.close()
+        assert number in drawn, f"{name}: the GST number is not on the page"
 
     # Every letter becomes an outline. Chrome makes a page a little smaller than asked
     # (up to 0.2 mm), so each outline page keeps the size of the first print: it is not
@@ -208,6 +244,9 @@ def main():
         for name in wanted:
             if not (SRC / DESIGNS[name][0]).exists():
                 print(f"{name}: {DESIGNS[name][0]} is missing, skipped")
+                continue
+            if name in NEEDS_GSTIN and gstin() is None:
+                print(f"{name}: skipped, this computer has no private/{GSTIN_FILE.name} (the GST number is not in git)")
                 continue
             build(name, exe, work, block)
     finally:
