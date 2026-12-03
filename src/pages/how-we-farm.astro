@@ -31,9 +31,10 @@ const riceSeason: { name: FarmPhotoName; wide?: boolean }[] = [
   { name: 'paddy-grain-close-up' },
 ];
 const SIZES_WIDE = '(min-width: 1280px) 814px, (min-width: 1024px) 64vw, (min-width: 640px) 92vw, 100vw';
-const SIZES_ONE = '(min-width: 1280px) 395px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 100vw';
-// The last photo: one column on a wide screen, the full row on a tablet.
-const SIZES_LAST = '(min-width: 1280px) 395px, (min-width: 1024px) 31vw, (min-width: 640px) 92vw, 100vw';
+// One column on a wide screen. Beside a wide photo the box is as tall as that photo (taller than 4:3),
+// so the photo is shown wider than its box and the browser must fetch a wider file.
+const LG_ONE = '(min-width: 1280px) 395px, (min-width: 1024px) 31vw';
+const LG_BESIDE_WIDE = '(min-width: 1280px) 564px, (min-width: 1024px) 43vw';
 ---
 
 <PageLayout {title} {description} path="/how-we-farm/" crumb="How We Farm">
@@ -83,18 +84,23 @@ const SIZES_LAST = '(min-width: 1280px) 395px, (min-width: 1024px) 31vw, (min-wi
     <ol class="season grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
       {riceSeason.map(({ name, wide }, i) => {
         const last = i === riceSeason.length - 1;
+        const besideWide = Boolean(riceSeason[i - 1]?.wide);
+        // The last photo fills the row on a tablet.
+        const sizes = wide
+          ? SIZES_WIDE
+          : `${besideWide ? LG_BESIDE_WIDE : LG_ONE}, (min-width: 640px) ${last ? '92vw' : '46vw'}, 100vw`;
         return (
           <li
             class:list={[
               wide && 'wide sm:col-span-2',
-              riceSeason[i - 1]?.wide && 'beside-wide',
+              besideWide && 'beside-wide',
               last && 'sm:col-span-2 lg:col-span-1',
             ]}
           >
             <FarmPhoto
               {name}
               caption={`${i + 1}. ${FARM_PHOTOS[name].caption}`}
-              sizes={wide ? SIZES_WIDE : last ? SIZES_LAST : SIZES_ONE}
+              {sizes}
               imgClass={wide ? 'aspect-[3/2] sm:aspect-[2/1]' : last ? 'sm:aspect-[2/1] lg:aspect-[4/3]' : undefined}
             />
           </li>
