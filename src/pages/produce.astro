@@ -15,7 +15,7 @@ import FarmPhoto from '../components/blocks/FarmPhoto.astro';
 import ProductRangeCard from '../components/blocks/ProductRangeCard.astro';
 import { DEFAULT_PRODUCE } from '../lib/cms';
 import { groupProduce } from '../lib/produce-groups';
-import { LINES, SHOP_URL } from '../lib/facts';
+import { LINES, PARTNER_FARM_PLACE, SHOP_URL } from '../lib/facts';
 import { CARDS_DATE, PRODUCT_CARD_ORDER } from '../lib/product-cards';
 
 const title = 'Bulk Farm Produce from Wada, Palghar, Maharashtra | HariLeaf';
@@ -75,7 +75,7 @@ const cropPhotos = ['raw-mangoes-crate-hay', 'chikoo-fruit-on-tree', 'paddy-in-h
     id="shop-range"
     label="For homes"
     title="What our shop HariBhari sells"
-    intro={`HariBhari is our brand for families. Six cards show what it sells, what 100 g contains by the Indian food tables, and how each food is made. Stock on the cards is as on ${CARDS_DATE}. The turmeric, cumin, red chilli and cold-pressed groundnut oil come from our partner's farm in Gujarat.`}
+    intro={`HariBhari is our brand for families. Six cards show what it sells, what 100 g contains by the Indian food tables, and how each food is made. Stock on the cards is as on ${CARDS_DATE}. The turmeric, cumin, red chilli and cold-pressed groundnut oil come from our partner's farm at ${PARTNER_FARM_PLACE}.`}
   >
     <div class="grid items-start gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
       {PRODUCT_CARD_ORDER.map((name) => (

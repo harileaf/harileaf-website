@@ -6,7 +6,7 @@ import Block from '../components/blocks/Block.astro';
 import Card from '../components/blocks/Card.astro';
 import LinkButton from '../components/blocks/LinkButton.astro';
 import FarmPhoto from '../components/blocks/FarmPhoto.astro';
-import { LINES, SHOP_URL } from '../lib/facts';
+import { LINES, PARTNER_FARM_PIN, PARTNER_FARM_PLACE, PARTNER_FARM_SHORT, SHOP_URL } from '../lib/facts';
 import { FARM_PHOTOS } from '../lib/farm-photos';
 
 const title = 'How We Farm: Soil Tests, Drip and Natural Methods | HariLeaf';
@@ -98,7 +98,7 @@ const riceSeason = [
         </ol>
       </Card>
       <Card title="Turmeric: boiled, sun-cured, stone-ground" href={`${SHOP_URL}turmeric/`} linkLabel="Turmeric at the shop">
-        <p>The turmeric is the Salem variety. It comes from our partner's farm in Gujarat.</p>
+        <p>The turmeric is the Salem variety. It comes from our partner's farm at {PARTNER_FARM_PLACE}, in the Saurashtra region (PIN {PARTNER_FARM_PIN}).</p>
         <ol class="list-decimal space-y-1 pl-5">
           <li>The rhizomes are dug about nine months after planting.</li>
           <li>The fingers are boiled until just soft.</li>
@@ -109,7 +109,7 @@ const riceSeason = [
         <p>We have also sown turmeric at Pinjal. We expect the first harvest from February 2027.</p>
       </Card>
       <Card title="Groundnut oil: pressed cold" href={`${SHOP_URL}groundnut-oil/`} linkLabel="Groundnut oil at the shop">
-        <p>The cold-pressed oil comes from our partner's farm in Gujarat.</p>
+        <p>The cold-pressed oil comes from our partner's farm at {PARTNER_FARM_SHORT}.</p>
         <ol class="list-decimal space-y-1 pl-5">
           <li>Girnar 4 groundnuts are dried in the sun, shelled, cleaned and sorted.</li>
           <li>A steel screw expeller presses the kernels slowly, in small batches. The seed and the press are not heated, and no solvent is used.</li>
