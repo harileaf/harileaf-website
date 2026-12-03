@@ -5,10 +5,17 @@ import PageHero from '../components/blocks/PageHero.astro';
 import Block from '../components/blocks/Block.astro';
 import FactTable from '../components/blocks/FactTable.astro';
 import LinkButton from '../components/blocks/LinkButton.astro';
+import { GSTIN, LEGAL_NAME } from '../lib/facts';
 
 const title = 'Registrations and Certificates: Status | HariLeaf';
 const description =
-  'Status of each registration and certificate of Harileaf Agri Tech LLP. PGS-India organic certification and FSSAI registration: applied, approval awaited.';
+  'Registrations of Harileaf Agri Tech LLP: the GST number (GSTIN), and the status of PGS-India organic certification and FSSAI registration, both applied for.';
+
+// Registrations the company holds today. The GST number is the owner's fact of 3 December 2026.
+const registered = [
+  { name: 'Registered name', value: LEGAL_NAME },
+  { name: 'GST registration', value: `GSTIN ${GSTIN}` },
+];
 
 const rows = [
   { name: 'PGS-India organic certification', value: 'Approval awaited', status: 'applied' as const },
@@ -29,6 +36,13 @@ const held = [
   >
     <LinkButton href="/contact/">Ask for a document</LinkButton>
   </PageHero>
+
+  <Block label="Registered" title="Registrations we hold" narrow>
+    <FactTable rows={registered} />
+    <div class="mt-8 space-y-4 text-on-surface-variant leading-relaxed">
+      <p>You can check the GST number on the Government of India GST portal, gst.gov.in, under "Search Taxpayer".</p>
+    </div>
+  </Block>
 
   <Block tint label="Applied for" title="Applications in progress" narrow>
     <FactTable {rows} />

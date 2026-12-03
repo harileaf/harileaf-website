@@ -14,6 +14,12 @@
  */
 
 export const LEGAL_NAME = 'Harileaf Agri Tech LLP';
+/**
+ * GST registration number of the company. The owner gave it on 3 December 2026 and asked for
+ * it on the farm gate board and on both websites. It is the same number as on the shop's
+ * Grievance page and in print-designs/src/gstin.txt (tests/gstin.test.ts checks it).
+ */
+export const GSTIN = '27AATFH0091H1Z5';
 export const SHOP_URL = 'https://haribhari.com/';
 
 export const FARM_PLACE = 'Pinjal village, Wada, Palghar district, Maharashtra';

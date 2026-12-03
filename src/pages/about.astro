@@ -7,7 +7,7 @@ import Card from '../components/blocks/Card.astro';
 import FactTable from '../components/blocks/FactTable.astro';
 import LinkButton from '../components/blocks/LinkButton.astro';
 import ProductRangeCard from '../components/blocks/ProductRangeCard.astro';
-import { LINES, OFFICE, SHOP_URL } from '../lib/facts';
+import { GSTIN, LINES, OFFICE, SHOP_URL } from '../lib/facts';
 import { COMPANY_CARD_ORDER } from '../lib/product-cards';
 
 const title = 'About HariLeaf | Harileaf Agri Tech LLP, Maharashtra';
@@ -16,6 +16,7 @@ const description =
 
 const company = [
   { name: 'Legal name', value: 'Harileaf Agri Tech LLP' },
+  { name: 'GST number (GSTIN)', value: GSTIN },
   { name: 'Brand for home buyers', value: 'HariBhari, at haribhari.com' },
   { name: 'Main office and distribution point', value: OFFICE },
   { name: 'Farm', value: 'Pinjal village, Wada, Palghar district, Maharashtra, India' },

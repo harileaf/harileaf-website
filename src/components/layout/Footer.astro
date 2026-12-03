@@ -5,7 +5,7 @@
  */
 import footerJson from '../../content/footer.json';
 import siteJson from '../../content/site-settings.json';
-import { FARM_PLACE, LEGAL_NAME, OFFICE, SHOP_URL } from '../../lib/facts';
+import { FARM_PLACE, GSTIN, LEGAL_NAME, OFFICE, SHOP_URL } from '../../lib/facts';
 
 const copyright = footerJson.copyrightText ?? `© 2026 ${LEGAL_NAME}.`;
 const legalLinks = footerJson.legalLinks ?? [];
@@ -47,7 +47,7 @@ const link = 'text-sm text-[#3F4946] underline-offset-4 hover:underline focus-vi
         Farm: {FARM_PLACE}, India<br />
         <a href={`mailto:${siteJson.email}`} class="underline-offset-4 hover:underline">{siteJson.email}</a>
       </address>
-      <p class="text-sm text-[#3F4946]">{copyright}</p>
+      <p class="text-sm text-[#3F4946]">{copyright} <span class="whitespace-nowrap">GSTIN {GSTIN}</span></p>
     </div>
 
     <div class="flex flex-col gap-6 md:items-end">
