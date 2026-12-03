@@ -11,8 +11,8 @@ Ankur asked four things on 3 December 2026:
 
 Short answers:
 
-1. **Done on harileaf.org** (live). **Ready on haribhari.com** in pull request 16, which waits for Ankur's yes to merge. The shop already showed the number on one page.
-2. **Partly, before today.** The legal name was on each product page and on the Grievance Officer page. No page said in plain words "HariBhari is a brand of Harileaf Agri Tech LLP". Pull request 16 puts that sentence in the footer of every page, and names the company in the first answer on the home page.
+1. **Done on both sites** (live). On haribhari.com it came with pull request 16, merged on Ankur's yes on 3 December 2026. Before that the shop showed the number on one page.
+2. **Partly, before today.** The legal name was on each product page and on the Grievance Officer page. No page said in plain words "HariBhari is a brand of Harileaf Agri Tech LLP". Pull request 16, now live, puts that sentence in the footer of every page, and names the company in the first answer on the home page.
 3. **No.** The two sites link to each other. No other real website links to either of them yet. Part 3 says how this was checked and what to do.
 4. Part 4 has 13 points, in order of value.
 
@@ -43,13 +43,13 @@ The number is written once, in `src/lib/facts.ts`. A new test, `tests/gstin.test
 
 Live check after the publish: 12 pages at 1366, 390 and 320 px (36 loads, 375 images). Every page opened with its styles, every image loaded, no page scrolls sideways, and the footer of all 36 loads reads "GSTIN 27AATFH0091H1Z5" on one line.
 
-### haribhari.com: pull request 16, not merged
+### haribhari.com: live
 
-`https://github.com/harileaf/haribhari/pull/16`, branch `feat/footer-company-and-gstin`.
+Pull request 16 (`https://github.com/harileaf/haribhari/pull/16`), merged on Ankur's yes on 3 December 2026, merge commit `fcd22a6`.
 
-What a visitor will see after the merge:
+What a visitor sees:
 
-| Where | Today | After the merge |
+| Where | Before | Now |
 |---|---|---|
 | Footer of every page | A small line "Cultivated with HariLeaf Agritech" | "HariBhari is a brand of Harileaf Agri Tech LLP." The name is a link to harileaf.org. Then "GSTIN 27AATFH0091H1Z5. Seller details". "Seller details" is a link to the Grievance Officer page |
 | Copyright line | © 2026 HariBhari. Grown and packed by HariLeaf Farms, Wada, Palghar. | © 2026 Harileaf Agri Tech LLP. |
@@ -57,7 +57,9 @@ What a visitor will see after the merge:
 | Home page, first question "What is HariBhari?" | "HariBhari is the shop of HariLeaf Farms in Wada, Palghar, Maharashtra." | "HariBhari, a brand of Harileaf Agri Tech LLP, is the shop of HariLeaf Farms in Wada, Palghar, Maharashtra." The rest of the answer is the same |
 | For search engines | Name HariBhari only | Also the legal name and the GST number |
 
-No product, price, cart or checkout code is touched. Unit tests (371), the type check and the build pass. The footer was looked at on a local copy at 1366, 390 and 320 px.
+No product, price, cart or checkout code is touched. Unit tests (371), the type check, the build and the three checks on GitHub passed before the merge.
+
+Live check after the publish, in a clean browser: 18 pages from the menus and the footer, the cart and two product pages, at 1366, 390 and 320 px (60 loads, 438 images). Every page opened with its styles, every image loaded, no page scrolls sideways, and all 60 loads show the new footer with the company name and the GST number each on one line. The new answer on the home page was opened and read.
 
 Nishit: the footer takes the two values from a new file, `src/lib/seller.ts`. The Grievance Officer page and the invoices still take them from Admin, Settings. If the GST registration ever changes, change both places.
 
@@ -73,7 +75,7 @@ Read on the live shop on 3 December 2026.
 | Invoice | Legal name, GSTIN |
 | Home, About, Contact, footer | "HariLeaf Farms" and "HariLeaf Agritech". The legal name is not there |
 
-So the law's list was already met on the Grievance Officer page, but a visitor had to open that page to find the company. India's e-commerce rules ask a shop to show its legal name, its address, its website details, and the contact details of customer care and of the grievance officer, in a way that is easy to find. The footer line of pull request 16 makes this plain on every page.
+So the law's list was already met on the Grievance Officer page, but a visitor had to open that page to find the company. India's e-commerce rules ask a shop to show its legal name, its address, its website details, and the contact details of customer care and of the grievance officer, in a way that is easy to find. The new footer line makes this plain on every page.
 
 Three points to look at in the shop's Admin, Settings. Each is Ankur's to decide:
 
@@ -150,7 +152,7 @@ A visitor trusts a food shop when the claims on the page can be checked somewher
 
 | No. | What | Why it builds trust | What is needed |
 |---|---|---|---|
-| 1 | **The curcumin test report for turmeric** | Both turmeric pages carry the words "Curcumin lab-tested", and the home page says that lab reports are published on the product page. Today no product page shows a report, a lab name or a result (11 product pages read). A buyer who looks for the report finds none | The report from the lab, entered for the batch in the shop's admin pages. If there is no report yet, take the words off the two pages until it comes. The words are product text from the admin pages, not from the code. Ankur decides |
+| 1 | **The curcumin test report for turmeric** | Both turmeric pages carry the words "Curcumin lab-tested", and the home page says that lab reports are published on the product page. Today no product page shows a report, a lab name or a result (11 product pages read). A buyer who looks for the report finds none. Ankur said on 2 December 2026 that the reports will be uploaded soon | The report from the lab, entered for the batch in the shop's admin pages. If there is no report yet, take the words off the two pages until it comes. The words are product text from the admin pages, not from the code. Ankur decides |
 | 2 | **FSSAI licence number**, when it is issued | It is the first thing a careful buyer of food looks for. Today the shop shows an application number | Enter it in Admin, Settings. Tell Nishit, who adds it to harileaf.org's Registrations page. Print it on the pack |
 | 3 | **Google Business Profile with reviews** | A map entry with photos and reviews shows a real place. The shop can then ask each buyer for a Google review: Admin, Settings has a field for the review link | The gate board, then the video (`Google Business Profile and Search Console setup.md`) |
 | 4 | **First reviews on product pages** | No product page shows a review yet (11 pages read). A few honest ones change that | Ask the first buyers. Never write a review ourselves and never pay for one |
@@ -182,7 +184,7 @@ A public company data site shows the LLP's main activity under code 28, "Manufac
 ## Check before sending
 
 - Open placeholders: none.
-- Waiting for Ankur: "yes to merge" for pull request 16 of the shop. Without it the shop's footer does not change.
+- Waiting for Ankur: nothing for the code. Pull request 16 of the shop is merged and live.
 - Assumptions: "proper backlinks" is read as links from real websites of other people or of known services.
 - Facts to verify: whether a curcumin test report exists for the turmeric on sale. The number on the GST portal. The spelling of the Grievance Officer's surname. The trade name on the GST certificate. The activity code on the company register.
 - Not checked: the full Links report in Search Console, and whether the Instagram profile links to our site.

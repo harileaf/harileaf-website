@@ -61,7 +61,7 @@ One thing to know. It is a rule, not a fault. The cart, checkout, order and revi
 **GST number and company name on both websites**
 
 - Ankur asked on 3 December 2026 for the GST number on both websites. **harileaf.org: live** (commit `5b12bf0`). The footer of every page reads "© 2026 Harileaf Agri Tech LLP. GSTIN 27AATFH0091H1Z5". The Registrations page has a new first part, "Registrations we hold", and the About page shows the number in "Who we are". Live check: 12 pages at 1366, 390 and 320 px (36 loads, 375 images), every page with its styles, every image loaded, no sideways scroll, the number in the footer of all 36.
-- **haribhari.com: pull request 16 is open and waits for Ankur's yes to merge.** After the merge the footer of every page reads "HariBhari is a brand of Harileaf Agri Tech LLP. GSTIN 27AATFH0091H1Z5. Seller details", the copyright line names the company, and the first answer on the home page ("What is HariBhari?") names it too. Before today the shop showed the legal name on product pages and on the Grievance Officer page only.
+- **haribhari.com: live.** Pull request 16 (https://github.com/harileaf/haribhari/pull/16) was merged on Ankur's yes on 3 December 2026, merge commit `fcd22a6`. Live check after the publish, in a clean browser: 18 pages from the menus and the footer, the cart and two product pages, at 1366, 390 and 320 px (60 loads, 438 images). Every page opened with its styles, every image loaded, no page scrolls sideways, and all 60 loads show the new footer with the company name and the GST number each on one line. The new answer on the home page was opened and read. The footer of every page reads "HariBhari is a brand of Harileaf Agri Tech LLP. GSTIN 27AATFH0091H1Z5. Seller details", the copyright line names the company, and the first answer on the home page ("What is HariBhari?") names it too. Before today the shop showed the legal name on product pages and on the Grievance Officer page only.
 - Nishit: the shop's footer takes the legal name and the GSTIN from `src/lib/seller.ts`. The Grievance Officer page and the invoices take them from Admin, Settings. Keep the two the same.
 - Backlinks: no real website links to either site yet. `reports/Trust on both websites - GST number, company name and backlinks.md` has the check, the steps, and 13 points to build more trust.
 
@@ -119,6 +119,8 @@ Use these when you write product text.
 
 After you save a change in the admin pages, the page on the site shows it within a minute or two.
 
+A shorter list of all admin jobs, with the state of each on 3 December and a read-only prompt for the Chrome agent, is in `reports/Admin jobs on haribhari.com and the prompt for the Chrome agent.md`.
+
 ## 4. Words to keep out
 
 The shop's checker blocks some of these. Keep all of them out of product text.
@@ -163,7 +165,7 @@ Ankur's instruction of 3 December: `harileafagritech@gmail.com` on both websites
 Ask Google to read these pages again (URL inspection, then "Request indexing"). Whoever has the login does it, you or Ankur.
 
 - harileaf.org: `/about/`, `/produce/`, `/how-we-farm/`
-- haribhari.com: `/our-process/`, `/about/`
+- haribhari.com: `/` (the first answer changed on 3 December), `/our-process/`, `/about/`
 
 A page can take days or weeks to show in Google. We cannot promise a rank.
 
@@ -190,7 +192,6 @@ A page can take days or weeks to show in Google. We cannot promise a rank.
 - Part 1: no pull request of the shop is open. Pull requests 13, 14 and 15 were merged on 3 December 2026, on Ankur's yes.
 - Part 1: one decision is open for Ankur. Should visits to the cart and checkout pages be counted? Today the shop's own rule keeps every outside script off those pages.
 - Part 1, print designs: Ankur confirmed the wording and that the GST number may be public. Still open: the T-shirt choices (part 7 of `Farm gate board, fence warning board and staff T-shirt.md`). Whether the farm is a place of business in the GST registration is a tax point, and the fence machine is a legal and safety point.
-- Part 1, GST number on the websites: pull request 16 of the shop waits for Ankur's yes to merge.
 - Part 7, point 1 is a conclusion from the DNS records. Nishit confirms it in `/admin`.
-- This file and the reports named in part 9 are on GitHub: repository `harileaf/harileaf-website`, branch `docs/seo-reports`, folder `reports/`. That copy is updated after each yes from Ankur. This version covers the work up to pull request 15 (merged) and commit `5b12bf0` of harileaf.org. Pull request 16 of the shop is open.
+- This file and the reports named in part 9 are on GitHub: repository `harileaf/harileaf-website`, branch `docs/seo-reports`, folder `reports/`. That copy is updated after each yes from Ankur. This version covers the work up to pull request 16 (merged) and commit `5b12bf0` of harileaf.org.
 - No attachment.
