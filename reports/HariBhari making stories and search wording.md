@@ -271,7 +271,7 @@ How it is written:
 
 - harileaf.org: live on 3 December 2026 (commit `a8a374f`). The place is one fact in `src/lib/facts.ts`. Checked after the publish in a clean browser: 12 pages, no problem.
 - Shop: pull request 11 (https://github.com/harileaf/haribhari/pull/11), merged and live on 3 December 2026 after his "yes for both". Checked after the publish in a clean browser: 19 pages open with their styles and no failed file, and the foot of each names Sankrola. The home tile, `/about/`, `/our-process/` and the groundnuts card show the new words.
-- Found in that check, and not caused by it: on a phone screen 320 px wide, `/oils-oilseeds/`, `/dals-pulses/` and `/produce/` scroll sideways by up to 29 px. The nutrition table of the product card is wider than the screen. The fix is pull request 12 (https://github.com/harileaf/haribhari/pull/12). It waits for Ankur's yes.
+- Found in that check, and not caused by it: on a phone screen 320 px wide, `/oils-oilseeds/`, `/dals-pulses/` and `/produce/` scroll sideways by up to 29 px. The nutrition table of the product card is wider than the screen. The fix is pull request 12 (https://github.com/harileaf/haribhari/pull/12), merged and live on 3 December 2026 after his yes. Cause: on a phone the card's one grid column grew to the width of the table. Now the column is as wide as the screen and the table scrolls inside the card. Checked after the publish in a clean browser: at 320 px none of the 19 pages is wider than the screen; the same at 360 px and 390 px on the six pages with a card.
 - The farm is still called "our partner's farm". A test on each site keeps that.
 - Left as they are, with "our partner's farm in Gujarat": the line under the main heading of the shop's home page, the line under "Shop the pantry", the comparison table and the default page description. The foot of the same page names the place.
 - Not written anywhere: the farm as an address of the company. The company's own addresses stay Pinjal and Mumbai.
@@ -293,7 +293,7 @@ How it is written:
 
 1. Done: pull requests 7, 8, 9 and 10 are merged and live (3 December 2026).
 2. Done: both sites show one email address on every page.
-3. Done: both sites name the place of the Gujarat farm (shop pull request 11, merged and live). Open: pull request 12, the fix for three shop pages that scroll sideways on a 320 px phone screen. It waits for Ankur's yes.
+3. Done: both sites name the place of the Gujarat farm (shop pull request 11, merged and live). Done: pull request 12, the fix for three shop pages that scrolled sideways on a 320 px phone screen, merged and live.
 4. Nishit checks whether order emails have failed, and verifies haribhari.com in Resend (`Email addresses and enquiry forms.md`, part 2).
 5. Nishit corrects the product page lines listed at the end of section 6. Raw groundnuts stay "Sold out" until Ankur gives the stock.
 6. Ankur answers the open points in section 7.

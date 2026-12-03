@@ -6,7 +6,7 @@ Status: READY TO SEND. Read part 7 first: it is about order emails.
 
 Checked on 3 December 2026 in a clean browser, after the last publish. All 18 pages of the shop menu and all 12 pages of harileaf.org open with their styles and with no failed file.
 
-**haribhari.com** (pull requests 6 to 11 are merged)
+**haribhari.com** (pull requests 6 to 12 are merged)
 
 - `/our-process/` tells how each food is made, step by step: rice, turmeric, groundnut oil, dals, mangoes, ghee, chilli and cumin.
 - `/shop/`, `/rice/`, `/spices/`, `/oils-oilseeds/`, `/dals-pulses/` and `/produce/` each show the product card of that group, with every word of the card as text.
@@ -15,10 +15,7 @@ Checked on 3 December 2026 in a clean browser, after the last publish. All 18 pa
 - Pages that come from the shop's page cache now tell the browser to ask again each time (pull request 8, part 6).
 - The Privacy page shows `harileafagritech@gmail.com` in place of `privacy@haribhari.com` (pull request 10). Every page of the shop now shows only that address.
 - The shop names the place of our partner's farm in Gujarat (pull request 11, fact 13): the foot of every page, the "Two farms" tile on the home page, `/about/`, `/our-process/`, the "Cumin and red chilli" card on `/spices/` and "The groundnuts" card on `/oils-oilseeds/`. Live on 3 December 2026.
-
-**Open pull request**
-
-- Pull request 12 (https://github.com/harileaf/haribhari/pull/12): on a phone screen 320 px wide, `/oils-oilseeds/`, `/dals-pulses/` and `/produce/` scroll sideways by up to 29 px. The nutrition table of the product card is wider than the screen. Screens of 360 px and wider do not have the fault. The fix makes the table scroll inside the card. It waits for Ankur's yes to merge.
+- On a phone screen 320 px wide, `/oils-oilseeds/`, `/dals-pulses/` and `/produce/` no longer scroll sideways. The nutrition table of the product card now scrolls inside the card (pull request 12).
 
 **harileaf.org**
 
@@ -131,7 +128,6 @@ A page can take days or weeks to show in Google. We cannot promise a rank.
 
 - Open placeholders: none.
 - Part 3, job 1: nothing to do until Ankur gives the stock of raw groundnuts.
-- Pull request 12 of the shop waits for Ankur's yes to merge.
 - Part 7, point 1 is a conclusion from the DNS records. Nishit confirms it in `/admin`.
-- This file and the reports named in part 9 are on GitHub: repository `harileaf/harileaf-website`, branch `docs/seo-reports`, folder `reports/`. That copy was updated on 3 December 2026, after pull request 10 was merged.
+- This file and the reports named in part 9 are on GitHub: repository `harileaf/harileaf-website`, branch `docs/seo-reports`, folder `reports/`. That copy was updated on 3 December 2026, after pull request 12 was merged.
 - No attachment.
