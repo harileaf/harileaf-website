@@ -1,0 +1,19 @@
+/* Shared by every drawing. One unit in a drawing is one millimetre.
+   Letter height: a Manrope capital is 0.72 x the font size; a Nirmala UI Devanagari letter
+   (base line to head line) is 0.728 x the font size. */
+@font-face { font-family: "Manrope"; src: url("{{FONT_URL}}") format("woff2"); font-weight: 200 800; }
+html, body { margin: 0; padding: 0; }
+body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.lat { font-family: "Manrope", sans-serif; }
+.dev { font-family: "Nirmala UI", sans-serif; }
+
+/* Brand colours. A drawing is printed on a dark ground or on a light ground. */
+.on-dark  { --ink: #FFFFFF; --mark: #8FC5A8; --sub: #D9EFE6; }
+.on-light { --ink: #196A5E; --mark: #8FC5A8; --sub: #22302A; }
+.ink  { fill: var(--ink); }
+.sub  { fill: var(--sub); }
+.mark { color: var(--mark); }
+
+/* The GSTIN label and its box show only in the "with GSTIN box" file. */
+.gst { display: none; }
+.gstin .gst { display: inline; }

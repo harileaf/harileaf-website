@@ -1,0 +1,8 @@
+<!-- The name in two scripts: the leaf mark, then HariBhari in Marathi and in English under it.
+     Both names have the same letter height (170 units). The Marathi name comes first.
+     Box: 1312 x 500 units. Colours come from the class of a parent: on-dark or on-light. -->
+<svg viewBox="0 0 1312 500" xmlns="http://www.w3.org/2000/svg">
+  <svg class="mark" x="0" y="66" width="238.2" height="414" viewBox="0 0 238.2 414"><use href="#leaf" width="238.2" height="414"/></svg>
+  <text class="dev ink" x="300" y="236" font-size="233.5" font-weight="700">हरीभरी</text>
+  <text class="lat ink" x="304" y="480" font-size="236.1" font-weight="800" letter-spacing="-6.3">HariBhari</text>
+</svg>

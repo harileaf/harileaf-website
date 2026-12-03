@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Instructions for the board maker and the T-shirt printer</title>
+<style>
+  {{include base.css}}
+  @page { size: 210mm 297mm; margin: 0; }
+  * { box-sizing: border-box; }
+  body { font-family: "Manrope", sans-serif; color: #22302A; font-size: 3.35mm; line-height: 1.42; }
+  .page { width: 210mm; height: 297mm; padding: 15mm 16mm 12mm; break-after: page; position: relative; overflow: hidden; }
+  .page:last-child { break-after: auto; }
+  .from { font-size: 2.9mm; font-weight: 600; color: #196A5E; margin: 0 0 1.5mm; }
+  h1 { font-size: 8.4mm; line-height: 1.1; font-weight: 800; letter-spacing: -0.15mm; margin: 0 0 1.5mm; }
+  .lead { font-size: 3.7mm; margin: 0 0 5mm; max-width: 165mm; color: #3C4943; }
+  figure { margin: 0 0 4mm; }
+  figure svg { display: block; }
+  .dim { font-family: "Manrope", sans-serif; font-weight: 700; fill: #22302A; }
+  .dimline { stroke: #22302A; stroke-width: 0.3; fill: none; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; vertical-align: top; padding: 1.55mm 0; border-top: 0.2mm solid #C9D1C8; }
+  th { width: 33mm; font-weight: 800; padding-right: 4mm; }
+  tr:last-child th, tr:last-child td { border-bottom: 0.2mm solid #C9D1C8; }
+  .two { display: flex; gap: 8mm; align-items: flex-start; }
+  .two figure { flex: none; }
+  .note { margin: 4mm 0 0; padding: 3mm 4mm; background: #EEF3EC; border-left: 1mm solid #196A5E; font-size: 3.2mm; }
+  .note b { font-weight: 800; }
+  .chip { display: inline-block; width: 3.2mm; height: 3.2mm; border-radius: 0.6mm; vertical-align: -0.5mm; margin-right: 1mm; border: 0.15mm solid #9AA69C; }
+  .foot { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; font-size: 2.7mm; color: #5B6860; display: flex; justify-content: space-between; }
+  .teal { --cloth: #196A5E; --line: #0E4A41; --rib: #155B50; --in: #0E463E; --st: #2F8475; }
+  .cloth  { fill: var(--cloth); stroke: var(--line); stroke-width: 2; stroke-linejoin: round; }
+  .rib    { fill: var(--rib); stroke: var(--line); stroke-width: 1.6; stroke-linejoin: round; }
+  .inside { fill: var(--in); }
+  .seam   { fill: none; stroke: var(--line); stroke-linecap: round; }
+  .stitch { fill: none; stroke: var(--st); stroke-width: 1.6; stroke-dasharray: 7 5; }
+</style>
+</head>
+<body>
+{{SHAPES}}
+
+<!-- ===================== sheet 1: the gate board ===================== -->
+<section class="page">
+  <p class="from">HariBhari farm, Harileaf Agri Tech LLP. Sheet 1 of 3, for the board maker.</p>
+  <h1>Farm gate board</h1>
+  <p class="lead">One board for the farm gate at Pinjal. It must be a permanent board, not a flex banner.</p>
+
+  <figure>
+    <svg class="gstin" viewBox="0 0 178 96" width="178mm" height="96mm" xmlns="http://www.w3.org/2000/svg">
+      <path class="dimline" d="M4,6 H164 M4,3.5 V8.5 M164,3.5 V8.5 M172,12 V92 M169.5,12 H174.5 M169.5,92 H174.5"/>
+      <text class="dim" x="84" y="4.2" font-size="3.1" text-anchor="middle">1830 mm (6 ft)</text>
+      <text class="dim" x="176.2" y="52" font-size="3.1" text-anchor="middle" transform="rotate(90 176.2 52)">915 mm (3 ft)</text>
+      <svg x="4" y="12" width="160" height="80">{{include art/gate-board.svg}}</svg>
+      <rect x="4" y="12" width="160" height="80" fill="none" stroke="#22302A" stroke-width="0.25"/>
+    </svg>
+  </figure>
+
+  <table>
+    <tr><th>Size</th><td>1830 mm wide, 915 mm high (6 ft by 3 ft). The print file is at full size. The shape is 2 to 1, so the same file also prints at 2440 by 1220 mm (8 ft by 4 ft) or 1220 by 610 mm (4 ft by 2 ft).</td></tr>
+    <tr><th>Board</th><td>3 mm aluminium composite panel (ACP) on a frame of 25 mm mild steel square tube, primed and painted. The frame must not cover any letter: keep 20 mm at each edge free.</td></tr>
+    <tr><th>Print</th><td>Outdoor vinyl print with matt UV lamination on the panel, or direct UV print on the panel. Print in one piece, with no joint through a letter.</td></tr>
+    <tr><th>Print file</th><td><b>HariBhari-gate-board-6x3ft-with-GSTIN-box.pdf</b> or <b>…-no-GSTIN.pdf</b>. Mr Ankur Parikh says which one. Every letter is an outline: no font is needed, and nothing may be retyped.</td></tr>
+    <tr><th>Colours</th><td>
+      <span class="chip" style="background:#196A5E"></span>green #196A5E &nbsp;
+      <span class="chip" style="background:#8FC5A8"></span>light green #8FC5A8 &nbsp;
+      <span class="chip" style="background:#9FB17D"></span>olive #9FB17D &nbsp;
+      <span class="chip" style="background:#F7F9F5"></span>off-white #F7F9F5 &nbsp;
+      <span class="chip" style="background:#22302A"></span>dark #22302A &nbsp;
+      <span class="chip" style="background:#FFFFFF"></span>white.
+      Please show a printed colour strip before the full print.</td></tr>
+    <tr><th>Letter heights</th><td>The two names: 170 mm each. The company line: 34 mm. Phone numbers: 33 mm. Address: 31 mm in Marathi, 26 mm in English. The line with the web addresses: 24 mm.</td></tr>
+    <tr><th>GSTIN box</th><td>Only in the file "with GSTIN box". The word GSTIN is printed. The 15 characters go inside the white box in a plain bold letter, 30 mm high, in the dark colour #22302A. Copy them from the GST registration certificate that Mr Parikh shows you, and let him check the proof.</td></tr>
+    <tr><th>Fixing</th><td>Beside the gate, facing the road, on two 50 mm steel posts set in concrete, or on the gate pillar. Lower edge of the board about 1.8 m above the road, so that it is seen over a parked vehicle. All bolts in stainless or galvanised steel.</td></tr>
+    <tr><th>Before printing</th><td>Send a proof at A3 size. Mr Parikh checks every word in Marathi and in English, and both phone numbers, and signs the proof.</td></tr>
+  </table>
+
+  <div class="foot"><span>Contact: +91 98209 66177, +91 92206 61678, harileafagritech@gmail.com</span><span>Drawing of 3 December 2026</span></div>
+</section>
+
+<!-- ===================== sheet 2: the fence warning board ===================== -->
+<section class="page">
+  <p class="from">HariBhari farm, Harileaf Agri Tech LLP. Sheet 2 of 3, for the board maker.</p>
+  <h1>Electric fence warning board</h1>
+  <p class="lead">Three boards of the same design. The warning is in Marathi first, then Hindi, then English, with two pictures for a child or a person who cannot read.</p>
+
+  <div class="two">
+    <figure>
+      <svg viewBox="0 0 76 104" width="76mm" height="104mm" xmlns="http://www.w3.org/2000/svg">
+        <path class="dimline" d="M4,6 H64 M4,3.5 V8.5 M64,3.5 V8.5 M70,12 V102 M67.5,12 H72.5 M67.5,102 H72.5"/>
+        <text class="dim" x="34" y="4.2" font-size="3.1" text-anchor="middle">610 mm (2 ft)</text>
+        <text class="dim" x="74.2" y="57" font-size="3.1" text-anchor="middle" transform="rotate(90 74.2 57)">915 mm (3 ft)</text>
+        <svg x="4" y="12" width="60" height="90">{{include art/fence-warning.svg}}</svg>
+      </svg>
+    </figure>
+    <table>
+      <tr><th>Number</th><td>3 boards.</td></tr>
+      <tr><th>Size</th><td>610 mm wide, 915 mm high (2 ft by 3 ft). The print file is at full size. Corners rounded, radius 25 mm.</td></tr>
+      <tr><th>Board</th><td>3 mm aluminium composite panel, or 1.2 mm aluminium sheet.</td></tr>
+      <tr><th>Print</th><td>Yellow ground, black letters. Reflective yellow vinyl (engineering grade) with the black and red printed on it, so that the board shows in the light of a torch at night. If that is not to be had: outdoor vinyl print with UV lamination.</td></tr>
+      <tr><th>Both sides</th><td>If the board can be seen from both sides of the fence, print both sides. The standard for electric fences asks for yellow on both sides.</td></tr>
+      <tr><th>Print file</th><td><b>electric-fence-warning-2x3ft.pdf</b>. Every letter is an outline. Nothing may be retyped.</td></tr>
+      <tr><th>Colours</th><td>
+        <span class="chip" style="background:#FFD100"></span>signal yellow #FFD100 (near RAL 1003)<br>
+        <span class="chip" style="background:#000000"></span>black &nbsp;
+        <span class="chip" style="background:#D0021B"></span>signal red #D0021B (near RAL 3001) &nbsp;
+        <span class="chip" style="background:#FFFFFF"></span>white</td></tr>
+      <tr><th>Letter heights</th><td>The words for "danger": 35 mm. The words for "electric fence": 40 mm. All other warning lines: 25 mm. The standard asks for at least 25 mm.</td></tr>
+    </table>
+  </div>
+
+  <table style="margin-top:2mm">
+    <tr><th>Where</th><td>One at the gate. Two at the places where people come nearest to the fence: a footpath, the road side, the river side. Mr Parikh marks the three places.</td></tr>
+    <tr><th>Height</th><td>The middle of the board 1.2 m to 1.5 m above the ground, so that a child sees the pictures.</td></tr>
+    <tr><th>Fixing</th><td>On its own post, on the outer side of the fence, or on a fence post. Never hang the board on a live wire, and let no metal part of it touch a wire. Four 8 mm holes in the black frame, one in each corner.</td></tr>
+    <tr><th>Before printing</th><td>Send a proof at A4 size. Mr Parikh has the Marathi and Hindi lines read by a person who reads each language, and signs the proof.</td></tr>
+  </table>
+
+  <p class="note"><b>For the farm, not for the board maker.</b> Three boards do not cover the whole fence. Where the fence runs along a public road or path, the standard asks for warning signs at short distances. On such a side, add the small yellow signs (at least 100 by 200 mm) that the supplier of the fence machine sells, fixed to the fence posts or clamped to the wire.</p>
+
+  <div class="foot"><span>Contact: +91 98209 66177, +91 92206 61678, harileafagritech@gmail.com</span><span>Drawing of 3 December 2026</span></div>
+</section>
+
+<!-- ===================== sheet 3: the staff T-shirt ===================== -->
+<section class="page">
+  <p class="from">HariBhari farm, Harileaf Agri Tech LLP. Sheet 3 of 3, for the T-shirt printer.</p>
+  <h1>Staff T-shirt</h1>
+  <p class="lead">Seven shirts for the farm staff. Three prints on each shirt: left chest, back, right sleeve.</p>
+
+  <figure>
+    <svg class="teal on-dark" viewBox="0 0 178 86" width="178mm" height="86mm" xmlns="http://www.w3.org/2000/svg">
+      <rect width="178" height="86" fill="#E6EAE4"/>
+      <svg x="3" y="3" width="85.6" height="80">{{include art/shirt-front.svg}}</svg>
+      <svg x="89.4" y="3" width="85.6" height="80">{{include art/shirt-back.svg}}</svg>
+    </svg>
+  </figure>
+
+  <table>
+    <tr><th>Shirt</th><td>Round neck, half sleeve, 100 % cotton, 180 GSM, bio-washed. Colour: bottle green or dark teal, the stock shade nearest to <span class="chip" style="background:#196A5E"></span>#196A5E. Please show the shirt colour before printing.</td></tr>
+    <tr><th>Number and sizes</th><td>7 shirts. Mr Parikh gives the size of each person.</td></tr>
+    <tr><th>Print colours</th><td><span class="chip" style="background:#FFFFFF"></span>white and <span class="chip" style="background:#8FC5A8"></span>light green #8FC5A8. Two flat colours, no shading.</td></tr>
+    <tr><th>Print method</th><td>For 7 shirts: DTF transfer (direct to film), pressed as the film maker states. For 25 shirts or more, screen print in two colours costs less for each shirt and lasts longer.</td></tr>
+    <tr><th>Print 1, front</th><td>Left chest (the wearer's left). The logo is 90 mm wide. Its middle is 200 mm below the top of the shoulder seam at the neck and 100 mm from the middle of the shirt. File: <b>print-1-front-left-chest-for-dark-shirt</b>.</td></tr>
+    <tr><th>Print 2, back</th><td>In the middle of the back, 300 mm wide. Its top edge is 100 mm below the collar seam. The letters of the two names are 39 mm high. File: <b>print-2-back-for-dark-shirt</b>.</td></tr>
+    <tr><th>Print 3, sleeve</th><td>Right sleeve (the wearer's right), on the outer side. The company logo is 60 mm wide, level with the sleeve hem, its middle 45 mm above the hem. One colour: light green. File: <b>print-3-right-sleeve-for-dark-shirt</b>.</td></tr>
+    <tr><th>Files</th><td>Each print comes as a PDF (every letter is an outline, no font is needed) and as a PNG at 300 dpi with a clear ground, at the real print size. Do not stretch a file: keep width and height in step.</td></tr>
+    <tr><th>If the shirt is light</th><td>For an off-white shirt, use the files that end in <b>for-light-shirt</b>: the name prints in green #196A5E in place of white.</td></tr>
+    <tr><th>Before printing</th><td>Print one shirt first and send a photo of the front and the back. Mr Parikh says yes before the other six are printed.</td></tr>
+    <tr><th>Washing</th><td>Give the staff this line: wash inside out in cold water, do not iron on the print.</td></tr>
+  </table>
+
+  <div class="foot"><span>Contact: +91 98209 66177, +91 92206 61678, harileafagritech@gmail.com</span><span>Drawing of 3 December 2026</span></div>
+</section>
+</body>
+</html>

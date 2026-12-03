@@ -1,0 +1,106 @@
+<!-- Electric fence warning board, 610 x 915 mm (2 ft x 3 ft). -->
+<!-- One unit is one millimetre. Yellow ground, black lettering, as the electric fence standard asks.
+     Letter height: Manrope capital = 0.72 x size, Nirmala UI Devanagari = 0.728 x size. -->
+<svg viewBox="0 0 610 915" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="bolt" d="M24,0 L-22,58 L-2,58 L-20,112 L34,42 L12,42 L30,0 Z"/>
+    <clipPath id="disc"><circle cx="165" cy="263" r="97"/></clipPath>
+    <clipPath id="inside"><rect x="24" y="116" width="562" height="736"/></clipPath>
+  </defs>
+
+  <!-- yellow board, black frame, black top and bottom bands -->
+  <rect width="610" height="915" fill="#FFD100"/>
+  <rect x="14" y="14" width="582" height="887" rx="26" fill="#000000"/>
+  <rect x="24" y="116" width="562" height="736" fill="#FFD100"/>
+
+  <!-- the signal word, Marathi first, then Hindi, then English: letters 35 mm high -->
+  <g fill="#FFD100">
+    <text class="dev" font-weight="700" x="52" y="86" font-size="48.1">धोका</text>
+    <text class="dev" font-weight="700" x="196" y="86" font-size="48.1">खतरा</text>
+    <text class="lat" x="558" y="86" font-size="48.6" font-weight="800" text-anchor="end" letter-spacing="1">DANGER</text>
+  </g>
+
+  <g clip-path="url(#inside)"><g transform="translate(42.7,4.16) scale(0.86)">
+  <!-- picture 1: do not touch the wire -->
+  <circle cx="165" cy="263" r="108" fill="#FFFFFF"/>
+  <g clip-path="url(#disc)">
+    <line x1="40" y1="213" x2="290" y2="213" stroke="#000" stroke-width="7"/>
+    <g stroke="#000" stroke-linecap="round" fill="none">
+      <line x1="138" y1="275" x2="138" y2="232" stroke-width="16"/>
+      <line x1="156" y1="275" x2="156" y2="223" stroke-width="16"/>
+      <line x1="174" y1="275" x2="174" y2="226" stroke-width="16"/>
+      <line x1="192" y1="275" x2="192" y2="238" stroke-width="16"/>
+      <line x1="134" y1="322" x2="108" y2="286" stroke-width="18"/>
+    </g>
+    <rect x="130" y="266" width="70" height="70" rx="18" fill="#000"/>
+    <rect x="141" y="322" width="48" height="60" fill="#000"/>
+  </g>
+  <circle cx="165" cy="263" r="108" fill="none" stroke="#D0021B" stroke-width="22"/>
+  <line x1="88.6" y1="186.6" x2="241.4" y2="339.4" stroke="#D0021B" stroke-width="22"/>
+
+  <!-- picture 2: a person touches the wire and gets a shock -->
+  <g>
+    <rect x="322" y="168" width="18" height="212" rx="3" fill="#000"/>
+    <g stroke="#000" stroke-width="5">
+      <line x1="322" y1="200" x2="660" y2="200"/>
+      <line x1="322" y1="246" x2="660" y2="246"/>
+      <line x1="322" y1="292" x2="660" y2="292"/>
+      <line x1="322" y1="338" x2="660" y2="338"/>
+    </g>
+    <rect x="300" y="376" width="360" height="7" fill="#000"/>
+    <!-- the spark where the hand meets the wire -->
+    <polygon fill="#FFFFFF" stroke="#000" stroke-width="4" stroke-linejoin="round"
+      points="408,196 421,218 444,206 440,232 466,238 446,254 462,276 436,274 432,300 412,282 394,302 388,276 362,280 376,258 354,244 380,236 374,210 398,220"/>
+    <use href="#bolt" x="0" y="0" transform="translate(404,214) scale(0.62)" fill="#D0021B"/>
+    <!-- the person -->
+    <g stroke="#000" stroke-linecap="round" fill="none">
+      <line x1="508" y1="262" x2="508" y2="318" stroke-width="34"/>
+      <line x1="500" y1="258" x2="446" y2="250" stroke-width="15"/>
+      <line x1="518" y1="258" x2="556" y2="226" stroke-width="15"/>
+      <line x1="501" y1="322" x2="482" y2="368" stroke-width="17"/>
+      <line x1="515" y1="322" x2="538" y2="366" stroke-width="17"/>
+    </g>
+    <circle cx="508" cy="212" r="25" fill="#000"/>
+    <!-- shock lines around the person -->
+    <g stroke="#D0021B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <polyline points="470,176 480,188 468,194 478,206"/>
+      <polyline points="508,160 502,170 514,172 508,182"/>
+      <polyline points="546,176 536,186 548,192 538,204"/>
+      <polyline points="566,256 576,264 564,272 574,282"/>
+      <polyline points="556,318 568,324 558,334 570,342"/>
+    </g>
+  </g>
+  </g></g>
+
+  <!-- Marathi -->
+  <g fill="#000" text-anchor="middle">
+    <text class="dev" font-weight="700" x="305" y="411" font-size="54.9">विजेचे कुंपण</text>
+    <text class="dev" font-weight="700" font-size="34.4">
+      <tspan x="305" y="458">तारेला हात लावू नका.</tspan>
+      <tspan x="305" y="497">विजेचा झटका बसेल.</tspan>
+    </text>
+  </g>
+  <rect x="60" y="514" width="490" height="3" fill="#000"/>
+
+  <!-- Hindi -->
+  <g fill="#000" text-anchor="middle">
+    <text class="dev" font-weight="700" x="305" y="581" font-size="54.9">बिजली की बाड़</text>
+    <text class="dev" font-weight="700" font-size="34.4">
+      <tspan x="305" y="625">तार को हाथ न लगाएँ।</tspan>
+      <tspan x="305" y="664">करंट लगेगा।</tspan>
+    </text>
+  </g>
+  <rect x="60" y="686" width="490" height="3" fill="#000"/>
+
+  <!-- English -->
+  <g fill="#000" text-anchor="middle">
+    <text class="lat" x="305" y="746" font-size="55.6" font-weight="800" letter-spacing="-0.8">Electric fence</text>
+    <text class="lat" font-size="34.8" font-weight="700">
+      <tspan x="305" y="789">Do not touch the wire.</tspan>
+      <tspan x="305" y="827">You will get a shock.</tspan>
+    </text>
+  </g>
+
+  <!-- whose fence it is, and whom to call -->
+  <text class="lat" x="305" y="885" font-size="22" font-weight="700" fill="#FFD100" text-anchor="middle">HariBhari farm, Pinjal<tspan dx="26">Phone +91 98209 66177</tspan></text>
+</svg>

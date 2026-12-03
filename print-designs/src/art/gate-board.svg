@@ -1,0 +1,42 @@
+<!-- HariBhari farm gate board, 1830 x 915 mm (6 ft x 3 ft). One unit is one millimetre. -->
+<svg viewBox="0 0 1830 915" xmlns="http://www.w3.org/2000/svg">
+  <!-- the green field, the olive line, the light band -->
+  <rect x="0" y="0" width="1830" height="676" fill="#196A5E"/>
+  <rect x="0" y="676" width="1830" height="12" fill="#9FB17D"/>
+  <rect x="0" y="688" width="1830" height="227" fill="#F7F9F5"/>
+
+  <!-- the name: Marathi first, English under it, both 170 mm high -->
+  <g class="on-dark">
+    <svg x="252" y="70" width="1312" height="500">{{include art/lockup.svg}}</svg>
+    <!-- the company, in both scripts, letters 34 mm high -->
+    <text class="sub" x="560" y="630" font-size="47">
+      <tspan class="dev" font-weight="700" font-size="46.7">हरीलीफ ॲग्री टेक एलएलपी</tspan>
+      <tspan class="lat" font-weight="700" dx="38">Harileaf Agri Tech LLP</tspan>
+    </text>
+  </g>
+
+  <!-- the band: address in Marathi, address in English, phone numbers -->
+  <g fill="#22302A">
+    <text class="dev" font-size="42.6" font-weight="700">
+      <tspan x="110" y="754">मु. पिंजाळ, ता. वाडा,</tspan>
+      <tspan x="110" y="812">जि. पालघर, महाराष्ट्र ४२१३०३</tspan>
+    </text>
+    <text class="lat" font-size="36.5" font-weight="600">
+      <tspan x="672" y="754">Pinjal village, Wada taluka,</tspan>
+      <tspan x="672" y="812">Palghar district, Maharashtra 421303</tspan>
+    </text>
+  </g>
+  <g class="lat" text-anchor="end">
+    <text font-size="46" font-weight="800" fill="#196A5E">
+      <tspan x="1720" y="754">+91 98209 66177</tspan>
+      <tspan x="1720" y="812">+91 92206 61678</tspan>
+    </text>
+    <text x="1720" y="876" font-size="33.3" font-weight="600" fill="#22302A">haribhari.com<tspan dx="34">harileaf.org</tspan><tspan dx="34">harileafagritech@gmail.com</tspan></text>
+  </g>
+
+  <!-- GSTIN: the label is printed; the board maker sets the 15 characters inside the box -->
+  <g class="gst">
+    <text class="lat" x="110" y="876" font-size="38.9" font-weight="800" fill="#22302A">GSTIN</text>
+    <rect x="262" y="836" width="470" height="54" rx="6" fill="#FFFFFF" stroke="#9FB17D" stroke-width="2.5"/>
+  </g>
+</svg>

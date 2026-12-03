@@ -1,0 +1,5 @@
+<!-- Staff T-shirt, right sleeve: the HariLeaf company logo, 60 mm wide. Sheet 70 x 22 mm.
+     One colour: the colour of the leaf mark. -->
+<svg viewBox="0 0 70 22" xmlns="http://www.w3.org/2000/svg">
+  <svg class="mark" x="5" y="5.1" width="60" height="11.8" viewBox="0 0 60 11.8"><use href="#harileaf" width="60" height="11.8"/></svg>
+</svg>

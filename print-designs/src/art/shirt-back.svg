@@ -1,0 +1,10 @@
+<!-- The same T-shirt laid flat, back, size L, drawn in millimetres. -->
+<svg viewBox="0 0 920 860" xmlns="http://www.w3.org/2000/svg">
+  <path class="cloth" d="M360,60 L222,104 Q138,162 64,238 L170,362 L190,292 C186,460 188,640 194,806 Q460,822 726,806 C732,640 734,460 730,292 L750,362 L856,238 Q782,162 698,104 L560,60 C524,96 396,96 360,60 Z"/>
+  <path class="rib" d="M360,60 C396,96 524,96 560,60 L542,62 C516,82 404,82 378,62 Z"/>
+  <path class="seam" d="M222,104 C206,170 196,236 190,292 M698,104 C714,170 724,236 730,292" stroke-width="1.6"/>
+  <path class="stitch" d="M74,229 L177,350 M846,229 L743,350 M196,791 Q460,807 724,791"/>
+
+  <!-- print 2: back, 300 mm wide, in the middle, its top edge 100 mm below the collar seam -->
+  <svg x="305" y="177" width="310" height="155">{{include art/tshirt-back.svg}}</svg>
+</svg>

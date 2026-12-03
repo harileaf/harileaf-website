@@ -1,0 +1,7 @@
+<!-- Staff T-shirt, back: the name in two scripts, 300 mm wide, then the company and the shop address.
+     Sheet 310 x 155 mm. The letters of the two names are 39 mm high. -->
+<svg viewBox="0 0 310 155" xmlns="http://www.w3.org/2000/svg">
+  <svg x="5" y="5" width="300" height="114.33">{{include art/lockup.svg}}</svg>
+  <text class="lat sub" x="74.8" y="143" font-size="11.2" font-weight="700">Harileaf Agri Tech LLP</text>
+  <text class="lat sub" x="304" y="143" font-size="11.2" font-weight="600" text-anchor="end">haribhari.com</text>
+</svg>

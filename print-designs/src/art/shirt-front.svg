@@ -1,0 +1,18 @@
+<!-- A round-neck T-shirt laid flat, front, size L, drawn in millimetres (chest 540 mm across).
+     The prints sit at their real size and place. Colours come from the class of a parent. -->
+<svg viewBox="0 0 920 860" xmlns="http://www.w3.org/2000/svg">
+  <path class="cloth" d="M360,60 L222,104 Q138,162 64,238 L170,362 L190,292 C186,460 188,640 194,806 Q460,822 726,806 C732,640 734,460 730,292 L750,362 L856,238 Q782,162 698,104 L560,60 C548,172 372,172 360,60 Z"/>
+  <!-- the inside of the back, seen through the neck -->
+  <path class="inside" d="M378,62 C388,150 532,150 542,62 C520,84 400,84 378,62 Z"/>
+  <path class="seam" d="M381,67 C403,89 517,89 539,67" stroke-width="11"/>
+  <!-- the neck rib -->
+  <path class="rib" d="M360,60 C372,172 548,172 560,60 L542,62 C532,150 388,150 378,62 Z"/>
+  <!-- seams and stitch lines -->
+  <path class="seam" d="M222,104 C206,170 196,236 190,292 M698,104 C714,170 724,236 730,292" stroke-width="1.6"/>
+  <path class="stitch" d="M74,229 L177,350 M846,229 L743,350 M196,791 Q460,807 724,791"/>
+
+  <!-- print 1: left chest (the wearer's left), 90 mm wide, its middle 200 mm below the top of the shoulder and 100 mm from the middle of the shirt -->
+  <svg x="510" y="242" width="100" height="40">{{include art/tshirt-front.svg}}</svg>
+  <!-- print 3: right sleeve, 60 mm wide, level with the sleeve hem and 45 mm above it -->
+  <g transform="translate(146.6,266) rotate(49.5) translate(-35,-11)"><svg width="70" height="22">{{include art/tshirt-sleeve.svg}}</svg></g>
+</svg>

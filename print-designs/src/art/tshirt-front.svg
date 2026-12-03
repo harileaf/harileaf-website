@@ -1,0 +1,4 @@
+<!-- Staff T-shirt, front, left chest: the HariBhari logo, 90 mm wide. Sheet 100 x 40 mm. -->
+<svg viewBox="0 0 100 40" xmlns="http://www.w3.org/2000/svg">
+  <svg x="2.67" y="5.76" width="93.03" height="28.49">{{include art/logo-haribhari.svg}}</svg>
+</svg>
