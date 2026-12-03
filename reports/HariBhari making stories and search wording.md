@@ -331,6 +331,7 @@ Where it is:
 - Shop: pull request 13 (https://github.com/harileaf/haribhari/pull/13). Merged on 3 December 2026, on Ankur's yes (merge commit `9f15ff8`). Live. Checks on this computer: 361 unit tests, the type check, the build and a new end-to-end test for `/our-process/` all pass.
 - Tests keep the facts on both sites: both farms for turmeric (and dals on the shop), where the ghee is made, no "our cows" for the partner's farm, the chilli named a hybrid, the cumin varieties.
 - Nishit: the turmeric lines of the product pages change again (update for Nishit, part 3, job 3). The steps for the chilli, cumin and ghee product pages are in section 6.
+- 3 December 2026, evening: Ankur confirmed that the paddy is dried in the sun before threshing and again after it. harileaf.org `/how-we-farm/` (commit `864f417`) and the shop's `/our-process/` (pull request 15, merged) say so. On the shop's `/rice/` the step "Sun-dried" is text in the database (update for Nishit, part 3, job 8).
 
 ### Still open
 

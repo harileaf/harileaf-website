@@ -6,12 +6,11 @@ Status: READY TO SEND. Read part 7 first: it is about order emails.
 
 Checked on 3 December 2026 in a clean browser, after the last publish. All 18 pages of the shop menu and all 12 pages of harileaf.org open with their styles and with no failed file.
 
-The last check was on the evening of 3 December 2026, after pull request 14 of the shop and commit `f860ea3` of harileaf.org: 18 shop pages and 12 harileaf.org pages, each at 1366, 390 and 320 px. Two small things were seen on the shop. Neither is new, and neither breaks a page:
+The last check was on the evening of 3 December 2026, after pull request 15 of the shop and commit `864f417` of harileaf.org: 18 shop pages and 12 harileaf.org pages, each at 1366, 390 and 320 px. No page has a problem.
 
-1. `/cart` blocks Cloudflare's visitor-count script by its own security rule. The page works. Visits to the cart are not counted in Cloudflare Web Analytics.
-2. `/refund-policy/` is 1 px too wide on a phone screen 320 px wide.
+One thing to know. It is a rule, not a fault. The cart, checkout, order and review pages allow no outside script. The rule is written on purpose in `src/lib/store/csp.ts`, and `src/lib/analytics.ts` leaves Google Analytics off these pages for the same reason. So Cloudflare's visitor-count script is blocked there, and visits to these pages are not counted. The rule was not changed. Ankur decides whether cart and checkout visits should be counted.
 
-**haribhari.com** (pull requests 6 to 14 are merged)
+**haribhari.com** (pull requests 6 to 15 are merged)
 
 - `/our-process/` tells how each food is made, step by step: rice, turmeric, groundnut oil, dals, mangoes, ghee, chilli and cumin.
 - `/shop/`, `/rice/`, `/spices/`, `/oils-oilseeds/`, `/dals-pulses/` and `/produce/` each show the product card of that group, with every word of the card as text.
@@ -31,6 +30,9 @@ The last check was on the evening of 3 December 2026, after pull request 14 of t
 - Pull request 14 (https://github.com/harileaf/haribhari/pull/14), merge commit `8352aec`, live. `/rice/` shows six of our own farm photos: one beside "Grown in Wada, Palghar", and one on each of the five steps of "Monsoon to milling" (transplanting, the ripe field, cutting by hand, drying, paddy in the hand). The five steps are five photo cards in place of a plain list. No text changed.
   - The photos come from the code. If you upload a photo for the rice story or for one of its steps in the admin pages, your photo replaces the photo from the code.
   - A step gets its photo by words in its title. If you rename a step, check `/rice/` afterwards: a title the code does not know shows no photo.
+- Pull request 15 (https://github.com/harileaf/haribhari/pull/15), merge commit `5d0de5e`, live.
+  - `/refund-policy/` on a phone screen under 360 px wide: the title is 36 px in place of 48 px. Before, the word "Cancellation" was wider than the text column and ran into the page margin. `/shipping-policy/` and `/grievance/` use the same code. A new end-to-end test checks the title of all five policy pages.
+  - `/our-process/`, rice: the step "Threshed and winnowed" now ends "then dried in the sun again" (fact 21).
 
 **harileaf.org**
 
@@ -47,6 +49,7 @@ The last check was on the evening of 3 December 2026, after pull request 14 of t
 - Every photo keeps its space before it loads, so a page no longer moves when a photo arrives. Five older photos had this fault (commit `4e0e989`).
 - `/how-we-farm/`, rice season, photo 7: two workers cutting ripe paddy by hand. It takes the place of the reaper photo. `/our-farm/`: the river photo is captioned "The Pinjal river, with cattle grazing on its bank." (commit `e4ab4b1`, facts 18 and 19).
 - On a desktop the three photos beside a wide photo load a sharper file (commit `f860ea3`).
+- `/how-we-farm/`, the rice card: "It dries in the sun, then is threshed and winnowed by hand. The grain is then dried in the sun again." (commit `864f417`, fact 21).
 
 ## 2. Facts Ankur confirmed on 3 December
 
@@ -71,6 +74,8 @@ Use these when you write product text.
 17. A pack of turmeric or dal names both farms: our farm at Pinjal, Wada, and our partner's farm at Sankrola. A lot cannot be traced to one of the two farms. The product page names both farms too.
 18. The river in the photo on `/our-farm/` is the Pinjal river.
 19. The photo of two workers cutting paddy by hand may be used, with the name printed on one T-shirt. The worker in the drying photo has agreed to be shown. Within two weeks the 7 staff of the farm get T-shirts printed with our brand name.
+20. The nursery photo on `/how-we-farm/` shows the seedlings before they are rolled into mats. Its caption stays.
+21. The paddy is dried in the sun before threshing and again after it.
 
 ## 3. Your jobs in the admin pages
 
@@ -96,6 +101,7 @@ Use these when you write product text.
    - Red chilli powder: Reva is a hybrid. Do not call it desi, native or heritage. Ask Ankur whether the pack on sale has the seeds kept in or partly removed, and write only that.
    - Cumin powder: it is ground raw. Do not write "roasted".
 7. **The place of the Gujarat farm.** In jobs 2, 3 and 4, the first time a page names that farm, write "our partner's farm at Sankrola, Junagadh district, Gujarat" in place of "our partner's farm in Gujarat". After that, "our partner's farm in Gujarat" is enough on the same page. Keep the words "our partner's farm" each time. Do not write Rajkot or Vadiya: the census lists Sankrola under Bhesan taluka of Junagadh district.
+8. **`/rice/`, the step "Sun-dried".** Its text is in the database. Today it reads "The paddy dries in the sun before threshing, so it mills cleanly and stores well." Add the second drying (fact 21): "The paddy dries in the sun before threshing, and the grain is dried in the sun again after it, so it mills cleanly and stores well."
 
 After you save a change in the admin pages, the page on the site shows it within a minute or two.
 
@@ -157,11 +163,14 @@ A page can take days or weeks to show in Google. We cannot promise a rank.
 
 `reports/Email addresses and enquiry forms.md`: the order emails, the settings fields, the forms and the old addresses.
 
+`reports/Farm photos used on both websites.md`: every farm photo, its page and its source file. `reports/photo-tools/`: the two scripts that crop, correct and export the photos.
+
 ## Check before sending
 
 - Open placeholders: none.
 - Part 3, job 1: nothing to do until Ankur gives the stock of raw groundnuts.
-- Part 1: no pull request of the shop is open. Pull requests 13 and 14 were merged on 3 December 2026, on Ankur's yes.
+- Part 1: no pull request of the shop is open. Pull requests 13, 14 and 15 were merged on 3 December 2026, on Ankur's yes.
+- Part 1: one decision is open for Ankur. Should visits to the cart and checkout pages be counted? Today the shop's own rule keeps every outside script off those pages.
 - Part 7, point 1 is a conclusion from the DNS records. Nishit confirms it in `/admin`.
-- This file and the reports named in part 9 are on GitHub: repository `harileaf/harileaf-website`, branch `docs/seo-reports`, folder `reports/`. That copy is updated after each yes from Ankur. This version covers the work up to pull request 14 (merged) and commit `f860ea3` of harileaf.org.
+- This file and the reports named in part 9 are on GitHub: repository `harileaf/harileaf-website`, branch `docs/seo-reports`, folder `reports/`. That copy is updated after each yes from Ankur. This version covers the work up to pull request 15 (merged) and commit `864f417` of harileaf.org.
 - No attachment.

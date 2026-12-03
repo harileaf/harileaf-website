@@ -29,6 +29,8 @@ Ankur added 56 photos in `Pinjal, Vada\Social Media\Images\other images` and ask
 4. **Size and format.** AVIF, with WebP for older browsers, in two to four widths from 480 px to 1600 px. One AVIF file is 19 KB to 224 KB.
 5. **Location data.** The source files had none. The published files have none.
 
+The two scripts that did this work are in `reports/photo-tools/`: `polish.py` (crop, light and colour) and `export_web.py` (the web sizes in AVIF and WebP). They need Python with Pillow, numpy and scipy.
+
 ### Table 3: harileaf.org (live, commits `5199a49`, `4e0e989`, `e4ab4b1` and `f860ea3`)
 
 | # | Page | Place on the page | The photo shows | Source (time in the file name) | Published file name |
@@ -88,11 +90,10 @@ Checked on the live page on 3 December 2026 at 1366, 1024, 768, 390 and 320 px: 
 2. **The worker in the drying photo** has agreed to be shown.
 3. **The photo of cutting by hand** may be used, with the name printed on one T-shirt. It is now photo 7 of the rice season on harileaf.org and step 3 on the shop's rice page.
 4. Within two weeks the 7 staff of the farm get T-shirts printed with our brand name. Photos taken after that can take the place of this one.
+5. **The nursery photo** shows the seedlings before they are rolled into mats. The caption stays as it is.
+6. **Drying.** The paddy is dried in the sun before threshing and again after it. The rice card on harileaf.org `/how-we-farm/` (commit `864f417`) and the rice story on the shop's `/our-process/` (pull request 15) now say so.
 
-### Still to confirm
-
-1. **The nursery photo.** The caption says "Nursery: the rice seedlings grow close together, as a green carpet." Are these the seedlings in their nursery, before they are rolled into mats?
-2. **The drying photo.** It shows threshed paddy drying on a sheet. The sites also say the paddy dries in the sun before threshing. Is the paddy dried both times?
+Nothing about these photos is open now.
 
 ---
 
