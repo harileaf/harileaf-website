@@ -29,8 +29,8 @@ Checked on the live shop on 3 December 2026. "Old line still there" means the pa
 | No. | Where on the site | What to change | State on 4 December |
 |---|---|---|---|
 | 1 | `/groundnut-oil/`, `/groundnuts/`, `/oils-oilseeds/`, `/oils-oilseeds/cold-pressed-groundnut-oil`, `/oils-oilseeds/raw-groundnuts` | The pages say the groundnuts are grown in Wada. They are grown on our partner's farm in Gujarat | **Done on 4 December.** B2: the story part of the two products and the category text (16 fields). B3: the two landing pages (11 fields). B7: the summary, description, search description and the row "Grown at" of the two products (9 fields). All are live. No line on these five pages names Wada or our own farm any more. Left: the line "Grown by HariLeaf Farms" over the title of `/oils-oilseeds/`, which is in the shop's code and waits for Ankur's decision |
-| 2 | `/turmeric/` and the two turmeric products | "Turmeric from our farm" becomes "Turmeric from our farm in Wada and our partner's farm in Gujarat". The products name both farms | Old lines still there. Prompt B4 (12 fields, with job 3) |
-| 3 | `/spices/` | "Boiled and sun-cured on our farm" (twice) becomes "Boiled and sun-cured on the farm". "Red chilli from our farm is coming soon." becomes "Red chilli from our partner's farm in Gujarat is coming soon." | Old lines still there. Prompt B4. The two "sun-cured" lines are stored on the turmeric products |
+| 2 | `/turmeric/` and the two turmeric products | "Turmeric from our farm" becomes "Turmeric from our farm in Wada and our partner's farm in Gujarat". The products name both farms | **Done on 4 December.** B4: the two turmeric products name both farms (6 fields), and `/turmeric/` shows "Turmeric from our farm in Wada and our partner's farm in Gujarat" (2 fields). All are live. Ankur published the page at 3:12 am |
+| 3 | `/spices/` | "Boiled and sun-cured on our farm" (twice) becomes "Boiled and sun-cured on the farm". "Red chilli from our farm is coming soon." becomes "Red chilli from our partner's farm in Gujarat is coming soon." | **Done on 4 December.** B4: all three lines are live, and the title Google shows is now "Stone-Ground Turmeric and Spices \| HariBhari". The small line over the title is longer and takes two lines on a 320 px phone |
 | 4 | `/dals-pulses/` and the four dal products | "…from our farm in Wada, Palghar…" becomes "…from our farm in Wada (Palghar) and our partner's farm in Gujarat…" | **Done on 4 December.** B5: the category text and the story part of the four dals (31 fields). B6: the summary, description, search description and the row "Grown at" of the four dals, and one corrected heading (17 fields). All are live. Left: the line "Grown by HariLeaf Farms" over the title of `/dals-pulses/`, which is in the shop's code and waits for Ankur's decision |
 | 5 | `/rice/`, step "Sun-dried" | Add the second drying: "The paddy dries in the sun before threshing, and the grain is dried in the sun again after it, so it mills cleanly and stores well." | **Done on 4 December.** Ankur ran prompt B1. The new line is on `/rice/` and on the three rice product pages; the other 14 pages that were compared are unchanged |
 
@@ -66,7 +66,7 @@ The exact old and new line of every field is in `Chrome agent prompts B1 to B6 -
 | No. | Where | Point | State |
 |---|---|---|---|
 | 23 | Every product page, the small line over "About …" | "From our farm" becomes "From the farm". The line is in the code, so it is the same for every product, and it was wrong for groundnut oil and raw groundnuts | **Done and live.** Pull request 17 of the shop was merged on 4 December 2026 after Ankur's "Yes to merge". All 11 product pages show "From the farm" |
-| 24 | Every product page, the panel "Product information", on a phone | When a shopper opens the panel on a screen of 360 px or less, it is wider than the screen and the page scrolls sideways. The cause is the column rule of the panel, which is as old as the shop; today's saves did not cause it. The measurements are in `Chrome agent prompts B1 to B6 - new lines for the admin pages.md`, part 8 | Pull request 18 of the shop is open (4 December 2026). It waits for Ankur's yes to merge. After the merge, on a phone each label in the panel stands over its value; from 640 px up nothing changes |
+| 24 | Every product page, the panel "Product information", on a phone | When a shopper opens the panel on a screen of 360 px or less, it is wider than the screen and the page scrolls sideways. The cause is the column rule of the panel, which is as old as the shop; today's saves did not cause it. The measurements are in `Chrome agent prompts B1 to B6 - new lines for the admin pages.md`, part 8 | **Done and live.** Pull request 18 of the shop was merged on 4 December 2026 after Ankur's "yes to merge". On a phone each label in the panel now stands over its value; from 640 px up nothing changed. Checked on the live shop at 320, 360 and 390 px |
 
 ### Waits for a fact or a date
 
@@ -128,14 +128,14 @@ End with a list of anything you could not open or could not find.
 2. The exact new line was written for each old line: 98 fields in 23 admin pages, in six prompts, B1 to B6. Each prompt shows the old and the new line of a page and waits for Ankur's yes before the save. They are in `Chrome agent prompts B1 to B6 - new lines for the admin pages.md`.
 3. Ankur ran B1, B2, B3, B5 and B6 on 4 December 2026. Each is checked on the live shop (jobs 1, 4 and 5). From B3 on, the prompts save without a yes on each page, as Ankur asked. One correction was added to B6: the origin heading of tur dal. That makes 99 fields.
 4. B6 skipped the two groundnut products, because their best-before field was empty. A seventh prompt, B7, was added for them. Ankur ran it on 4 December 2026 and gave the two numbers of days. It is checked on the live shop (jobs 1 and 21).
-5. B4 (turmeric and spices, jobs 2 and 3) is not on the live shop yet. Ankur pressed "Publish" on the two pages, and the live pages were read again after that: all four pages still show the old lines. "Publish" only puts a saved draft on the site, so the agent must run prompt B4 first.
-6. Next: B4 only. 87 of the 99 fields are live. The other 12 are the fields of B4.
+5. B4 (turmeric and spices, jobs 2 and 3) ran later on 4 December 2026. All 12 fields are live. The page `/turmeric/` came last: its draft was saved, and it went live when Ankur published it at 3:12 am.
+6. All seven prompts are done: 99 of 99 fields. No old line is left on the 18 live pages that were compared.
 7. The points of part 3 that need a decision stay with Ankur.
 
 ## Check before sending
 
 - Open placeholders: none.
-- Waiting for Ankur: his decision on points 6, 7 and 8; his run of prompt B4; his yes to merge pull request 18 of the shop (point 24).
+- Waiting for Ankur: his decision on points 6, 7 and 8, and on the line "Grown by HariLeaf Farms" (jobs 1 and 4).
 - Assumptions: "database" is read as the shop's database on Cloudflare. The admin pages are the place to change text.
 - Facts to verify: whether order emails go out (points 9 and 17).
 - Not checked: the admin pages themselves. They need a login, and Chrome is not connected to this session. Points 9 to 11 come from the report of Prompt A. The state of jobs 1 to 5 was read from the public pages on 4 December.

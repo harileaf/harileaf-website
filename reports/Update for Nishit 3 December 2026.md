@@ -126,12 +126,12 @@ A shorter list of all admin jobs, with the state of each and a read-only prompt 
 - Prompt B1 (the second drying on the rice pages, job 5) is done and checked on the live shop.
 - Prompts B2 and B3 (groundnut oil and raw groundnuts: the story part of the two products, the category text and the two landing pages) are done and checked on the live shop. These pages now name our partner's farm in Gujarat.
 - Prompt B5 (dals: the category text and the story part of the four products) is done and checked on the live shop. These pages now name both farms.
-- Prompt B4 (turmeric and spices) is not on the live shop yet. The four pages still show the old lines.
+- Prompt B4 (turmeric and spices) is done and checked on the live shop. The two turmeric products, `/turmeric/` and `/spices/` now name both farms.
 - Prompt B6 (the product form of the four dals, and one corrected heading on the tur dal page) is done and checked on the live shop. The dal pages now name both farms in every line.
 - B6 skipped groundnut oil and raw groundnuts, because their best-before field was empty. A short prompt, B7, was added for them. Ankur ran it and gave the two numbers: 365 days for groundnut oil and 180 days for raw groundnuts. It is done and checked on the live shop. The packs must carry the same numbers.
-- So only prompt B4 is left. 87 of the 99 fields are live.
+- So all seven prompts are done: 99 of 99 fields are live, and no old line is left on the 18 pages that were compared.
 - The field "Scheme" of the two groundnut products and the four dals is "None" until the certificate is issued. Ankur decided this. The agent found "None" already on all six products, so nothing had to change.
-- Found on 4 December 2026 and still open: on a small phone, the panel "Product information" on a product page is wider than the screen when a shopper opens it. It is in the shop's code. Pull request 18 of the shop is open and waits for Ankur's yes to merge.
+- Found and fixed on 4 December 2026: on a small phone, the panel "Product information" on a product page was wider than the screen when a shopper opened it. Pull request 18 of the shop is merged and live. On a phone each label in the panel now stands over its value.
 - One line came from the shop's code: "From our farm" over "About …" on every product page. It now reads "From the farm". Pull request 17 of the shop was merged on 4 December 2026 and is live.
 - Two facts from Ankur, 4 December 2026: the turmeric from our partner's farm in Gujarat is also grown without synthetic fertilisers or pesticides. Orders are packed in Gujarat, at Pinjal or in Mumbai, by work load.
 
