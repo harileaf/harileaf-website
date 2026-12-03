@@ -2,7 +2,7 @@
 
 Written on 3 December 2026 for Ankur and Nishit.
 
-Status: the three designs are made and are on GitHub (`main`, commit `3a579c2`, folder `print-designs/`). They are **not final**: Ankur must confirm the Marathi and Hindi wording and four other points first (part 7). Nothing on the two websites changed.
+Status: the three designs are made and are on GitHub (`main`, folder `print-designs/`, last commit `041c0f3`). On 3 December 2026 Ankur gave the GST number for the gate board, took the farm name and the phone number off the fence board, and **confirmed the Marathi and Hindi wording**. The gate board and the fence board can go to the board maker. The T-shirt waits for the colour, the sleeve print and the 7 sizes (part 7).
 
 ## 1. What Ankur asked, and what was there before
 
@@ -27,8 +27,7 @@ On GitHub: repository `harileaf/harileaf-website`, branch `main`, folder `print-
 | For whom | File | What it is |
 |---|---|---|
 | Board maker and T-shirt printer | `Instructions for the board maker and the T-shirt printer.pdf` | Three sheets: sizes, material, colours, letter heights, fixing. Also as three PNG pictures, to send by WhatsApp |
-| Board maker | `gate-board/HariBhari-gate-board-6x3ft-with-GSTIN-box.pdf` | Gate board at full size, with an empty box for the GSTIN |
-| Board maker | `gate-board/HariBhari-gate-board-6x3ft-no-GSTIN.pdf` | The same board without the GSTIN line |
+| Board maker | `gate-board/HariBhari-gate-board-6x3ft-with-GSTIN.pdf` | Gate board at full size, with the GST number. It is the one gate board file |
 | Board maker | `fence-warning/electric-fence-warning-2x3ft.pdf` | Fence warning board at full size. Print 3 |
 | T-shirt printer | `staff-tshirt/print-1-front-left-chest-for-dark-shirt` (.pdf and .png) | Front print, 90 mm wide |
 | T-shirt printer | `staff-tshirt/print-2-back-for-dark-shirt` (.pdf and .png) | Back print, 300 mm wide |
@@ -54,11 +53,17 @@ Every detail on the board, from the top:
 | Pinjal village, Wada taluka, Palghar district, Maharashtra 421303 | 26 mm | Address in English |
 | +91 98209 66177 and +91 92206 61678 | 33 mm | The two public numbers |
 | haribhari.com, harileaf.org, harileafagritech@gmail.com | 24 mm | One line |
-| GSTIN and an empty white box | 28 mm, box for letters 30 mm high | Only in the file "with GSTIN box" |
+| GSTIN and the 15 characters of the GST number | 30 mm | At the lower left |
+
+The GST number (Ankur, 3 December 2026):
+
+- Ankur gave the number and asked for it on the board. It is in the board file `HariBhari-gate-board-6x3ft-with-GSTIN.pdf`, as the word GSTIN and the 15 characters, at the lower left.
+- Ankur said the same day that the number may be public. It is on GitHub in `print-designs/src/gstin.txt`, and it is on both websites (`Trust on both websites - GST number, company name and backlinks.md`).
+- The build checks the number before it goes on the board: the pattern of a GSTIN, and the last character against the first 14. The number passes both. Not checked: that the GST portal shows this number for Harileaf Agri Tech LLP. Ankur compares the printer's proof with the GST registration certificate.
+- The instruction sheet shows the board as it is printed, with the number.
 
 Not on the board, and why:
 
-- **The GST number itself.** It is in no file, by Ankur's rule that tax and ID numbers are not copied into files. The board maker sets the 15 characters in the box from the registration certificate, and Ankur checks the proof.
 - **FSSAI and PGS-India numbers.** Both are applied for, so there is no number yet. When the FSSAI licence comes, a copy of it is shown at the premises, and its number can go on a small plate under the board.
 - **The words "organic", "natural" and the other reserved words.** Same rule as on both websites.
 
@@ -70,7 +75,7 @@ Why the board is made this way:
 
 1. **Google.** Google's help page for the video check asks the video to show the business signage. Guides for this check say the name must be on a permanent fixture and that a vinyl banner does not count. So the board is a rigid panel, and "HariBhari" stands alone on its line, exactly as the profile is named.
 2. **Marathi.** Maharashtra changed its Shops and Establishments Act in 2022: a name board must show the name in Marathi in Devanagari letters, Marathi first, and not smaller than any other script. Whether the farm counts as an "establishment" under that Act was not checked. The board follows the rule in any case: हरीभरी is first and has the same letter height as HariBhari. It also helps: most people who pass the gate read Marathi.
-3. **GST.** Rule 18 of the CGST Rules asks a registered person to show the GSTIN on the name board at the entry of the principal place of business and of every additional place of business. So the question is whether the farm is a place of business in the company's GST registration. That is a question for the chartered accountant (part 7, point 4).
+3. **GST.** Rule 18 of the CGST Rules asks a registered person to show the GSTIN on the name board at the entry of the principal place of business and of every additional place of business. Ankur decided on 3 December 2026 that the number goes on the board. One point stays with the chartered accountant: whether the farm is entered as a place of business in the company's GST registration (part 7, point 4).
 
 ## 4. The fence warning board
 
@@ -86,7 +91,8 @@ From the top:
 | Marathi, 40 mm and 25 mm | विजेचे कुंपण / तारेला हात लावू नका. / विजेचा झटका बसेल. | Electric fence. Do not touch the wire. You will get an electric shock. |
 | Hindi, 40 mm and 25 mm | बिजली की बाड़ / तार को हाथ न लगाएँ। / करंट लगेगा। | Electric fence. Do not touch the wire. You will get a shock. |
 | English, 40 mm and 25 mm | Electric fence / Do not touch the wire. / You will get a shock. | |
-| Black band at the foot | HariBhari farm, Pinjal. Phone +91 98209 66177 | Whose fence it is, and whom to call |
+
+Ankur confirmed the Marathi and Hindi wording on 3 December 2026. The board carries the warning only: the same day Ankur took the farm name and the phone number off it. The space is used for larger pictures and more room between the three languages. The black frame is 10 mm wide on three sides, with the black band for the word "danger" at the top.
 
 The board follows the sign rules of the electric fence standard (IEC 60335-2-76; the Indian standard for the fence machine is IS 302-2-76). The standard itself is sold, not free, so these figures are taken from the manuals of fence machine makers, which quote it:
 
@@ -142,22 +148,24 @@ Ankur decides. If he still wants an edited photo, it needs his clear yes, and th
 
 ## 7. Open points for Ankur
 
-Nothing goes to a printer before points 1 to 4 are answered.
+Points 1 to 4 and point 9 are answered. On 3 December 2026 Ankur wrote that the Marathi and Hindi wording is fine. No survey or gat number is added to the address. The two boards can go to the board maker.
 
 1. **The name in Marathi letters.** Is हरीभरी right? Is हरीलीफ ॲग्री टेक एलएलपी right for the company?
 2. **The address in Marathi.** Is the village written पिंजाळ? The line reads: मु. पिंजाळ, ता. वाडा, जि. पालघर, महाराष्ट्र ४२१३०३. Should a survey or gat number be added?
 3. **The fence wording.** A person who reads Marathi and a person who reads Hindi should each read the three lines of part 4.
-4. **GSTIN on the gate board: yes or no.** Ask the chartered accountant: is the farm at Pinjal the principal place or an additional place of business in the GST registration? If yes, use the file "with GSTIN box". If no, use the file "no GSTIN". This is a tax matter for Ankur's decision.
+4. **GSTIN on the gate board: decided, yes** (Ankur, 3 December 2026). The file to print is "with GSTIN". Still for the chartered accountant: is the farm at Pinjal entered as the principal place or an additional place of business in the GST registration? This is a tax matter for Ankur.
 5. **Shirt colour:** dark green (advised) or off-white.
 6. **Sleeve print:** yes or no. It is the third print and adds to the cost of each shirt.
 7. **Sizes** of the 7 staff.
 8. **Board size:** 6 ft by 3 ft is advised. 8 ft by 4 ft is the choice if the gate is far from the road.
+9. **The GST number on GitHub: decided, yes** (Ankur, 3 December 2026). It is also on both websites.
 
 Prices are not in this note. The board maker and the printer quote them.
 
 ## 8. For Nishit
 
 - Nothing to do on the websites for this work.
+- The GST number is in `print-designs/src/gstin.txt`. The build puts it on the gate board and checks it.
 - When the gate board is up, the Google video can be recorded (`Google Business Profile and Search Console setup.md`, part 5): the village board or a road sign first, then the gate board, then the farm.
 - When the staff have the shirts, ask Ankur for new photos. `Farm photos used on both websites.md` and `reports/photo-tools/` say how a photo is prepared and published.
 - To change a word, a size or a colour: edit the SVG file in `print-designs/src/art/` and run `python -I tools/build.py` in `print-designs/` (it needs Windows, Google Chrome, and Python with PyMuPDF and numpy). `print-designs/README.md` has the steps.
@@ -167,15 +175,17 @@ Prices are not in this note. The board maker and the printer quote them.
 - The build checks every file: the page size in millimetres, that no font is left in the PDF, and that the final file looks like the first print.
 - That last check found a real fault on the way: on the three instruction sheets the fence drawing was cut off and some letters were wrong. The cause was found (the three pages shared the names of their parts) and repaired, and the check now stops the build if it comes back.
 - Measured sizes of the T-shirt prints in the final files: 90.0 mm, 300.0 mm and 60.0 mm wide.
+- The GSTIN line, measured in the final gate board file: capital letters 30 mm high, the line runs from 111 mm to 664 mm from the left edge, and the line with the web addresses starts at 805 mm. The first print of the page was read back and holds the 15 characters as given.
+- In commit `6f05431` the number was kept out of git, because Ankur had not yet said it may be public. Since commit `041c0f3` it is in git.
 - The website: 49 unit tests pass, the type check has 0 errors, the build completes. The live check after the publish is in `Update for Nishit 3 December 2026.md`, part 1.
-- Not checked by a person who reads Marathi or Hindi. That is point 1 to 3 of part 7.
+- The Marathi and Hindi wording: Ankur confirmed it on 3 December 2026.
 
 ## Check before sending
 
-- Open placeholders: none in this note. On the gate board the GSTIN box is empty on purpose.
-- Assumptions: "3 warning boards" is read as one design printed three times. The Marathi spelling of the names and of the village is my reading.
-- Facts to verify: part 7, points 1 to 4. The date from which the BIS certificate for fence machines is compulsory. Whether the Marathi name board rule applies to a farm.
-- Money, legal and tax points for Ankur's decision: the GSTIN on the board (tax), the Marathi name board rule (legal), the fence machine and the mains rule (legal and safety).
+- Open placeholders: none.
+- Assumptions: "3 warning boards" is read as one design printed three times. Ankur confirmed the Marathi and Hindi wording on 3 December 2026.
+- Facts to verify: the 15 characters of the GST number on the printer's proof, against the registration certificate. The date from which the BIS certificate for fence machines is compulsory. Whether the Marathi name board rule applies to a farm.
+- Money, legal and tax points for Ankur's decision: whether the farm is a place of business in the GST registration (tax), the Marathi name board rule (legal), the fence machine and the mains rule (legal and safety).
 - Attachments: none. The files are in `print-designs/` on `main`.
 
 ## Sources

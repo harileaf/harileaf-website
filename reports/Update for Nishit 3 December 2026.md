@@ -54,8 +54,16 @@ One thing to know. It is a rule, not a fault. The cart, checkout, order and revi
 **Print designs for the farm (not on the websites)**
 
 - On 3 December 2026 Ankur asked for a farm gate board, three warning boards for the electric fence, and a staff T-shirt. The designs are on `main` of `harileaf/harileaf-website`, in the folder `print-designs/` (commit `3a579c2`). They are print files. No page of harileaf.org or of the shop changed. The site was checked after the publish: 12 pages of harileaf.org at 1366, 390 and 320 px (36 loads, 375 images). Every page opened with its styles, and no page scrolls sideways. One thing was seen once: a photo of the photo strip on `/our-farm/` came back with error 500, while the check asked for about 100 strip photos in the same second. The same photo then loaded 18 times out of 18. No file of the site changed in this commit, so it does not come from the print designs. If a visitor ever reports a missing photo in the strip, look at `/api/photos/image` first.
-- The designs are not final. Ankur must first confirm the Marathi and Hindi wording, and say whether the GSTIN goes on the gate board. `reports/Farm gate board, fence warning board and staff T-shirt.md` has every detail and the open points.
+- Later on 3 December (commit `6f05431`) Ankur gave the GST number for the gate board, and took the farm name and the phone number off the fence board. Both are done. The same day Ankur said the number may be public and confirmed the Marathi and Hindi wording. So the gate board file with the number is on GitHub (commit `041c0f3`). Live check after this publish: 12 pages of harileaf.org at 1366, 390 and 320 px (36 loads, 375 images). Every page opened with its styles, every image loaded, and no page scrolls sideways.
+- The gate board and the fence board can go to the board maker. The T-shirt waits for the colour, the sleeve print and the 7 sizes. `reports/Farm gate board, fence warning board and staff T-shirt.md` has every detail.
 - No photo on either site was changed to show the new shirt. When the staff have the shirts (Ankur's date: about 17 December 2026), new photos can take the place of the cutting photo (fact 19).
+
+**GST number and company name on both websites**
+
+- Ankur asked on 3 December 2026 for the GST number on both websites. **harileaf.org: live** (commit `5b12bf0`). The footer of every page reads "© 2026 Harileaf Agri Tech LLP. GSTIN 27AATFH0091H1Z5". The Registrations page has a new first part, "Registrations we hold", and the About page shows the number in "Who we are". Live check: 12 pages at 1366, 390 and 320 px (36 loads, 375 images), every page with its styles, every image loaded, no sideways scroll, the number in the footer of all 36.
+- **haribhari.com: pull request 16 is open and waits for Ankur's yes to merge.** After the merge the footer of every page reads "HariBhari is a brand of Harileaf Agri Tech LLP. GSTIN 27AATFH0091H1Z5. Seller details", the copyright line names the company, and the first answer on the home page ("What is HariBhari?") names it too. Before today the shop showed the legal name on product pages and on the Grievance Officer page only.
+- Nishit: the shop's footer takes the legal name and the GSTIN from `src/lib/seller.ts`. The Grievance Officer page and the invoices take them from Admin, Settings. Keep the two the same.
+- Backlinks: no real website links to either site yet. `reports/Trust on both websites - GST number, company name and backlinks.md` has the check, the steps, and 13 points to build more trust.
 
 ## 2. Facts Ankur confirmed on 3 December
 
@@ -173,13 +181,16 @@ A page can take days or weeks to show in Google. We cannot promise a rank.
 
 `reports/Farm gate board, fence warning board and staff T-shirt.md`: the three print designs, where the files are, what is on each, and what Ankur must still confirm. The files are in `print-designs/` on `main`.
 
+`reports/Trust on both websites - GST number, company name and backlinks.md`: where each site shows the GST number and the company name, what backlinks we have, the listings to make, and what else builds trust.
+
 ## Check before sending
 
 - Open placeholders: none.
 - Part 3, job 1: nothing to do until Ankur gives the stock of raw groundnuts.
 - Part 1: no pull request of the shop is open. Pull requests 13, 14 and 15 were merged on 3 December 2026, on Ankur's yes.
 - Part 1: one decision is open for Ankur. Should visits to the cart and checkout pages be counted? Today the shop's own rule keeps every outside script off those pages.
-- Part 1, print designs: eight points are open for Ankur before anything is printed. They are in part 7 of `Farm gate board, fence warning board and staff T-shirt.md`. The GSTIN on the board is a tax point, and the fence machine is a legal and safety point.
+- Part 1, print designs: Ankur confirmed the wording and that the GST number may be public. Still open: the T-shirt choices (part 7 of `Farm gate board, fence warning board and staff T-shirt.md`). Whether the farm is a place of business in the GST registration is a tax point, and the fence machine is a legal and safety point.
+- Part 1, GST number on the websites: pull request 16 of the shop waits for Ankur's yes to merge.
 - Part 7, point 1 is a conclusion from the DNS records. Nishit confirms it in `/admin`.
-- This file and the reports named in part 9 are on GitHub: repository `harileaf/harileaf-website`, branch `docs/seo-reports`, folder `reports/`. That copy is updated after each yes from Ankur. This version covers the work up to pull request 15 (merged) and commit `3a579c2` of harileaf.org (the print designs).
+- This file and the reports named in part 9 are on GitHub: repository `harileaf/harileaf-website`, branch `docs/seo-reports`, folder `reports/`. That copy is updated after each yes from Ankur. This version covers the work up to pull request 15 (merged) and commit `5b12bf0` of harileaf.org. Pull request 16 of the shop is open.
 - No attachment.
