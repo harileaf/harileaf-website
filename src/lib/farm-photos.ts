@@ -61,11 +61,11 @@ export const FARM_PHOTOS = {
     alt: 'Rice plants with heavy panicles turning from green to gold in the field',
     caption: 'Ripening: the panicles fill and turn from green to gold.',
   },
-  'rice-harvest-reaper': {
-    width: 800, height: 600, widths: [480, 800],
-    alt: 'Ripe rice panicles in the front, and behind them a worker clearing grass with a reaper',
-    // The owner, 3 December 2026: the paddy is cut by hand; the reaper was used to clear grass.
-    caption: 'Harvest: the paddy is cut by hand. The reaper in the photo clears grass, October 2026.',
+  // The owner, 3 December 2026: the paddy is cut by hand. He said yes to this photo on the same day.
+  'paddy-cutting-by-hand': {
+    width: 1200, height: 900, widths: [480, 800, 1200],
+    alt: 'Two workers bend to cut ripe paddy by hand in the field at Pinjal, with the cut stubble behind them',
+    caption: 'Harvest: the ripe paddy is cut by hand.',
   },
   'paddy-sheaves-stacked-dusk': {
     width: 1200, height: 900, widths: [480, 800, 1200],
@@ -140,8 +140,9 @@ export const FARM_PHOTOS = {
   },
   'river-view-pinjal': {
     width: 1490, height: 745, widths: [640, 960, 1280, 1490],
-    alt: 'A river bend with sandbanks and wooded hills at Pinjal, and cattle grazing on the near bank',
-    caption: 'The river at Pinjal, with cattle grazing on its bank.',
+    // The owner, 3 December 2026: it is the Pinjal river.
+    alt: 'A bend of the Pinjal river with sandbanks and wooded hills, and cattle grazing on the near bank',
+    caption: 'The Pinjal river, with cattle grazing on its bank.',
   },
 } as const satisfies Record<string, FarmPhoto>;
 
