@@ -119,7 +119,14 @@ Use these when you write product text.
 
 After you save a change in the admin pages, the page on the site shows it within a minute or two.
 
-A shorter list of all admin jobs, with the state of each on 3 December and a read-only prompt for the Chrome agent, is in `reports/Admin jobs on haribhari.com and the prompt for the Chrome agent.md`.
+A shorter list of all admin jobs, with the state of each and a read-only prompt for the Chrome agent, is in `reports/Admin jobs on haribhari.com and the prompt for the Chrome agent.md`.
+
+**Update, 4 December 2026: do not type jobs 2, 3, 4 and 8 by hand.** Ankur ran the read-only prompt. The old lines are in more fields than this list shows: 98 fields in 23 admin pages. The exact old and new line of each field, checked with the shop's wording checker, is in `reports/Chrome agent prompts B1 to B6 - new lines for the admin pages.md`. Ankur runs the six prompts in Chrome and says yes before each save. State on 4 December 2026:
+
+- Prompt B1 (the second drying on the rice pages, job 5) is done and checked on the live shop.
+- The field "Scheme" of the two groundnut products and the four dals becomes "None" until the certificate is issued. Ankur decided this. Prompt B6 makes the change.
+- Still needed from you or Ankur: the best-before days of groundnut oil and of raw groundnuts, as printed on the pack. The admin page does not save these two products without it.
+- One line comes from the shop's code: "From our farm" over "About …" on every product page. Pull request 17 of the shop changes it to "From the farm". It waits for Ankur's yes to merge.
 
 ## 4. Words to keep out
 
@@ -155,6 +162,7 @@ A few minutes after pull request 7 was published, Ankur saw `/produce/` and `/da
 Ankur's instruction of 3 December: `harileafagritech@gmail.com` on both websites. The full note is `reports/Email addresses and enquiry forms.md`.
 
 1. **Order emails may not be reaching customers.** haribhari.com has none of the DNS records that Resend needs: no sender key, no `send` name, no DMARC. harileaf.org has them, from the time the shop ran there. Resend refuses mail from a domain that is not verified. Please open `/admin`: the line "background task(s) failed permanently" shows it. Then verify haribhari.com in Resend and send a test order. The steps are in part 2 of the note.
+   - Checked on 4 December 2026: the first page of `/admin` shows no such line, and the DNS records are still missing. The shop's code skips an email without an error when the key `RESEND_API_KEY` is not set. So the likely reading is that the key is not set on the live shop and no order email goes out. Please look in Cloudflare, in the shop's Variables and Secrets, whether that name is in the list. Look at the name only.
 2. **The sender stays `orders@haribhari.com`.** Resend cannot send from a Gmail address. Replies already go to the "Customer care, Email" field.
 3. **`/admin/settings`.** Check four fields: Customer care email, Grievance officer email, New-order email and Low-stock email. Each should hold `harileafagritech@gmail.com`.
 4. **Old addresses.** Mail to `care@`, `privacy@` and `orders@haribhari.com` cannot be delivered: the domain has no MX record. Cloudflare Email Routing can forward all of it to the Gmail inbox (part 4 of the note).

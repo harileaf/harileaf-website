@@ -4,6 +4,8 @@ Written on 3 December 2026 for Ankur and Nishit.
 
 Ankur wrote on 3 December 2026 that he can now open the database and is logged in to Chrome. He asked three things: which prompt to run in Chrome next, which jobs are open in `haribhari.com/admin` or in the database, and whether to save the database password in a file.
 
+**Update, 4 December 2026.** Ankur ran Prompt A and pasted its report. The results, and six prompts (B1 to B6) that change the text, are in `Chrome agent prompts B1 to B6 - new lines for the admin pages.md`. The tables in part 3 below now show the state after that report.
+
 ## 1. The password: do not save it in a file
 
 - Do not put the password in a file, in a note or in this chat. The folder `reports/` goes to a public branch on GitHub, so a file there can become public.
@@ -24,17 +26,17 @@ Checked on the live shop on 3 December 2026. "Old line still there" means the pa
 
 ### Text is ready: can be done now
 
-| No. | Where on the site | What to change | State today |
+| No. | Where on the site | What to change | State on 4 December |
 |---|---|---|---|
-| 1 | `/groundnut-oil/`, `/groundnuts/`, `/oils-oilseeds/cold-pressed-groundnut-oil`, `/oils-oilseeds/raw-groundnuts` | The pages say the groundnuts are grown in Wada. They are grown on our partner's farm in Gujarat | Old lines still there on all four pages |
-| 2 | `/turmeric/` | "Turmeric from our farm" becomes "Turmeric from our farm in Wada and our partner's farm in Gujarat" | Old line still there |
-| 3 | `/spices/` | "Boiled and sun-cured on our farm" (twice) becomes "Boiled and sun-cured on the farm". "Red chilli from our farm is coming soon." becomes "Red chilli from our partner's farm in Gujarat is coming soon." | Old lines still there |
-| 4 | `/dals-pulses/`, first lines | "…from our farm in Wada, Palghar: …" becomes "…from our farm in Wada (Palghar) and our partner's farm in Gujarat: …" | Old line still there |
-| 5 | `/rice/`, step "Sun-dried" | Add the second drying: "The paddy dries in the sun before threshing, and the grain is dried in the sun again after it, so it mills cleanly and stores well." | Old line still there |
+| 1 | `/groundnut-oil/`, `/groundnuts/`, `/oils-oilseeds/`, `/oils-oilseeds/cold-pressed-groundnut-oil`, `/oils-oilseeds/raw-groundnuts` | The pages say the groundnuts are grown in Wada. They are grown on our partner's farm in Gujarat | Old lines still there. Prompts B2, B3 and B6 change them (36 fields) |
+| 2 | `/turmeric/` and the two turmeric products | "Turmeric from our farm" becomes "Turmeric from our farm in Wada and our partner's farm in Gujarat". The products name both farms | Old lines still there. Prompt B4 (12 fields, with job 3) |
+| 3 | `/spices/` | "Boiled and sun-cured on our farm" (twice) becomes "Boiled and sun-cured on the farm". "Red chilli from our farm is coming soon." becomes "Red chilli from our partner's farm in Gujarat is coming soon." | Old lines still there. Prompt B4. The two "sun-cured" lines are stored on the turmeric products |
+| 4 | `/dals-pulses/` and the four dal products | "…from our farm in Wada, Palghar…" becomes "…from our farm in Wada (Palghar) and our partner's farm in Gujarat…" | Old lines still there. Prompts B5 and B6 (47 fields). The category text is in `/admin/categories` |
+| 5 | `/rice/`, step "Sun-dried" | Add the second drying: "The paddy dries in the sun before threshing, and the grain is dried in the sun again after it, so it mills cleanly and stores well." | **Done on 4 December.** Ankur ran prompt B1. The new line is on `/rice/` and on the three rice product pages; the other 14 pages that were compared are unchanged |
 
-One rule for jobs 1 to 4: the first time a page names the Gujarat farm, write "our partner's farm at Sankrola, Junagadh district, Gujarat". After that, "our partner's farm in Gujarat" is enough on the same page.
+The rule for the place of the Gujarat farm, made more exact on 4 December: the full place, "our partner's farm at Sankrola, Junagadh district, Gujarat", is written once on a page, in the origin story or the first long text. Short lines use "our partner's farm in Gujarat".
 
-The full lines are in `Update for Nishit 3 December 2026.md`, part 3. The exact new lines will be written after Prompt A shows the full sentences that are in the admin pages today.
+The exact old and new line of every field is in `Chrome agent prompts B1 to B6 - new lines for the admin pages.md`.
 
 ### Needs Ankur's decision
 
@@ -44,13 +46,26 @@ The full lines are in `Update for Nishit 3 December 2026.md`, part 3. The exact 
 | 7 | `/admin/settings`, Trade name | The Grievance Officer page shows "Trade name: HariLeaf". The shop is called HariBhari. Use the trade name that is on the GST certificate | Reads "HariLeaf" |
 | 8 | `/admin/settings`, Grievance Officer name | The surname ends in "-er" on the shop. A public company data site writes "-ar". Use the spelling of the official record | Not changed |
 
-### To check in `/admin` (Prompt A reads these)
+### Checked in `/admin` by Prompt A on 4 December
 
-| No. | Where | What to check |
+| No. | Where | What was checked | Result |
+|---|---|---|---|
+| 9 | `/admin`, first page | Is there a line "background task(s) failed permanently"? | No such line. This does not prove that order emails go out: the shop skips an email without an error when the key `RESEND_API_KEY` is not set, and haribhari.com still has no mail records. See job 17 |
+| 10 | `/admin/settings` | Customer care email, Grievance officer email, New-order email and Low-stock email | Each holds `harileafagritech@gmail.com`. Done |
+| 11 | `/admin/settings` | Legal name and GSTIN | "Harileaf Agri Tech LLP" and `27AATFH0091H1Z5`. Same as `src/lib/seller.ts`. Done |
+
+### New on 4 December: two fields that can stop a save
+
+| No. | Where | Point |
 |---|---|---|
-| 9 | `/admin`, first page | Is there a line "background task(s) failed permanently"? It shows that order emails are not sent |
-| 10 | `/admin/settings` | Customer care email, Grievance officer email, New-order email and Low-stock email: each should hold `harileafagritech@gmail.com`. The public pages show this address. The two order-mail fields cannot be seen from outside |
-| 11 | `/admin/settings` | Legal name "Harileaf Agri Tech LLP" and GSTIN `27AATFH0091H1Z5`. The public page shows both correctly. They must stay the same as `src/lib/seller.ts` in the code |
+| 21 | Groundnut oil and raw groundnuts, "Best before (days from packing)" | The live pages show no best-before line. The admin page refuses "Save product" on an active product without it. Ankur gives the days printed on the pack |
+| 22 | The two groundnut products and the four dals, "Organic certification, Scheme" | The seed files set "PGS-India Organic" with no certificate number. If it is still so, "Save product" is refused. **Decided by Ankur on 4 December: "None" until the certificate is issued.** No page changes by this. Prompt B6 makes the change in the same save as the text |
+
+### New on 4 December: one line in the shop's code
+
+| No. | Where | Point | State |
+|---|---|---|---|
+| 23 | Every product page, the small line over "About …" | "From our farm" becomes "From the farm". The line is in the code, so it is the same for every product, and it was wrong for groundnut oil and raw groundnuts | Pull request 17 of the shop is open. Not merged: it waits for Ankur's "yes to merge" |
 
 ### Waits for a fact or a date
 
@@ -66,7 +81,7 @@ The full lines are in `Update for Nishit 3 December 2026.md`, part 3. The exact 
 
 | No. | What | Where | State |
 |---|---|---|---|
-| 17 | Order emails: haribhari.com must be verified in Resend, with its DNS records in Cloudflare | Resend and Cloudflare | Open. Steps: `Email addresses and enquiry forms.md`, part 2 |
+| 17 | Order emails: haribhari.com must be verified in Resend, with its DNS records in Cloudflare | Resend and Cloudflare | Open. On 4 December haribhari.com still has no sender key, no `send` name, no DMARC and no MX. First check in Cloudflare whether the name `RESEND_API_KEY` is in the shop's Variables and Secrets (the name only, never the value). Steps: `Email addresses and enquiry forms.md`, part 2 |
 | 18 | Mail to addresses at haribhari.com: forward to the Gmail inbox | Cloudflare Email Routing | Open. Same note, part 4 |
 | 19 | Read the Links report | Search Console | Open. The prompt is in `Trust on both websites - GST number, company name and backlinks.md`, part 3 |
 | 20 | Ask Google to read changed pages again | Search Console | Open. Pull request 16 of the shop is merged and live, so `/` and `/about/` of the shop can be asked for now. Prompts: `Search Console and Bing prompts for the Chrome agent.md` |
@@ -106,17 +121,19 @@ Report as plain text, with these headings.
 End with a list of anything you could not open or could not find.
 ```
 
-## 6. What comes after Prompt A
+## 6. What came after Prompt A
 
-1. Ankur pastes the agent's report back.
-2. The exact new line is then written for each old line, in a second prompt. That prompt shows the old and the new line and waits for Ankur's yes before each save.
-3. The points of part 3 that need a decision stay with Ankur.
+1. Ankur pasted the agent's report on 4 December 2026.
+2. The exact new line was written for each old line: 98 fields in 23 admin pages, in six prompts, B1 to B6. Each prompt shows the old and the new line of a page and waits for Ankur's yes before the save. They are in `Chrome agent prompts B1 to B6 - new lines for the admin pages.md`.
+3. Ankur ran B1 on 4 December 2026. It is checked on the live shop (job 5).
+4. Next: Ankur runs B2 to B6, in order, and pastes the agent's last list after each one.
+5. The points of part 3 that need a decision stay with Ankur.
 
 ## Check before sending
 
 - Open placeholders: none.
-- Waiting for Ankur: his decision on points 6, 7 and 8, and the report of Prompt A.
+- Waiting for Ankur: his decision on points 6, 7 and 8; the best-before days of the two groundnut products (point 21); his run of prompts B2 to B6; his "yes to merge" for pull request 17 (point 23).
 - Assumptions: "database" is read as the shop's database on Cloudflare. The admin pages are the place to change text.
-- Facts to verify: whether order emails fail (point 9). The two order-mail fields (point 10). They cannot be seen from outside.
-- Not checked: the admin pages themselves. They need a login, and Chrome is not connected to this session. The state of each job was read from the public pages.
+- Facts to verify: whether order emails go out (points 9 and 17).
+- Not checked: the admin pages themselves. They need a login, and Chrome is not connected to this session. Points 9 to 11 come from the report of Prompt A. The state of jobs 1 to 5 was read from the public pages on 4 December.
 - Attachments: none.
