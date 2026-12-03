@@ -28,7 +28,7 @@ Checked on the live shop on 3 December 2026. "Old line still there" means the pa
 
 | No. | Where on the site | What to change | State on 4 December |
 |---|---|---|---|
-| 1 | `/groundnut-oil/`, `/groundnuts/`, `/oils-oilseeds/`, `/oils-oilseeds/cold-pressed-groundnut-oil`, `/oils-oilseeds/raw-groundnuts` | The pages say the groundnuts are grown in Wada. They are grown on our partner's farm in Gujarat | Old lines still there. Prompts B2, B3 and B6 change them (36 fields) |
+| 1 | `/groundnut-oil/`, `/groundnuts/`, `/oils-oilseeds/`, `/oils-oilseeds/cold-pressed-groundnut-oil`, `/oils-oilseeds/raw-groundnuts` | The pages say the groundnuts are grown in Wada. They are grown on our partner's farm in Gujarat | **Partly done.** B2 ran on 4 December: the story part of the two products and the category text are live (16 fields). Still old: the two landing pages (B3, 11 fields) and the summary, description and search description of the two products (B6, 9 fields, waits for the best-before days) |
 | 2 | `/turmeric/` and the two turmeric products | "Turmeric from our farm" becomes "Turmeric from our farm in Wada and our partner's farm in Gujarat". The products name both farms | Old lines still there. Prompt B4 (12 fields, with job 3) |
 | 3 | `/spices/` | "Boiled and sun-cured on our farm" (twice) becomes "Boiled and sun-cured on the farm". "Red chilli from our farm is coming soon." becomes "Red chilli from our partner's farm in Gujarat is coming soon." | Old lines still there. Prompt B4. The two "sun-cured" lines are stored on the turmeric products |
 | 4 | `/dals-pulses/` and the four dal products | "…from our farm in Wada, Palghar…" becomes "…from our farm in Wada (Palghar) and our partner's farm in Gujarat…" | Old lines still there. Prompts B5 and B6 (47 fields). The category text is in `/admin/categories` |
@@ -65,7 +65,7 @@ The exact old and new line of every field is in `Chrome agent prompts B1 to B6 -
 
 | No. | Where | Point | State |
 |---|---|---|---|
-| 23 | Every product page, the small line over "About …" | "From our farm" becomes "From the farm". The line is in the code, so it is the same for every product, and it was wrong for groundnut oil and raw groundnuts | Pull request 17 of the shop is open. Not merged: it waits for Ankur's "yes to merge" |
+| 23 | Every product page, the small line over "About …" | "From our farm" becomes "From the farm". The line is in the code, so it is the same for every product, and it was wrong for groundnut oil and raw groundnuts | **Done and live.** Pull request 17 of the shop was merged on 4 December 2026 after Ankur's "Yes to merge". All 11 product pages show "From the farm" |
 
 ### Waits for a fact or a date
 
@@ -132,7 +132,7 @@ End with a list of anything you could not open or could not find.
 ## Check before sending
 
 - Open placeholders: none.
-- Waiting for Ankur: his decision on points 6, 7 and 8; the best-before days of the two groundnut products (point 21); his run of prompts B2 to B6; his "yes to merge" for pull request 17 (point 23).
+- Waiting for Ankur: his decision on points 6, 7 and 8; the best-before days of the two groundnut products (point 21); his run of prompts B2 to B6.
 - Assumptions: "database" is read as the shop's database on Cloudflare. The admin pages are the place to change text.
 - Facts to verify: whether order emails go out (points 9 and 17).
 - Not checked: the admin pages themselves. They need a login, and Chrome is not connected to this session. Points 9 to 11 come from the report of Prompt A. The state of jobs 1 to 5 was read from the public pages on 4 December.

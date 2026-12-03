@@ -126,7 +126,8 @@ A shorter list of all admin jobs, with the state of each and a read-only prompt 
 - Prompt B1 (the second drying on the rice pages, job 5) is done and checked on the live shop.
 - The field "Scheme" of the two groundnut products and the four dals becomes "None" until the certificate is issued. Ankur decided this. Prompt B6 makes the change.
 - Still needed from you or Ankur: the best-before days of groundnut oil and of raw groundnuts, as printed on the pack. The admin page does not save these two products without it.
-- One line comes from the shop's code: "From our farm" over "About …" on every product page. Pull request 17 of the shop changes it to "From the farm". It waits for Ankur's yes to merge.
+- One line came from the shop's code: "From our farm" over "About …" on every product page. It now reads "From the farm". Pull request 17 of the shop was merged on 4 December 2026 and is live.
+- Two facts from Ankur, 4 December 2026: the turmeric from our partner's farm in Gujarat is also grown without synthetic fertilisers or pesticides. Orders are packed in Gujarat, at Pinjal or in Mumbai, by work load.
 
 ## 4. Words to keep out
 

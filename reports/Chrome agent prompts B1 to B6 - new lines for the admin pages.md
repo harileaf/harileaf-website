@@ -52,6 +52,7 @@ B6 reads the fields first. It skips a product that has no best-before days, and 
 - Each prompt is complete. Paste one prompt into the Claude extension in Chrome, with `https://haribhari.com/admin` open and logged in.
 - On each admin page the agent first shows a table: the field, the text in it now, the new text. Then it asks "Yes to save this page?" and waits.
 - If a field does not hold the old line any more, the agent leaves it alone and shows what is there.
+- Prompts B3 to B6 are written without the yes on each page. Ankur asked for that on 4 December 2026, first for B3 and then for B4 to B6. In these prompts the agent saves a page and goes to the next one, and gives one list at the end. The other checks stay: the old line must match, a refused save stops the job, and the agent never presses "Publish". The saves of products and categories go live at once, so the live pages are compared after each prompt.
 - Three kinds of save:
   - A product has two parts with two buttons: "Save product" for the form, "Save story" for the story part. Both go live at once.
   - A category has one button for each category, for example "Save Dals & Pulses". It goes live at once.
@@ -64,7 +65,7 @@ B6 reads the fields first. It skips a product that has no best-before days, and 
 | Prompt | What | Admin pages | Changes | State |
 |---|---|---|---|---|
 | B1 | Rice: the second drying | 3 | 3 | Done on 4 December 2026, checked on the live shop |
-| B2 | Groundnut oil and raw groundnuts: the two products and the category | 3 | 16 | To run |
+| B2 | Groundnut oil and raw groundnuts: the two products and the category | 3 | 16 | Done on 4 December 2026, checked on the live shop |
 | B3 | Groundnut oil and raw groundnuts: the two landing pages | 2 | 11 | To run |
 | B4 | Turmeric and spices | 4 | 12 | To run |
 | B5 | Dals: the category and the story part of the four products | 5 | 31 | To run |
@@ -73,7 +74,9 @@ B6 reads the fields first. It skips a product that has no best-before days, and 
 
 **B1 is done.** Ankur ran it on 4 December 2026 and pasted the agent's answer. The 18 live pages were read again after it. The new line is on `/rice/` and on the three rice product pages. One line changed on each of these four pages, and the other 14 pages are the same as before. This check compared the text of the pages, not their layout.
 
-Next: B2 to B6, in order. B6 changes the four dals now. For the two groundnut products, paste B6 again after their best-before days are entered, and add this line at the end: "Do only PAGE 1 and PAGE 2."
+**B2 is done.** Ankur ran it on 4 December 2026. The agent saved the story part of groundnut oil and of raw groundnuts and the category box; no field was different from the old line. The 18 live pages were read again after it. All 16 new lines are live: on the two product pages, on `/oils-oilseeds/`, and on `/groundnut-oil/` and `/groundnuts/`, which show the products' steps and origin story. Nothing else changed on these pages, apart from "From the farm" (part 8). Until B3 and B6 run, these pages name our partner's farm in some lines and Wada in others: the hero, facts and questions of the two landing pages (B3) and the summary, description and search description of the two products (B6).
+
+Next: B3 to B6, in order. B6 changes the four dals now. For the two groundnut products, paste B6 again after their best-before days are entered, and add this line at the end: "Do only PAGE 1 and PAGE 2."
 
 After each prompt, paste the agent's last list here. The live pages are then read again and compared with the text of 4 December, line by line, so that only the planned lines have changed. After B4, the long small line over the title on `/turmeric/` and `/spices/` is also checked on a phone-width screen.
 
@@ -138,7 +141,7 @@ END. Give me one list: each page, saved or not saved, and each field that was DI
 
 ### Prompt B2. Groundnut oil and raw groundnuts: the two products and the category
 
-The story part of the two products, and the category text. These saves do not need the best-before days.
+The story part of the two products, and the category text. These saves do not need the best-before days. Done: Ankur ran it on 4 December 2026 and the three saves were checked on the live shop. The prompt stays here as the record.
 
 | Admin page | Fields to change | Save button |
 |---|---|---|
@@ -239,7 +242,7 @@ END. Give me one list: each page, saved or not saved, and each field that was DI
 
 ### Prompt B3. Groundnut oil and raw groundnuts: the two landing pages
 
-The pages /groundnut-oil/ and /groundnuts/. The agent saves a draft. You press Publish yourself.
+The pages /groundnut-oil/ and /groundnuts/. Ankur asked on 4 December 2026 for a version that does not wait for his yes on each page ("dont wait for me just save and move next"). So the agent saves a draft on both pages, one after the other. A draft is not live. Ankur then opens each of the two pages and presses "Publish" himself, because that button opens a browser box that stops the extension. A field that does not hold the old line is still left alone.
 
 | Admin page | Fields to change | Save button |
 |---|---|---|
@@ -247,21 +250,20 @@ The pages /groundnut-oil/ and /groundnuts/. The agent saves a draft. You press P
 | The page /admin/pages/groundnuts | 6 | Save draft, then Ankur presses Publish |
 
 ```
-You are working in my Chrome. I am logged in to https://haribhari.com/admin. Your job: change the text of the fields listed below, and nothing else.
+You are working in my Chrome. I am logged in to https://haribhari.com/admin. Your job: change the text of the fields listed below, and nothing else. Do not wait for me between pages: save each page and go to the next one. Stop only where a rule below says stop.
 
 RULES
 1. Work on one admin page at a time, in the order given.
-2. Before you type anything on a page, read each listed field. Show me a table with three columns: the field, the text in it now, the new text. If the text in a field is not the same as OLD below, write DIFFERENT in the table, show me the whole text of that field, and leave that field out of the job. For a field marked (one sentence), OLD is one sentence inside a longer text: the field passes if it holds that sentence, word for word.
-3. Then ask me "Yes to save this page?" and wait. Do not type or press anything until I answer yes. If I answer no, go to the next page.
-4. After my yes, put the NEW text in each field. In a field marked (one sentence), change only that sentence. Keep every other character of that field, with its empty lines and its ** marks.
-5. Press only the save button named for that page. Never press Publish, Remove, a button marked with a cross, a button that starts with "+ Add", Upload or Preview. Do not change a price, a stock number, a pack size, a photo or a status. Change no field that is not listed below.
-6. After the save, copy the message shown next to the button, word for word. If it says "Not saved", copy every message at the top of the page, stop the whole job and do not open another page.
-7. Then reload the page, read the changed fields again and tell me whether each one holds the NEW text.
-8. If the browser shows a box, for example "Leave site?", or a page asks me to log in, stop and tell me.
-9. Do not open Orders, Remittance, Coupons or Settings. Do not report any password, key or token.
+2. Before you type anything on a page, read each listed field. If the text in a field is not the same as OLD below, do not change that field: leave it as it is, and put it in the list at the end as DIFFERENT, with its whole text. For a field marked (one sentence), OLD is one sentence inside a longer text: the field passes if it holds that sentence, word for word.
+3. Do not ask me for a yes. Put the NEW text in each field that passed. In a field marked (one sentence), change only that sentence. Keep every other character of that field, with its empty lines and its ** marks. If no field on a page passed, do not press the save button on that page.
+4. Press only the save button named for that page. Never press Publish, Remove, a button marked with a cross, a button that starts with "+ Add", Upload or Preview. Do not change a price, a stock number, a pack size, a photo or a status. Change no field that is not listed below.
+5. After the save, copy the message shown next to the button, word for word. If it says "Not saved", copy every message at the top of the page, stop the whole job and do not open another page.
+6. Then reload the page and read the changed fields again. If a field does not hold the NEW text, stop the whole job and tell me.
+7. If the browser shows a box, for example "Leave site?", or a page asks me to log in, stop and tell me.
+8. Do not open Orders, Remittance, Coupons or Settings. Do not report any password, key or token.
 
 PAGE 1 of 2. Open the page /admin/pages/groundnut-oil.
-First read the status line at the top of the page. If it says "Unpublished changes", stop and tell me before anything else. The save button is "Save draft". Do not press "Publish". If the message after the save ends with "ready to publish.", tell me "Draft saved, press Publish now" and wait until I answer "published". Then reload the page and tell me what the status line says. If the message is anything else, copy it with the list at the top of the page, and stop.
+First read the status line at the top of the page. If it says "Unpublished changes", do not change this page: put it in the list at the end as SKIPPED and go to the next page. The save button is "Save draft". Do not press "Publish": I press it myself at the end. If the message after the save does not end with "ready to publish.", copy it with the list at the top of the page, and stop the whole job.
 
 Field: 1. Search appearance, field "Search description"
 OLD: Groundnut oil pressed slowly in small batches on a cold-press expeller, with no external heat or solvents, from Girnar 4 groundnuts grown on our farm.
@@ -284,7 +286,7 @@ OLD: Pressed slowly, from groundnuts we grow.
 NEW: Pressed slowly, from Girnar 4 groundnuts.
 
 PAGE 2 of 2. Open the page /admin/pages/groundnuts.
-First read the status line at the top of the page. If it says "Unpublished changes", stop and tell me before anything else. The save button is "Save draft". Do not press "Publish". If the message after the save ends with "ready to publish.", tell me "Draft saved, press Publish now" and wait until I answer "published". Then reload the page and tell me what the status line says. If the message is anything else, copy it with the list at the top of the page, and stop.
+First read the status line at the top of the page. If it says "Unpublished changes", do not change this page: put it in the list at the end as SKIPPED and go to the next page. The save button is "Save draft". Do not press "Publish": I press it myself at the end. If the message after the save does not end with "ready to publish.", copy it with the list at the top of the page, and stop the whole job.
 
 Field: 1. Search appearance, field "Search description"
 OLD: Girnar 4 groundnuts grown on our farm in Wada, Palghar: sun-dried, shelled and hand-sorted. Roast them, make chikki or chutney, or add them to poha.
@@ -310,12 +312,12 @@ Field: 5. Closing line, field "Closing line"
 OLD: Grown, dried and sorted on our farm.
 NEW: Grown, dried and sorted on our partner's farm in Gujarat.
 
-END. Give me one list: each page, saved or not saved, and each field that was DIFFERENT.
+END. Give me one list: each page (saved, not saved or SKIPPED), the message after each save, each field you changed, and each field that was DIFFERENT. Then tell me which pages hold a draft that waits for my "Publish".
 ```
 
 ### Prompt B4. Turmeric and spices
 
-The two turmeric products, then the pages /turmeric/ and /spices/.
+The two turmeric products, then the pages /turmeric/ and /spices/. Without the yes on each page (Ankur, 4 December 2026). The two product saves go live at once. The two landing pages are saved as drafts: Ankur presses "Publish" on each one himself.
 
 | Admin page | Fields to change | Save button |
 |---|---|---|
@@ -325,21 +327,20 @@ The two turmeric products, then the pages /turmeric/ and /spices/.
 | The page /admin/pages/spices | 4 | Save draft, then Ankur presses Publish |
 
 ```
-You are working in my Chrome. I am logged in to https://haribhari.com/admin. Your job: change the text of the fields listed below, and nothing else.
+You are working in my Chrome. I am logged in to https://haribhari.com/admin. Your job: change the text of the fields listed below, and nothing else. Do not wait for me between pages: save each page and go to the next one. Stop only where a rule below says stop.
 
 RULES
 1. Work on one admin page at a time, in the order given.
-2. Before you type anything on a page, read each listed field. Show me a table with three columns: the field, the text in it now, the new text. If the text in a field is not the same as OLD below, write DIFFERENT in the table, show me the whole text of that field, and leave that field out of the job. For a field marked (one sentence), OLD is one sentence inside a longer text: the field passes if it holds that sentence, word for word.
-3. Then ask me "Yes to save this page?" and wait. Do not type or press anything until I answer yes. If I answer no, go to the next page.
-4. After my yes, put the NEW text in each field. In a field marked (one sentence), change only that sentence. Keep every other character of that field, with its empty lines and its ** marks.
-5. Press only the save button named for that page. Never press Publish, Remove, a button marked with a cross, a button that starts with "+ Add", Upload or Preview. Do not change a price, a stock number, a pack size, a photo or a status. Change no field that is not listed below.
-6. After the save, copy the message shown next to the button, word for word. If it says "Not saved", copy every message at the top of the page, stop the whole job and do not open another page.
-7. Then reload the page, read the changed fields again and tell me whether each one holds the NEW text.
-8. If the browser shows a box, for example "Leave site?", or a page asks me to log in, stop and tell me.
-9. Do not open Orders, Remittance, Coupons or Settings. Do not report any password, key or token.
+2. Before you type anything on a page, read each listed field. If the text in a field is not the same as OLD below, do not change that field: leave it as it is, and put it in the list at the end as DIFFERENT, with its whole text. For a field marked (one sentence), OLD is one sentence inside a longer text: the field passes if it holds that sentence, word for word.
+3. Do not ask me for a yes. Put the NEW text in each field that passed. In a field marked (one sentence), change only that sentence. Keep every other character of that field, with its empty lines and its ** marks. If no field on a page passed, do not press the save button on that page.
+4. Press only the save button named for that page. Never press Publish, Remove, a button marked with a cross, a button that starts with "+ Add", Upload or Preview. Do not change a price, a stock number, a pack size, a photo or a status. Change no field that is not listed below.
+5. After the save, copy the message shown next to the button, word for word. If it says "Not saved", copy every message at the top of the page, stop the whole job and do not open another page.
+6. Then reload the page and read the changed fields again. If a field does not hold the NEW text, stop the whole job and tell me.
+7. If the browser shows a box, for example "Leave site?", or a page asks me to log in, stop and tell me.
+8. Do not open Orders, Remittance, Coupons or Settings. Do not report any password, key or token.
 
 BEFORE EACH "SAVE PRODUCT"
-On each product where the save button is "Save product", before the table, read three fields and report their values: "Organic certification, Scheme", "Organic certification, Certificate number" and "Listing information, Best before (days from packing)". If Scheme is not "None" while the certificate number is empty, or if Best before is empty, the shop will refuse the save. In that case do not ask for my yes: tell me which field stops the save, type nothing on that product, and go to the next product.
+On each product where the save button is "Save product", first read three fields and note their values for the list at the end: "Organic certification, Scheme", "Organic certification, Certificate number" and "Listing information, Best before (days from packing)". If Scheme is not "None" while the certificate number is empty, or if Best before is empty, the shop will refuse the save. In that case type nothing on that product, put it in the list at the end as SKIPPED with the field that stops the save, and go to the next page.
 
 PAGE 1 of 4. Open the product "Stone-ground Turmeric Powder" (address /admin/products/1).
 The fields are in the product form, above "Story sections". The save button is "Save product".
@@ -372,7 +373,7 @@ OLD: Whole turmeric fingers, boiled and sun-cured on our farm. Unpolished and un
 NEW: Whole turmeric fingers, boiled and sun-cured on the farm. Unpolished and uncoloured, ready to grind at home as you need it. Curcumin lab-tested.
 
 PAGE 3 of 4. Open the page /admin/pages/turmeric.
-First read the status line at the top of the page. If it says "Unpublished changes", stop and tell me before anything else. The save button is "Save draft". Do not press "Publish". If the message after the save ends with "ready to publish.", tell me "Draft saved, press Publish now" and wait until I answer "published". Then reload the page and tell me what the status line says. If the message is anything else, copy it with the list at the top of the page, and stop.
+First read the status line at the top of the page. If it says "Unpublished changes", do not change this page: put it in the list at the end as SKIPPED and go to the next page. The save button is "Save draft". Do not press "Publish": I press it myself at the end. If the message after the save does not end with "ready to publish.", copy it with the list at the top of the page, and stop the whole job.
 
 Field: 1. Search appearance, field "Search description"
 OLD: Turmeric boiled and sun-cured on our farm, then ground slowly on stone so it keeps its aroma. Powder and whole fingers, curcumin lab-tested.
@@ -383,7 +384,7 @@ OLD: Turmeric from our farm
 NEW: Turmeric from our farm in Wada and our partner's farm in Gujarat
 
 PAGE 4 of 4. Open the page /admin/pages/spices.
-First read the status line at the top of the page. If it says "Unpublished changes", stop and tell me before anything else. The save button is "Save draft". Do not press "Publish". If the message after the save ends with "ready to publish.", tell me "Draft saved, press Publish now" and wait until I answer "published". Then reload the page and tell me what the status line says. If the message is anything else, copy it with the list at the top of the page, and stop.
+First read the status line at the top of the page. If it says "Unpublished changes", do not change this page: put it in the list at the end as SKIPPED and go to the next page. The save button is "Save draft". Do not press "Publish": I press it myself at the end. If the message after the save does not end with "ready to publish.", copy it with the list at the top of the page, and stop the whole job.
 
 Field: 1. Search appearance, field "Search title"
 OLD: Spices from Our Farm | HariBhari
@@ -401,12 +402,12 @@ Field: 4. Page sections, Stone-grinding note, field "Note"
 OLD: Red chilli from our farm is coming soon.
 NEW: Red chilli from our partner's farm in Gujarat is coming soon.
 
-END. Give me one list: each page, saved or not saved, and each field that was DIFFERENT.
+END. Give me one list: each page (saved, not saved or SKIPPED), the message after each save, each field you changed, and each field that was DIFFERENT. Then tell me which pages hold a draft that waits for my "Publish".
 ```
 
 ### Prompt B5. Dals: the category and the story part of the four products
 
-The category text and the story part of tur, urad, moong and masoor dal.
+The category text and the story part of tur, urad, moong and masoor dal. Without the yes on each page (Ankur, 4 December 2026). Each save goes live at once.
 
 | Admin page | Fields to change | Save button |
 |---|---|---|
@@ -417,18 +418,17 @@ The category text and the story part of tur, urad, moong and masoor dal.
 | The product "Masoor Dal (Red Split), Unpolished" | 7 | Save story |
 
 ```
-You are working in my Chrome. I am logged in to https://haribhari.com/admin. Your job: change the text of the fields listed below, and nothing else.
+You are working in my Chrome. I am logged in to https://haribhari.com/admin. Your job: change the text of the fields listed below, and nothing else. Do not wait for me between pages: save each page and go to the next one. Stop only where a rule below says stop.
 
 RULES
 1. Work on one admin page at a time, in the order given.
-2. Before you type anything on a page, read each listed field. Show me a table with three columns: the field, the text in it now, the new text. If the text in a field is not the same as OLD below, write DIFFERENT in the table, show me the whole text of that field, and leave that field out of the job. For a field marked (one sentence), OLD is one sentence inside a longer text: the field passes if it holds that sentence, word for word.
-3. Then ask me "Yes to save this page?" and wait. Do not type or press anything until I answer yes. If I answer no, go to the next page.
-4. After my yes, put the NEW text in each field. In a field marked (one sentence), change only that sentence. Keep every other character of that field, with its empty lines and its ** marks.
-5. Press only the save button named for that page. Never press Publish, Remove, a button marked with a cross, a button that starts with "+ Add", Upload or Preview. Do not change a price, a stock number, a pack size, a photo or a status. Change no field that is not listed below.
-6. After the save, copy the message shown next to the button, word for word. If it says "Not saved", copy every message at the top of the page, stop the whole job and do not open another page.
-7. Then reload the page, read the changed fields again and tell me whether each one holds the NEW text.
-8. If the browser shows a box, for example "Leave site?", or a page asks me to log in, stop and tell me.
-9. Do not open Orders, Remittance, Coupons or Settings. Do not report any password, key or token.
+2. Before you type anything on a page, read each listed field. If the text in a field is not the same as OLD below, do not change that field: leave it as it is, and put it in the list at the end as DIFFERENT, with its whole text. For a field marked (one sentence), OLD is one sentence inside a longer text: the field passes if it holds that sentence, word for word.
+3. Do not ask me for a yes. Put the NEW text in each field that passed. In a field marked (one sentence), change only that sentence. Keep every other character of that field, with its empty lines and its ** marks. If no field on a page passed, do not press the save button on that page.
+4. Press only the save button named for that page. Never press Publish, Remove, a button marked with a cross, a button that starts with "+ Add", Upload or Preview. Do not change a price, a stock number, a pack size, a photo or a status. Change no field that is not listed below.
+5. After the save, copy the message shown next to the button, word for word. If it says "Not saved", copy every message at the top of the page, stop the whole job and do not open another page.
+6. Then reload the page and read the changed fields again. If a field does not hold the NEW text, stop the whole job and tell me.
+7. If the browser shows a box, for example "Leave site?", or a page asks me to log in, stop and tell me.
+8. Do not open Orders, Remittance, Coupons or Settings. Do not report any password, key or token.
 
 PAGE 1 of 5. Open the page /admin/categories, the box "Dals & Pulses".
 Change only this box. The save button is "Save Dals & Pulses".
@@ -573,7 +573,7 @@ Field: Origin & grower, grower field "Place"
 OLD: Wada, Palghar (Maharashtra)
 NEW: Wada (Palghar) and Sankrola (Junagadh, Gujarat)
 
-END. Give me one list: each page, saved or not saved, and each field that was DIFFERENT.
+END. Give me one list: each page (saved, not saved or SKIPPED), the message after each save, each field you changed, and each field that was DIFFERENT.
 ```
 
 ### Prompt B6. Groundnut and dal products: the product form
@@ -590,24 +590,23 @@ The summary, description, search description and the row "Grown at" of six produ
 | The product "Masoor Dal (Red Split), Unpolished" | 4 | Save product |
 
 ```
-You are working in my Chrome. I am logged in to https://haribhari.com/admin. Your job: change the text of the fields listed below, and nothing else.
+You are working in my Chrome. I am logged in to https://haribhari.com/admin. Your job: change the text of the fields listed below, and nothing else. Do not wait for me between pages: save each page and go to the next one. Stop only where a rule below says stop.
 
 RULES
 1. Work on one admin page at a time, in the order given.
-2. Before you type anything on a page, read each listed field. Show me a table with three columns: the field, the text in it now, the new text. If the text in a field is not the same as OLD below, write DIFFERENT in the table, show me the whole text of that field, and leave that field out of the job. For a field marked (one sentence), OLD is one sentence inside a longer text: the field passes if it holds that sentence, word for word.
-3. Then ask me "Yes to save this page?" and wait. Do not type or press anything until I answer yes. If I answer no, go to the next page.
-4. After my yes, put the NEW text in each field. In a field marked (one sentence), change only that sentence. Keep every other character of that field, with its empty lines and its ** marks.
-5. Press only the save button named for that page. Never press Publish, Remove, a button marked with a cross, a button that starts with "+ Add", Upload or Preview. Do not change a price, a stock number, a pack size, a photo or a status. Change no field that is not listed below.
-6. After the save, copy the message shown next to the button, word for word. If it says "Not saved", copy every message at the top of the page, stop the whole job and do not open another page.
-7. Then reload the page, read the changed fields again and tell me whether each one holds the NEW text.
-8. If the browser shows a box, for example "Leave site?", or a page asks me to log in, stop and tell me.
-9. Do not open Orders, Remittance, Coupons or Settings. Do not report any password, key or token.
+2. Before you type anything on a page, read each listed field. If the text in a field is not the same as OLD below, do not change that field: leave it as it is, and put it in the list at the end as DIFFERENT, with its whole text. For a field marked (one sentence), OLD is one sentence inside a longer text: the field passes if it holds that sentence, word for word.
+3. Do not ask me for a yes. Put the NEW text in each field that passed. In a field marked (one sentence), change only that sentence. Keep every other character of that field, with its empty lines and its ** marks. If no field on a page passed, do not press the save button on that page.
+4. Press only the save button named for that page. Never press Publish, Remove, a button marked with a cross, a button that starts with "+ Add", Upload or Preview. Do not change a price, a stock number, a pack size, a photo or a status. Change no field that is not listed below.
+5. After the save, copy the message shown next to the button, word for word. If it says "Not saved", copy every message at the top of the page, stop the whole job and do not open another page.
+6. Then reload the page and read the changed fields again. If a field does not hold the NEW text, stop the whole job and tell me.
+7. If the browser shows a box, for example "Leave site?", or a page asks me to log in, stop and tell me.
+8. Do not open Orders, Remittance, Coupons or Settings. Do not report any password, key or token.
 
 BEFORE EACH "SAVE PRODUCT"
-On each product, before the table, read three fields and report their values: "Organic certification, Scheme", "Organic certification, Certificate number" and "Listing information, Best before (days from packing)".
-- If Best before is empty, the shop will refuse the save. Do not ask for my yes: tell me, type nothing on that product, and go to the next product.
-- If Scheme is not "None" and the certificate number is empty: add one more row to the table, field "Scheme", new value "None". After my yes, choose "None" in the list "Scheme" before you press the save button. I decided this on 4 December 2026: no scheme is named until the certificate is issued.
-- If the certificate number is not empty, do not change Scheme. Show its value in the table.
+On each product, first read three fields and note their values for the list at the end: "Organic certification, Scheme", "Organic certification, Certificate number" and "Listing information, Best before (days from packing)".
+- If Best before is empty, the shop will refuse the save. Type nothing on that product, put it in the list at the end as SKIPPED, and go to the next product.
+- If Scheme is not "None" and the certificate number is empty: choose "None" in the list "Scheme" before you press the save button, and say so in the list at the end. I decided this on 4 December 2026: no scheme is named until the certificate is issued.
+- If the certificate number is not empty, do not change Scheme. Give its value in the list at the end.
 
 PAGE 1 of 6. Open the product "Cold-Pressed Groundnut Oil (Girnar 4)" (address /admin/products/6).
 The fields are in the product form, above "Story sections". The save button is "Save product".
@@ -731,7 +730,7 @@ Field: Search appearance, field "Meta description (optional)"
 OLD: Red split masoor dal grown by HariLeaf Farms in Wada, Palghar, left unpolished. Cooks in minutes with little or no soaking. 500 g and 1 kg packs.
 NEW: Red split masoor dal from our farm in Wada (Palghar) and our partner's farm in Gujarat, left unpolished. Cooks in minutes, with little or no soaking.
 
-END. Give me one list: each page, saved or not saved, and each field that was DIFFERENT.
+END. Give me one list: each page (saved, not saved or SKIPPED), the message after each save, each field you changed, and each field that was DIFFERENT.
 ```
 
 ## 8. Lines that the admin pages cannot change
@@ -740,12 +739,14 @@ These come from the shop's code. They need a pull request, and Ankur's yes to me
 
 | Where | Line | Point | State |
 |---|---|---|---|
-| Every product page, the small line over "About …" | "From our farm" | Wrong for groundnut oil and raw groundnuts. Half right for turmeric and dals. New line: "From the farm" | Ankur said yes on 4 December 2026 to prepare it. Pull request 17 of the shop (`harileaf/haribhari`) is open. It is **not merged**: it waits for Ankur's "yes to merge" |
+| Every product page, the small line over "About …" | "From our farm" | Wrong for groundnut oil and raw groundnuts. Half right for turmeric and dals. New line: "From the farm" | **Done and live.** Pull request 17 of the shop (`harileaf/haribhari`) was merged on 4 December 2026 after Ankur's "Yes to merge" |
 | `/oils-oilseeds/` and `/dals-pulses/`, the small line over the title | "Grown by HariLeaf Farms" | Ankur decides whether this name also covers food from our partner's farm | Open. Not in pull request 17 |
 
-What a visitor sees after the merge of pull request 17: on every product page the small line over "About …" reads "From the farm". Nothing else changes.
+What a visitor sees since the merge: on every product page the small line over "About …" reads "From the farm". Nothing else changed.
 
-Checked before the pull request: a new browser test (written first, it failed on "From our farm" and passes after the change), 371 of 371 tests, the type check with 0 errors, and a complete build.
+Checked before the merge: a new browser test (written first, it failed on "From our farm" and passes after the change), 371 of 371 tests, the type check with 0 errors, a complete build, and the three checks on GitHub.
+
+Checked on the live shop after the deploy, in a clean browser with styles loaded: the 18 pages that the header and footer link to and the 11 product pages on `/shop/`, 29 pages in all. Each answered 200, loaded its styles, had no failed request and did not scroll sideways. The visitor-count script of Cloudflare, which the cart page blocks on purpose, was not counted as a failed request. All 11 product pages show "From the farm". On a 320 px phone the line stays on one line. Not checked: the checkout page and the pages behind a login.
 
 ## 9. Still open with Ankur
 
@@ -754,14 +755,14 @@ Checked before the pull request: a new browser test (written first, it failed on
 3. The spelling of the Grievance Officer's surname in Settings.
 4. Best-before days of groundnut oil and raw groundnuts (part 3). The field "Scheme" is decided: "None".
 5. Order emails. The first page of `/admin` shows no failed task. On 4 December 2026 haribhari.com still has no mail records for Resend (no sender key, no `send` name, no DMARC, no MX). The shop's code skips an order email without an error when the key `RESEND_API_KEY` is not set. So the two facts fit one reading: the key is not set on the live shop, and no order email goes out. To confirm: in Cloudflare, open the shop's project, then Settings, then Variables and Secrets, and see whether the name `RESEND_API_KEY` is in the list. Look at the name only. Do not copy the value anywhere. The steps to set up Resend are in `Email addresses and enquiry forms.md`, part 2.
-6. A line on `/turmeric/` and on the two turmeric products: "Orders are packed at our Mumbai unit". The About page says food is packed at the farm. Ankur says which is right.
+6. Packing place. A line on `/turmeric/` and on the two turmeric products says "Orders are packed at our Mumbai unit". The About page says food is packed at the farm. Ankur's answer of 4 December 2026: both are right. Orders are packed in Gujarat, at Pinjal or in Mumbai, by work load. No text was changed for this. Each of the two lines names one place, so neither is true for every order. A line that is true for every order: "Orders are packed at the farm or at our Mumbai unit and shipped by courier to most pincodes in India." It waits for Ankur's yes. A point for Ankur and the food-licence consultant: FSSAI registers or licenses each place where food is packed, and the pack names the packer and its address. Ask whether all three places are covered, and which address each pack must carry.
 7. Customer care phone in Settings holds one number. Ankur decides whether product pages should show both numbers.
 
 ## Check before sending
 
 - Open placeholders: none.
-- Waiting for Ankur: his run of B2 to B6, with his yes on each page; the best-before days of two products; his "yes to merge" for pull request 17; points 1 to 7 of part 9.
+- Waiting for Ankur: his run of B2 to B6, with his yes on each page; the best-before days of two products; points 1 to 7 of part 9.
 - Assumptions: the stored text of the groundnut and dal products is the text of the seed files. The live pages show the same words, so this holds unless a field was edited in a way the page does not show. Rule 2 of each prompt catches a field that differs.
-- Facts to verify: prompt B4 writes that the turmeric from both farms is the Salem variety (Ankur, 3 December). The page already says "grown without synthetic fertilisers or pesticides" for all turmeric. Ankur confirms that this holds for the turmeric of the Sankrola farm too.
+- Facts confirmed for prompt B4: the turmeric from both farms is the Salem variety (Ankur, 3 December 2026). The turmeric from our partner's farm in Gujarat is also grown without synthetic fertilisers or pesticides (Ankur, 4 December 2026). So B4 can run as written.
 - Not checked: the admin pages themselves. Chrome is not connected to this session. The names of fields and buttons were read from the shop's code.
 - Attachments: none.
