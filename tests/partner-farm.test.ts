@@ -37,3 +37,27 @@ describe("our partner's farm in Gujarat", () => {
     expect(wrong).toEqual([]);
   });
 });
+
+// What the owner told us on 3 December 2026. Change a line here only when he says the fact has changed.
+describe('where turmeric and ghee come from', () => {
+  const page = (file: string): string => {
+    const found = pages.find((p) => p.file === file);
+    if (!found) throw new Error(`there is no page ${file}`);
+    return found.text.replace(/\r\n/g, '\n');
+  };
+
+  it('says turmeric is grown on both farms and is not a crop that is only sown', () => {
+    expect(page('how-we-farm.astro')).toContain("It is grown on our farm at Pinjal and on our partner's farm at {PARTNER_FARM_PLACE}");
+    expect(page('produce.astro')).toContain('The turmeric is grown there and on our farm at Pinjal.');
+    for (const file of ['how-we-farm.astro', 'produce.astro']) expect(page(file), file).not.toMatch(/sown turmeric/i);
+  });
+
+  it("says the ghee is made on our partner's farm today, and at Pinjal only as a plan", () => {
+    const text = page('how-we-farm.astro');
+    expect(text).toContain("Today it is made on our partner's farm at {PARTNER_FARM_SHORT}, from the milk of the Gir cows kept there.");
+    // "our Gir cows" is true only of Pinjal, and ghee at Pinjal has not started.
+    const ours = text.split('\n').filter((line) => /\bour (Gir|desi) cows/i.test(line));
+    expect(ours).toHaveLength(1);
+    expect(ours[0]).toMatch(/We expect to start making ghee at Pinjal/);
+  });
+});

@@ -6,7 +6,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { COMPANY_CARD_ORDER, PRODUCT_CARDS, PRODUCT_CARD_ORDER, productCardSrc, type ProductCard, type ProductCardName } from '../src/lib/product-cards';
+import { COMPANY_CARD_ORDER, MAKING_CARD_ORDER, PRODUCT_CARDS, PRODUCT_CARD_ORDER, productCardSrc, type ProductCard, type ProductCardName } from '../src/lib/product-cards';
 
 const PUBLIC = fileURLToPath(new URL('../public', import.meta.url));
 const names = Object.keys(PRODUCT_CARDS) as ProductCardName[];
@@ -34,9 +34,10 @@ function words(c: ProductCard): string {
 
 describe('product cards', () => {
   it('lists every card once, in order', () => {
-    expect([...PRODUCT_CARD_ORDER, ...COMPANY_CARD_ORDER].sort()).toEqual([...names].sort());
+    expect([...PRODUCT_CARD_ORDER, ...COMPANY_CARD_ORDER, ...MAKING_CARD_ORDER].sort()).toEqual([...names].sort());
     expect(PRODUCT_CARD_ORDER).toHaveLength(6);
     expect(COMPANY_CARD_ORDER).toHaveLength(4);
+    expect(MAKING_CARD_ORDER).toEqual(['ghee']);
   });
 
   it('has a file in both formats for every width, and no file the list does not name', () => {

@@ -1,6 +1,6 @@
 /**
- * The HariBhari cards (infographics): six product cards and four company cards (objective, vision,
- * approach, practice). They are shown through <ProductRangeCard name="…" />.
+ * The HariBhari cards (infographics): six product cards, four company cards (objective, vision,
+ * approach, practice) and one making card (bilona ghee). They are shown through <ProductRangeCard name="…" />.
  *
  * The pictures are in public/images/infographics/ as <file>-<width>.avif and <file>-<width>.webp.
  * The owners made the cards on 30 November 2026. Search engines and screen readers cannot read
@@ -258,9 +258,27 @@ export const PRODUCT_CARDS = {
       { name: 'Rice', detail: 'Cut by hand, dried in the sun, milled once.' },
       { name: 'Turmeric', detail: 'Boiled, dried in the sun, ground slowly on a stone chakki.' },
       { name: 'Groundnut oil', detail: 'Pressed cold. Not refined.' },
-      { name: 'Ghee', detail: 'Milk of our Gir cows and desi cows. Churned by hand by the bilona method.' },
+      { name: 'Ghee', detail: 'Curd set in a clay pot. Churned by hand by the bilona method.' },
       { name: 'Mangoes', detail: 'Picked by hand and ripened in hay, without carbide.' },
     ],
+  },
+  // The making card, made on 3 December 2026 from the owner's answers of that day.
+  // It says where the ghee is made today. Change the card when ghee is also made at Pinjal.
+  ghee: {
+    ...size,
+    file: 'haribhari-bilona-ghee',
+    title: 'Bilona ghee',
+    alt: 'HariBhari card, bilona ghee in six steps: milk of Gir cows boiled and cooled, set to curd overnight in a clay pot, churned by hand, and the butter heated over a fire of dried cow dung cakes',
+    caption: 'How we make it, from the milk of Gir cows.',
+    items: [
+      { name: 'The milk', detail: 'Whole milk of Gir cows is boiled, then cooled to lukewarm, about 38 to 42 °C.' },
+      { name: 'The starter', detail: "A little of the previous day's curd (melvan) is mixed in: 1 to 2 teaspoons a litre." },
+      { name: 'Set in a clay pot', detail: 'The milk sets overnight in an unglazed clay pot (matka), for 8 to 12 hours.' },
+      { name: 'Churned by hand', detail: 'Before sunrise, the curd is churned with a wooden ravai until the butter comes out.' },
+      { name: 'Heated slowly', detail: 'The butter is heated in a clay pot, over a fire of dried cow dung cakes, until it becomes ghee.' },
+      { name: 'Packed in tins', detail: 'In 5 kg, 10 kg and 15 kg tins (dabbas).' },
+    ],
+    extra: "Made on our partner's farm at Sankrola, Junagadh district, Gujarat.",
   },
 } as const satisfies Record<string, ProductCard>;
 
@@ -271,6 +289,9 @@ export const PRODUCT_CARD_ORDER: readonly ProductCardName[] = ['range', 'oils', 
 
 /** The company cards, in the order a reader should meet them. */
 export const COMPANY_CARD_ORDER: readonly ProductCardName[] = ['objective', 'vision', 'approach', 'practice'];
+
+/** The making cards: how one food is made, step by step. */
+export const MAKING_CARD_ORDER: readonly ProductCardName[] = ['ghee'];
 
 /** Address of one file of a card. */
 export function productCardSrc(name: ProductCardName, width: number, ext: 'avif' | 'webp'): string {

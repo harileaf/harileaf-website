@@ -6,6 +6,7 @@ import Block from '../components/blocks/Block.astro';
 import Card from '../components/blocks/Card.astro';
 import LinkButton from '../components/blocks/LinkButton.astro';
 import FarmPhoto from '../components/blocks/FarmPhoto.astro';
+import ProductRangeCard from '../components/blocks/ProductRangeCard.astro';
 import { LINES, PARTNER_FARM_PIN, PARTNER_FARM_PLACE, PARTNER_FARM_SHORT, SHOP_URL } from '../lib/facts';
 import { FARM_PHOTOS } from '../lib/farm-photos';
 
@@ -98,7 +99,7 @@ const riceSeason = [
         </ol>
       </Card>
       <Card title="Turmeric: boiled, sun-cured, stone-ground" href={`${SHOP_URL}turmeric/`} linkLabel="Turmeric at the shop">
-        <p>The turmeric is the Salem variety. It comes from our partner's farm at {PARTNER_FARM_PLACE}, in the Saurashtra region (PIN {PARTNER_FARM_PIN}).</p>
+        <p>The turmeric is the Salem variety. It is grown on our farm at Pinjal and on our partner's farm at {PARTNER_FARM_PLACE}, in the Saurashtra region (PIN {PARTNER_FARM_PIN}).</p>
         <ol class="list-decimal space-y-1 pl-5">
           <li>The rhizomes are dug about nine months after planting.</li>
           <li>The fingers are boiled until just soft.</li>
@@ -106,7 +107,7 @@ const riceSeason = [
           <li>Small lots are ground slowly on a stone chakki, so the powder stays cool.</li>
         </ol>
         <p>Nothing is added: no colour and no fillers.</p>
-        <p>We have also sown turmeric at Pinjal. We expect the first harvest from February 2027.</p>
+        <p>Turmeric from both farms is available now. We expect more from February 2027.</p>
       </Card>
       <Card title="Groundnut oil: pressed cold" href={`${SHOP_URL}groundnut-oil/`} linkLabel="Groundnut oil at the shop">
         <p>The cold-pressed oil comes from our partner's farm at {PARTNER_FARM_SHORT}.</p>
@@ -125,17 +126,24 @@ const riceSeason = [
         <p>No carbide is used.</p>
       </Card>
       <Card title="Ghee: the bilona method">
-        <p>We make ghee in limited quantity by the bilona method, from the milk of our Gir cows and desi cows.</p>
+        <p>We make ghee in limited quantity by the bilona method. Today it is made on our partner's farm at {PARTNER_FARM_SHORT}, from the milk of the Gir cows kept there.</p>
         <ol class="list-decimal space-y-1 pl-5">
-          <li>The milk is set to curd.</li>
-          <li>The curd is churned by hand to bring out the butter.</li>
-          <li>The butter is heated slowly over a fire of dried cow dung cakes until it becomes ghee.</li>
+          <li>Whole milk is boiled, then cooled until it is lukewarm, about 38 to 42 °C.</li>
+          <li>A little of the previous day's curd (melvan) is mixed in: 1 to 2 teaspoons for each litre.</li>
+          <li>The milk sets overnight in an unglazed clay pot (matka), for 8 to 12 hours.</li>
+          <li>Before sunrise, the curd is churned by hand with a wooden ravai until the butter comes out.</li>
+          <li>The butter is heated slowly in a clay pot, over a fire of dried cow dung cakes, until it becomes ghee.</li>
         </ol>
         <p>The ghee is packed in 5 kg, 10 kg and 15 kg tins (dabbas).</p>
+        <p>We expect to start making ghee at Pinjal as well by March 2027, from the milk of our Gir cows and desi cows.</p>
       </Card>
       <Card title="Every pack is dated">
         <p>Each pack carries a batch code and the date it was packed or pressed. A buyer can see which lot a pack came from.</p>
       </Card>
+    </div>
+    <div class="mt-12 max-w-md">
+      <h3 class="mb-4 text-xl font-bold text-on-surface">The ghee steps on one card</h3>
+      <ProductRangeCard name="ghee" sizes="(min-width: 640px) 448px, 100vw" />
     </div>
   </Block>
 

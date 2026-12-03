@@ -22,7 +22,8 @@ export const OFFICE = 'Borivali, Mumbai, Maharashtra, India';
 /**
  * Our partner's farm in Gujarat (owner, 3 December 2026). The land belongs to a partner
  * and its lease to the company is in progress, so a page calls it "our partner's farm",
- * never "our farm". Turmeric, cumin, red chilli, groundnuts and the cold-pressed oil come from it.
+ * never "our farm". Cumin, red chilli, groundnuts and the cold-pressed oil come from it, and the ghee
+ * is made there today. Turmeric and the dals are grown there and at Pinjal.
  */
 export const PARTNER_FARM_PLACE = 'Sankrola village, Bhesan taluka, Junagadh district, Gujarat';
 export const PARTNER_FARM_SHORT = 'Sankrola, Junagadh district, Gujarat';
