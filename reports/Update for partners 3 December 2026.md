@@ -2,6 +2,8 @@
 
 Status: READY TO SEND
 
+Note of 3 December 2026, later the same day: Ankur sent this update to the partners on WhatsApp. After that he corrected three facts. The points below now carry the corrected facts. A partner who read the earlier text has the older wording of points 3, 4 and 5.
+
 We now have two websites. Both are live.
 
 - **harileaf.org** is the company site. It is written for investors, bulk buyers and land owners.
@@ -36,9 +38,9 @@ We now have two websites. Both are live.
 
 1. Paddy is cut by hand, dried in the sun and milled once.
 2. The seed for red rice, okra and Karjat 3 rice is selected seed from the Konkan Krishi Vidyapeeth.
-3. Turmeric is the Salem variety. Turmeric, cumin, red chilli, groundnuts and the cold-pressed groundnut oil come from our partner's farm in Gujarat. Dals come from that farm and from Pinjal.
-4. Turmeric, pepper and cumin are sown at Pinjal. We expect the first harvest from February 2027.
-5. Ghee is made by the bilona method from the milk of our Gir cows and desi cows, and churned by hand. It is not on sale on the site yet.
+3. Turmeric is the Salem variety. It is grown at Pinjal and on our partner's farm in Gujarat, and turmeric from both farms is available now. Cumin, red chilli, groundnuts and the cold-pressed groundnut oil come from our partner's farm in Gujarat. Each dal is grown on both farms.
+4. Pepper and cumin are sown at Pinjal. We expect their first harvest from February 2027. We expect more turmeric from February 2027.
+5. Ghee is made by the bilona method and churned by hand. Today it is made on our partner's farm in Gujarat, from the milk of the Gir cows kept there. We expect to start making it at Pinjal as well by March 2027. It is not on sale on the site yet.
 6. Kesar mangoes are picked by hand and ripened in hay, without carbide.
 
 ## Words we do not use, and why

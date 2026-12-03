@@ -1,6 +1,6 @@
 // Turns infographic.html into PNG files.
 // Run from the repository folder:  node "reports/HariBhari infographic/render.mjs"
-// To draw only the four company cards (objective, vision, approach, practice), add the word: company
+// To draw only the four company cards (objective, vision, approach, practice) and the ghee card, add the word: company
 // It needs the internet once, to load the Manrope font.
 import { chromium } from 'playwright';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -10,8 +10,8 @@ import { mkdirSync } from 'node:fs';
 const dir = dirname(fileURLToPath(import.meta.url));
 const page_url = pathToFileURL(join(dir, 'infographic.html')).href;
 const names = ['0-product-range', '1-oils-oilseeds', '2-rice-grains', '3-dals-pulses', '4-spices-masalas', '5-seasonal-fruits',
-  '6-our-objective', '7-our-vision', '8-our-approach', '9-our-practice'];
-// Cards 6 to 9 are the company cards.
+  '6-our-objective', '7-our-vision', '8-our-approach', '9-our-practice', '10-bilona-ghee'];
+// Cards 6 to 9 are the company cards. Card 10 tells how the bilona ghee is made.
 const companyOnly = process.argv[2] === 'company';
 
 let browser;

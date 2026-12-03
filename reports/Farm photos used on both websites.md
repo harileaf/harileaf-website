@@ -1,16 +1,104 @@
 # Farm photos used on both websites
 
-Date: 2 December 2026. For Ankur and Nishit.
+Date: 2 December 2026, with the photos of 3 December added on top. For Ankur and Nishit.
 
 ## In short
 
-- 79 photos and 3 videos were checked in the 11 folders.
+- **3 December 2026:** 56 more photos were checked and 8 are used. harileaf.org shows 24 farm photos on six pages. The shop's `/rice/` shows 6 farm photos (pull request 14, merged on Ankur's yes). Both are live. The details are in the next section.
+- 2 December 2026: 79 photos and 3 videos were checked in the 11 folders.
 - **harileaf.org: 19 photos on six pages. Live.** 17 went live first. Two more (threshing, winnowing) were added the same evening, after Ankur said the workers agree.
 - **haribhari.com: 4 photos on four pages, in pull request https://github.com/harileaf/haribhari/pull/3.** Merged on 2 December 2026 at 23:24 India time (merge commit `040c1fc`), on Ankur's word "merge now". GitHub's own check could not start that evening because GitHub had an outage; the same five steps passed on this computer before the merge. **Live since 2 December 2026, 23:45 India time.** GitHub's publish job first failed at its last step: Cloudflare's API answered "unknown error" (code 10002). The same job was run again with no change and passed. Checked from outside at 23:46: all four pages show the photos, and the 24 photo files answer with the right type and the 30-day cache rule.
 - The 3 videos are cleared for Instagram Reels and YouTube Shorts. They are not on the websites, because they are too small for a web page.
 - Three subjects you named were not in the folders: organic manure making, land preparation for Patasha muskmelon, raw groundnuts.
 
-## What was done to each photo
+## Added on 3 December 2026: the folder "other images"
+
+Ankur added 56 photos in `Pinjal, Vada\Social Media\Images\other images` and asked for the fitting ones to be polished and placed on both sites. Every photo was looked at. Eight are used.
+
+### In short
+
+- **harileaf.org: live.** Seven new photos. Two of them took the place of older photos, so the site shows 24 farm photos on six pages (it showed 19).
+- **haribhari.com: live.** Pull request 14 (https://github.com/harileaf/haribhari/pull/14) was merged on 3 December 2026, on Ankur's yes (merge commit `8352aec`). Five new photos show on `/rice/`.
+- All source files are named `WhatsApp Image 2026-12-03 at <time>.jpeg`. The tables give the time.
+
+### What was done to each photo
+
+1. **Crop**, to the shape of its place on the page (2:1 for the wide places, 4:3 for the others). Things at the edge were cut off: a fence corner, a tub, a person's shawl, a building edge.
+2. **Light and colour.** Brightness range, a lift of the dark areas, a little contrast, the sky a little darker so the clouds show. The green of the rice seedlings and the blue of the plastic sheet were reduced, because the phone had made them too strong.
+3. **Nothing was added and nothing was removed.** No part of any photo is AI-made.
+4. **Size and format.** AVIF, with WebP for older browsers, in two to four widths from 480 px to 1600 px. One AVIF file is 19 KB to 224 KB.
+5. **Location data.** The source files had none. The published files have none.
+
+### Table 3: harileaf.org (live, commits `5199a49`, `4e0e989`, `e4ab4b1` and `f860ea3`)
+
+| # | Page | Place on the page | The photo shows | Source (time in the file name) | Published file name |
+|---|---|---|---|---|---|
+| 1 | `https://harileaf.org/how-we-farm/` | Rice season, photo 1 (wide) | The plot flooded and worked into mud, under monsoon clouds | 12.17.16 PM | `paddy-plot-puddled-monsoon` |
+| 2 | `https://harileaf.org/how-we-farm/` | Rice season, photo 2 | Rice seedlings growing as a green carpet beside a paved path | 12.17.51 PM | `rice-nursery-seedlings` |
+| 3 | `https://harileaf.org/how-we-farm/` | Rice season, photo 6 (wide) | The ripe golden field | 11.42.11 AM | `paddy-field-ripe` |
+| 4 | `https://harileaf.org/how-we-farm/` | Rice season, photo 8 | Sheaves of cut paddy stacked in the field at dusk | 11.40.45 AM | `paddy-sheaves-stacked-dusk` |
+| 5 | `https://harileaf.org/how-we-farm/` | Rice season, photo 11 (wide) | A worker spreading threshed paddy to dry on a sheet | 11.42.21 AM | `paddy-drying-in-sun` |
+| 6 | `https://harileaf.org/our-farm/` | Under the table of facts | The Pinjal river, with cattle grazing on the bank | 12.16.50 PM | `river-view-pinjal` |
+| 7 | `https://harileaf.org/how-we-farm/` | Rice season, photo 7 | Two workers cutting ripe paddy by hand | 11.40.58 AM | `paddy-cutting-by-hand` |
+
+The rice season on `/how-we-farm/` now has 12 photos, in this order: field preparation, nursery, seedling mats, transplanting, ripening, the ripe field, harvest, stacking, threshing, winnowing, drying, the grain. On a desktop three of them are wide, and every photo in a row has the same height.
+
+Three older entries changed:
+
+- Row 10 of Table 1 (`paddy-sheaves-stack`, the heap on a blue sheet) is no longer on the site. The new stack photo took its place, and its four files were removed.
+- Row 6 of Table 1 (the seedling mats in a crate): the caption is now "Seedling mats: the seedlings are rolled with their soil, ready to go to the field."
+- Row 9 of Table 1 (`rice-harvest-reaper`) is no longer on the site. The paddy is cut by hand, and the reaper in that photo cleared grass. The photo of cutting by hand took its place, and its four files were removed.
+
+One fault was found and repaired on the way. Five older photos (home page, `/our-farm/`, `/technology/`) lost their reserved space until the photo arrived, so the page moved a little on a slow connection. Each photo now keeps its space. A test guards this.
+
+Checked after publishing, in a clean browser: all 12 pages at 1366, 390 and 320 px. Each page answers 200, loads its styles, has no failed file, does not scroll sideways, and every farm photo loads. Every photo box has the same size before and after its photo loads.
+
+The same check was run again after the last publish of 3 December 2026 (commit `f860ea3`): 36 page loads, no problem. On a desktop the three photos beside a wide photo now load the 800 px file. Before, the browser took the 480 px file and enlarged it.
+
+### Table 4: haribhari.com (pull request 14, merged on 3 December 2026, live)
+
+| # | Page | Place on the page | The photo shows | Source (time in the file name) |
+|---|---|---|---|---|
+| 1 | `/rice/` | Beside "Grown in Wada, Palghar" | The flooded paddy plot under monsoon clouds | 12.17.24 PM |
+| 2 | `/rice/` | "Monsoon to milling", step 1 "A monsoon crop" | Workers transplanting rice, and a man with a tray of seedlings on his head | 12.17.37 PM |
+| 3 | `/rice/` | Step 2 "No synthetic inputs" | The ripe golden field | 11.42.11 AM |
+| 4 | `/rice/` | Step 3 "Cut by hand" | Two workers cutting ripe paddy by hand | 11.40.58 AM |
+| 5 | `/rice/` | Step 4 "Sun-dried" | A worker spreading paddy to dry on a sheet | 11.42.21 AM |
+| 6 | `/rice/` | Step 5 "Milled once" | Paddy in an open hand (already on the site, on a guide) | from 2 December |
+
+The rice page already had a place for a photo beside the story and on each step. A photo uploaded in the admin pages fills it. None was uploaded, so the steps showed as a plain list. With the pull request the page shows a farm photo from the code until a photo is uploaded. An uploaded photo still wins.
+
+The photo of the stacked sheaves (11.40.45 AM) is also in the shop's code. It shows only if a step is named with "sheaves", "bundled" or "stack".
+
+Checked on the live page on 3 December 2026 at 1366, 1024, 768, 390 and 320 px: all six photos load, every step name is inside its card, the page does not scroll sideways, and each photo box has the same size before and after its photo loads.
+
+### Left out, and why
+
+| Photos (time in the file name) | Why |
+|---|---|
+| 12.16.55 PM, 12.16.56 PM | Children are in the photos. |
+| 12.16.51 PM (paddy in bags) | The bags are reused sugar bags. They carry another company's name and its FSSAI licence number. |
+| The threshing and winnowing photos of this folder | Faces are clear, and the site already shows threshing and winnowing photos the workers agreed to. |
+| The photos taken at night, through a fence or from the road | Dark, or the fence fills the photo. |
+| The other photos | Near copies of a photo already used, or of one chosen above. Three are the sources of photos used since 2 December (the bund between two plots, the transplanting, the seedling mats). |
+
+### Ankur's answers of 3 December 2026
+
+1. **The river photo.** It is the Pinjal river. The caption now says "The Pinjal river, with cattle grazing on its bank."
+2. **The worker in the drying photo** has agreed to be shown.
+3. **The photo of cutting by hand** may be used, with the name printed on one T-shirt. It is now photo 7 of the rice season on harileaf.org and step 3 on the shop's rice page.
+4. Within two weeks the 7 staff of the farm get T-shirts printed with our brand name. Photos taken after that can take the place of this one.
+
+### Still to confirm
+
+1. **The nursery photo.** The caption says "Nursery: the rice seedlings grow close together, as a green carpet." Are these the seedlings in their nursery, before they are rolled into mats?
+2. **The drying photo.** It shows threshed paddy drying on a sheet. The sites also say the paddy dries in the sun before threshing. Is the paddy dried both times?
+
+---
+
+## The photos of 2 December 2026
+
+### What was done to each photo
 
 1. **Crop.** Each photo was cut to the shape of its place on the page. Things at the edge were cut off: a finger over the lens, a foot, the edge of a mat.
 2. **Light correction.** Brightness range, a small lift of dark areas, a little contrast, a little colour. For two photos the green was reduced, because the phone had made it too strong (methi beds, rice seedling mats).

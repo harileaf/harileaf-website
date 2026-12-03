@@ -6,7 +6,12 @@ Status: READY TO SEND. Read part 7 first: it is about order emails.
 
 Checked on 3 December 2026 in a clean browser, after the last publish. All 18 pages of the shop menu and all 12 pages of harileaf.org open with their styles and with no failed file.
 
-**haribhari.com** (pull requests 6 to 12 are merged)
+The last check was on the evening of 3 December 2026, after pull request 14 of the shop and commit `f860ea3` of harileaf.org: 18 shop pages and 12 harileaf.org pages, each at 1366, 390 and 320 px. Two small things were seen on the shop. Neither is new, and neither breaks a page:
+
+1. `/cart` blocks Cloudflare's visitor-count script by its own security rule. The page works. Visits to the cart are not counted in Cloudflare Web Analytics.
+2. `/refund-policy/` is 1 px too wide on a phone screen 320 px wide.
+
+**haribhari.com** (pull requests 6 to 14 are merged)
 
 - `/our-process/` tells how each food is made, step by step: rice, turmeric, groundnut oil, dals, mangoes, ghee, chilli and cumin.
 - `/shop/`, `/rice/`, `/spices/`, `/oils-oilseeds/`, `/dals-pulses/` and `/produce/` each show the product card of that group, with every word of the card as text.
@@ -17,6 +22,16 @@ Checked on 3 December 2026 in a clean browser, after the last publish. All 18 pa
 - The shop names the place of our partner's farm in Gujarat (pull request 11, fact 13): the foot of every page, the "Two farms" tile on the home page, `/about/`, `/our-process/`, the "Cumin and red chilli" card on `/spices/` and "The groundnuts" card on `/oils-oilseeds/`. Live on 3 December 2026.
 - On a phone screen 320 px wide, `/oils-oilseeds/`, `/dals-pulses/` and `/produce/` no longer scroll sideways. The nutrition table of the product card now scrolls inside the card (pull request 12).
 
+**Merged on 3 December 2026, on Ankur's yes.** No pull request is open.
+
+- Pull request 13 (https://github.com/harileaf/haribhari/pull/13), merge commit `9f15ff8`, live. It puts Ankur's answers of the afternoon of 3 December on the shop (facts 3, 4, 6, 7, 8, 14, 15 and 16 below).
+  - `/our-process/`: turmeric and dals are grown on both farms. Red chilli powder and cumin powder each have their own story, with the variety and the steps. Ghee has six steps and says where it is made today. A new card, "Bilona ghee", stands beside the ghee story.
+  - `/about/`: the ghee line of the card "Our practice" changes to "Curd set in a clay pot. Churned by hand by the bilona method." The farm paragraph names the farm of each food.
+  - Home page, the tile "Two farms": "Every pack names its farm." becomes "Turmeric and dals are grown on both, so their packs name both farms." On `/our-process/` the dals story says "Each product page names both farms." (fact 17, added to this pull request in the evening).
+- Pull request 14 (https://github.com/harileaf/haribhari/pull/14), merge commit `8352aec`, live. `/rice/` shows six of our own farm photos: one beside "Grown in Wada, Palghar", and one on each of the five steps of "Monsoon to milling" (transplanting, the ripe field, cutting by hand, drying, paddy in the hand). The five steps are five photo cards in place of a plain list. No text changed.
+  - The photos come from the code. If you upload a photo for the rice story or for one of its steps in the admin pages, your photo replaces the photo from the code.
+  - A step gets its photo by words in its title. If you rename a step, check `/rice/` afterwards: a title the code does not know shows no photo.
+
 **harileaf.org**
 
 - `/produce/` shows the six product cards.
@@ -24,6 +39,14 @@ Checked on 3 December 2026 in a clean browser, after the last publish. All 18 pa
 - `/about/` has the same four new cards.
 - Every page shows `harileafagritech@gmail.com`. `contact@harileaf.org` is no longer on any page.
 - `/how-we-farm/` and `/produce/` name the place of our partner's farm in Gujarat (fact 13). Live on 3 December 2026.
+- `/how-we-farm/` and `/produce/` say turmeric is grown on both farms and is available now (facts 3 and 8). Live on 3 December 2026 (commit `7348f41`).
+- `/how-we-farm/` gives the ghee steps and says where the ghee is made today (fact 7). Under the section there is a new card, "Bilona ghee", with every word also as text. Same commit.
+- `/about/`: the ghee line of the card "Our practice" now reads "Curd set in a clay pot. Churned by hand by the bilona method." Same commit.
+- On a phone screen 320 px wide the home page no longer scrolls sideways. The number "2 orchards" was wider than its card (commit `87a4dfb`).
+- `/how-we-farm/`: the rice season has 12 photos in place of 8, and it starts with the flooded plot. Five of them are new, from the folder of 56 photos Ankur added on 3 December. `/our-farm/` has a new river photo under the table of facts (commit `5199a49`). The full list is in `Farm photos used on both websites.md`.
+- Every photo keeps its space before it loads, so a page no longer moves when a photo arrives. Five older photos had this fault (commit `4e0e989`).
+- `/how-we-farm/`, rice season, photo 7: two workers cutting ripe paddy by hand. It takes the place of the reaper photo. `/our-farm/`: the river photo is captioned "The Pinjal river, with cattle grazing on its bank." (commit `e4ab4b1`, facts 18 and 19).
+- On a desktop the three photos beside a wide photo load a sharper file (commit `f860ea3`).
 
 ## 2. Facts Ankur confirmed on 3 December
 
@@ -31,17 +54,23 @@ Use these when you write product text.
 
 1. Paddy is cut by hand. The reaper on the farm clears grass.
 2. The seed for red rice, okra and Karjat 3 rice is selected seed from the Konkan Krishi Vidyapeeth.
-3. Turmeric is the Salem variety. It comes from our partner's farm in Gujarat.
-4. Cumin and red chilli come from our partner's farm in Gujarat. The seed is bought from the government Krishi centre near that farm.
+3. Turmeric is the Salem variety. It is grown on our farm at Pinjal and on our partner's farm in Gujarat. Turmeric from both farms is available now. More is expected from February 2027. The steps are the same on both farms: boiled, dried in the sun for about two weeks, ground on a stone chakki. (Changed on 3 December: before, this fact said the turmeric came only from the partner's farm.)
+4. Cumin and red chilli come from our partner's farm in Gujarat. The seed is bought from the government Krishi centre near that farm. The chilli is the Reva variety, a hybrid developed by Sagar Biotech of Gujarat. The cumin is of two varieties, Gujarat Cumin 4 (GC-4) and Gujarat Cumin 5 (GC-5), both developed by Sardarkrushinagar Dantiwada Agricultural University (SDAU).
 5. The groundnuts, for the oil and sold raw, are grown on our partner's farm in Gujarat. The cold-pressed oil is made there. Wood-pressed oil is made on order.
-6. The dals are grown on our partner's farm in Gujarat and on our farm at Pinjal.
-7. Ghee: bilona method, milk of our Gir cows and desi cows, churned by hand, heated over a fire of dried cow dung cakes, packed in 5 kg, 10 kg and 15 kg tins. Ghee is not on sale on the site yet.
-8. Turmeric, pepper and cumin are sown at Pinjal. The first harvest is expected from February 2027.
+6. The dals: each of the four (tur, urad, moong and masoor) is grown on both farms, our farm at Pinjal and our partner's farm in Gujarat.
+7. Ghee: bilona method. Today it is made on our partner's farm in Gujarat, from the milk of the Gir cows kept there. Ankur expects to start making ghee at Pinjal as well by March 2027; Pinjal has Gir cows and desi cows. Churned by hand, heated in a clay pot over a fire of dried cow dung cakes, packed in 5 kg, 10 kg and 15 kg tins. The full steps are in job 6. Ghee is not on sale on the site yet. (Changed on 3 December: before, this fact said "milk of our Gir cows and desi cows".)
+8. Pepper and cumin are sown at Pinjal. Their first harvest is expected from February 2027. Turmeric from Pinjal is already available (fact 3).
 9. Millets are grown at Pinjal.
 10. Raw groundnuts are in stock. The pack sizes stay as they are: 250 g, 500 g and 1 kg.
 11. The FSSAI and PGS-India details of the Gujarat farm go on the pack, not on the sites.
 12. One email address on both sites: `harileafagritech@gmail.com`.
 13. Our partner's farm in Gujarat is at Sankrola village, Bhesan taluka, Junagadh district, Gujarat, PIN 362020. It is in the Saurashtra region. In product text write "our partner's farm at Sankrola, Junagadh district, Gujarat".
+14. Red chilli powder: the chillies are dried whole in the sun for 15 to 20 days, in an open yard. The stems are removed. The seeds are kept in, or partly removed, to set how hot the powder is. Ground slowly on stone. No colour is added. No oil is added (Ankur's words: "we will never add oil").
+15. Cumin powder: the seed is sieved by hand on wire-mesh sieves (chalno) and winnowed in the wind (upanvu). It is ground raw, not roasted, on a stone chakki (ghanti).
+16. In earlier seasons the Gujarat farm also grew the chillies Reshampatti and Gholar (Bhavnagari). They are not what is sold now. `/our-process/` says so in one line. Those names do not go on the chilli powder product page.
+17. A pack of turmeric or dal names both farms: our farm at Pinjal, Wada, and our partner's farm at Sankrola. A lot cannot be traced to one of the two farms. The product page names both farms too.
+18. The river in the photo on `/our-farm/` is the Pinjal river.
+19. The photo of two workers cutting paddy by hand may be used, with the name printed on one T-shirt. The worker in the drying photo has agreed to be shown. Within two weeks the 7 staff of the farm get T-shirts printed with our brand name.
 
 ## 3. Your jobs in the admin pages
 
@@ -53,16 +82,19 @@ Use these when you write product text.
    - "Girnar 4, grown in Wada, Palghar" and "Girnar 4, grown in Wada" become "Girnar 4, grown on our partner's farm in Gujarat"
    - "We grow it on our farm in Wada, Palghar" becomes "It is grown on our partner's farm in Gujarat"
    - "Grown, dried and sorted on our farm." becomes "Grown, dried and sorted on our partner's farm in Gujarat."
-3. **`/turmeric/` and `/spices/`.** Change "our farm" to "our partner's farm in Gujarat" in these lines:
-   - "Turmeric from our farm"
-   - "Boiled and sun-cured on our farm" (it is there twice)
-   - "Red chilli from our farm is coming soon."
+3. **`/turmeric/` and `/spices/`.** This job changed on 3 December (fact 3): turmeric is grown on both farms. If you have already changed these lines, change them once more.
+   - "Turmeric from our farm" becomes "Turmeric from our farm in Wada and our partner's farm in Gujarat"
+   - "Boiled and sun-cured on our farm" (it is there twice) becomes "Boiled and sun-cured on the farm"
+   - "Red chilli from our farm is coming soon." becomes "Red chilli from our partner's farm in Gujarat is coming soon."
 4. **`/dals-pulses/`, the first lines of the page.** "Tur, urad, moong and masoor dal from our farm in Wada, Palghar: …" becomes "Tur, urad, moong and masoor dal from our farm in Wada (Palghar) and our partner's farm in Gujarat: …"
-5. **Dals, when a dal goes on sale.** Ask Ankur which farm that dal is from. Then enter these steps on its product page:
-   1. Harvested and cleaned. The crop is harvested and the grain is cleaned. Name the farm here.
+5. **Dals, when a dal goes on sale.** Each dal is grown on both farms (fact 6). The product page names both farms (fact 17). You do not need to ask which farm a lot is from. Enter these steps on its product page:
+   1. Harvested and cleaned. The crop is harvested and the grain is cleaned. Name both farms here: our farm in Wada (Palghar) and our partner's farm at Sankrola, Junagadh district, Gujarat.
    2. Split, not polished. The dal is split. After splitting it is not buffed with oil or water.
    3. Packed with its batch. Every pack carries a batch code and the date it was packed.
-6. **Ghee, red chilli powder, cumin powder.** Do not make product pages yet. Ghee waits for Ankur's word that it is on sale. Chilli and cumin wait for the names of the varieties.
+6. **Ghee, red chilli powder, cumin powder.** The facts are now complete. Do not make a product page until Ankur says the product is on sale and gives its price and pack sizes. When he does, enter the steps from section 6 of `HariBhari making stories and search wording.md`. They are the same steps as on `/our-process/`. Three rules:
+   - Ghee: the cows at Sankrola are our partner's. Do not write "our Gir cows" for ghee made there.
+   - Red chilli powder: Reva is a hybrid. Do not call it desi, native or heritage. Ask Ankur whether the pack on sale has the seeds kept in or partly removed, and write only that.
+   - Cumin powder: it is ground raw. Do not write "roasted".
 7. **The place of the Gujarat farm.** In jobs 2, 3 and 4, the first time a page names that farm, write "our partner's farm at Sankrola, Junagadh district, Gujarat" in place of "our partner's farm in Gujarat". After that, "our partner's farm in Gujarat" is enough on the same page. Keep the words "our partner's farm" each time. Do not write Rajkot or Vadiya: the census lists Sankrola under Bhesan taluka of Junagadh district.
 
 After you save a change in the admin pages, the page on the site shows it within a minute or two.
@@ -81,7 +113,8 @@ The shop's checker blocks some of these. Keep all of them out of product text.
 
 ## 5. The cards
 
-- There are ten cards: six product cards and four company cards.
+- There are eleven cards: six product cards, four company cards and one making card, "Bilona ghee" (new on 3 December).
+- The ghee card says where the ghee is made today: our partner's farm at Sankrola. When ghee is also made at Pinjal, the card must change.
 - The pictures are made from `reports/HariBhari infographic/infographic.html`. The same words are in `src/lib/product-cards.ts` in both repositories.
 - A card's picture and its text must change together. Do not change one alone. Tell Ankur what should change.
 
@@ -119,7 +152,7 @@ A page can take days or weeks to show in Google. We cannot promise a rank.
 `reports/HariBhari making stories and search wording.md`:
 
 - Section 6: text for the admin pages, and the product page lines that do not match Ankur's answers.
-- Section 7: Ankur's answers and what is still open.
+- Section 7: Ankur's answers and what is still open. The sixth set (turmeric, dals, chilli, cumin, ghee) is the newest.
 - Section 10: FSSAI and PGS-India, and Ankur's decision.
 
 `reports/Email addresses and enquiry forms.md`: the order emails, the settings fields, the forms and the old addresses.
@@ -128,6 +161,7 @@ A page can take days or weeks to show in Google. We cannot promise a rank.
 
 - Open placeholders: none.
 - Part 3, job 1: nothing to do until Ankur gives the stock of raw groundnuts.
+- Part 1: no pull request of the shop is open. Pull requests 13 and 14 were merged on 3 December 2026, on Ankur's yes.
 - Part 7, point 1 is a conclusion from the DNS records. Nishit confirms it in `/admin`.
-- This file and the reports named in part 9 are on GitHub: repository `harileaf/harileaf-website`, branch `docs/seo-reports`, folder `reports/`. That copy was updated on 3 December 2026, after pull request 12 was merged.
+- This file and the reports named in part 9 are on GitHub: repository `harileaf/harileaf-website`, branch `docs/seo-reports`, folder `reports/`. That copy is updated after each yes from Ankur. This version covers the work up to pull request 14 (merged) and commit `f860ea3` of harileaf.org.
 - No attachment.

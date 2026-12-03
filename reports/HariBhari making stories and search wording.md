@@ -23,6 +23,8 @@ This report says what is done, what words we may use, and what facts are still m
 | harileaf.org | `/about/`, `/how-we-farm/`, `/produce/`, home page | Ankur's answers of 3 December applied, and four new cards on `/about/` (sections 7 and 9) | Live since 3 December 2026 (commit `3cb3426`) |
 | harileaf.org | `/how-we-farm/`, `/produce/` | Ankur's second set of answers: where turmeric, spices and oil come from, the ghee fuel, and the crops sown at Pinjal (section 7) | Live since 3 December 2026 (commit `b45184f`) |
 | haribhari.com | `/about/`, `/our-process/` | Both sets of answers and the four new cards | Live since 3 December 2026 (pull request https://github.com/harileaf/haribhari/pull/7, merge commit `430fcd0`, merged on Ankur's words "yes merge") |
+| harileaf.org | `/how-we-farm/`, `/produce/`, `/about/`, home page | Ankur's sixth set of answers (section 7): turmeric from both farms; where and how the ghee is made, with the new card "Bilona ghee"; the ghee line of the card "Our practice". The farm numbers on the home page now fit a 320 px phone screen | Live since 3 December 2026 (commits `7348f41` and `87a4dfb`) |
+| haribhari.com | `/our-process/`, `/about/`, `/llms.txt` | The same answers: turmeric and dals on both farms, a story each for red chilli powder and cumin powder, six ghee steps with the new card | Live. Pull request https://github.com/harileaf/haribhari/pull/13 was merged on 3 December 2026, on Ankur's yes (merge commit `9f15ff8`) |
 
 ### Why the words of each card are also on the page as text
 
@@ -39,6 +41,7 @@ A search engine and an AI search tool cannot read words inside a picture. A blin
 | `haribhari-4-spices-masalas.png` | `/produce/` | `/spices/`, `/our-process/` |
 | `haribhari-5-seasonal-fruits.png` | `/produce/` | `/produce/`, `/our-process/` |
 | `haribhari-6-our-objective.png` to `haribhari-9-our-practice.png` (new, section 9) | `/about/` | `/about/` |
+| `haribhari-10-bilona-ghee.png` (new on 3 December 2026, section 7, sixth set) | `/how-we-farm/` | `/our-process/` (pull request 13) |
 | `haribhari-product-range-sheet.png` | Not used. It is for print | Not used |
 | `organic-version/` (two cards) | Not used | Not used |
 
@@ -132,10 +135,10 @@ I could not measure how many people search each phrase. No keyword tool is conne
 
 | Product | Phrases people type | What we can say today | What is missing |
 |---|---|---|---|
-| Ghee | bilona ghee, desi cow ghee bilona method, hand churned ghee, wood fired ghee, Gir cow ghee, A2 ghee | "Ghee made in limited quantity by the bilona method, from the milk of our Gir cows and desi cows. The milk is set to curd, the curd is churned by hand, the butter is heated slowly over a fire of dried cow dung cakes. Packed in 5 kg, 10 kg and 15 kg tins" | The vessel. The quantity a month. Where the cows are kept. A product page: until ghee is on sale there is none, and no page can rank well for ghee |
-| Turmeric | stone ground turmeric powder, Salem turmeric powder, haldi powder without colour, whole turmeric fingers, boiled and sun dried turmeric, high curcumin turmeric | "Salem variety, from our partner's farm in Gujarat. Boiled, dried in the sun for about two weeks, ground slowly on a stone chakki in small lots. The only ingredient is turmeric" | The curcumin figure. It needs our own lab report. Do not write a percentage before that |
-| Jeera | jeera powder, cumin powder stone ground, whole jeera, Gujarat jeera | "Cumin powder from our partner's farm in Gujarat. The seed is bought from the government Krishi centre near that farm. Coming" | The name of the variety, how it is cleaned, dried and ground, pack sizes |
-| Red chilli powder | stone ground red chilli powder, lal mirch powder without colour, Kashmiri chilli powder, Resham Patti chilli | "Red chillies from our partner's farm in Gujarat, dried whole in the sun and ground slowly on stone, in small lots. The seed is bought from the government Krishi centre near that farm. Coming" | The name of the variety (it decides colour and heat), whether stems and seeds are removed, pack sizes. Avoid Byadgi and Guntur Sannam as names: both are registered |
+| Ghee | bilona ghee, desi cow ghee bilona method, hand churned ghee, wood fired ghee, Gir cow ghee, A2 ghee | "Ghee made in limited quantity by the bilona method, on our partner's farm in Gujarat, from the milk of the Gir cows kept there. Whole milk is boiled and cooled, set overnight in an unglazed clay pot with a little of the previous day's curd, and churned by hand before sunrise. The butter is heated slowly in a clay pot over a fire of dried cow dung cakes. Packed in 5 kg, 10 kg and 15 kg tins" | The quantity a month. The date it goes on sale, and the price. A product page: until ghee is on sale there is none, and no page can rank well for ghee |
+| Turmeric | stone ground turmeric powder, Salem turmeric powder, haldi powder without colour, whole turmeric fingers, boiled and sun dried turmeric, high curcumin turmeric | "Salem variety, grown on our farm in Wada and on our partner's farm in Gujarat. Boiled, dried in the sun for about two weeks, ground slowly on a stone chakki in small lots. The only ingredient is turmeric" | The curcumin figure. It needs our own lab report. Do not write a percentage before that |
+| Jeera | jeera powder, cumin powder stone ground, whole jeera, Gujarat jeera | "Cumin powder from our partner's farm in Gujarat. Two varieties: Gujarat Cumin 4 (GC-4) and Gujarat Cumin 5 (GC-5). Sieved by hand, winnowed in the wind, ground raw on a stone chakki. Coming" | Pack sizes and the price |
+| Red chilli powder | stone ground red chilli powder, lal mirch powder without colour, sun dried red chilli powder | "Red chilli powder from Reva chillies, a hybrid developed by Sagar Biotech of Gujarat, grown on our partner's farm in Gujarat. Dried whole in the sun for 15 to 20 days, stems removed, ground slowly on stone in small lots. No colour and no oil is added. Coming" | Pack sizes and the price. Whether the pack on sale has the seeds kept in or partly removed. Do not use Kashmiri, Reshampatti, Byadgi or Guntur Sannam as a name for this powder: it is the Reva variety, and the last two names are registered |
 | Cooking oil | cold pressed groundnut oil, wood pressed groundnut oil, kachi ghani groundnut oil, lakdi ghana oil, unrefined groundnut oil, filtered groundnut oil | "Pressed cold from Girnar 4 groundnuts on a steel screw expeller, in small batches, without heat. No solvent. Settled and filtered. Not refined, bleached or deodorised. The cold-pressed oil comes from our partner's farm in Gujarat. Wood-pressed oil is made on order" | The product pages still say the groundnuts are grown in Wada; Ankur says the Gujarat farm (section 6). Whether the oil is filtered through cloth or only settled |
 | Rice | unpolished rice, single polished rice, semi polished rice, hand pounded rice, Karjat 3 rice, Kolam rice, red rice, Indrayani rice | "Cut by hand, dried in the sun, threshed and winnowed by hand, milled in a single pass. Not polished again. Seed for Karjat 3 and red rice from the Konkan Krishi Vidyapeeth" | Nothing for now. Do not use "hand pounded": the rice is milled |
 | Millets | unpolished millets, ragi flour stone ground, jowar flour, bajra flour, chakki fresh millet flour | "Millets are grown on our farm at Pinjal." Millets are not in the shop yet | Which millets, and how they are dehusked and ground |
@@ -154,37 +157,48 @@ These fit the rules and can be used when the product exists:
 
 ## 6. Text for Nishit to enter through the admin pages
 
-The making steps on the shop's product pages are in the database. Rice, turmeric and groundnut oil already have them. These are missing. Enter them through the product's admin page when the facts are confirmed. Replace every `[[…]]` before saving.
+The making steps on the shop's product pages are in the database. Rice, turmeric and groundnut oil already have them. These are missing. Ankur confirmed the facts on 3 December 2026 (section 7, sixth set), so no placeholder is left. Enter the steps through the product's admin page when the product goes on sale. The same steps are on `/our-process/` (pull request 13).
 
 ### Dals (urad, tur, moong, masoor)
 
-1. **Harvested and cleaned.** The crop is harvested and the grain is cleaned. [[ANKUR: where each dal is grown]]
+Each of the four dals is grown on both farms: our farm in Wada and our partner's farm at Sankrola, Junagadh district, Gujarat. A lot cannot be traced to one of the two farms, so the product page and the pack name both farms (Ankur, 3 December 2026).
+
+1. **Harvested and cleaned.** The crop is harvested and the grain is cleaned. Name both farms here.
 2. **Split, not polished.** The dal is split. After splitting it is not buffed with oil or water.
 3. **Packed with its batch.** Every pack carries a batch code and the date it was packed.
 
 ### Red chilli powder
 
-1. **Grown.** The chillies are grown on our partner's farm at Sankrola, Junagadh district, Gujarat. The seed is bought from the government Krishi centre near that farm. [[ANKUR: name of the variety]]
-2. **Dried whole in the sun.** The red chillies are dried whole in the sun. [[ANKUR: for how many days]]
-3. **Ground slowly on stone.** They are ground slowly on stone, in small lots. [[ANKUR: with or without stems and seeds]]
-4. **Packed with its batch.** Every pack carries a batch code and the date it was packed.
+1. **Grown.** The chillies are the Reva variety, a hybrid chilli developed by Sagar Biotech of Gujarat. They are grown on our partner's farm at Sankrola, Junagadh district, Gujarat. The seed is bought from the government Krishi centre near that farm.
+2. **Dried whole in the sun.** The red chillies are dried whole in the sun for 15 to 20 days, in an open yard.
+3. **Stems removed.** The stems are removed. The seeds are kept in, or partly removed, to set how hot the powder is. Ask Ankur which of the two holds for the pack on sale, and write only that one.
+4. **Ground slowly on stone.** The chillies are ground slowly on stone, in small lots.
+5. **Packed with its batch.** Every pack carries a batch code and the date it was packed.
 
-What we do not do: [[ANKUR: confirm "no added colour, no oil"]]
+What we do not do: No colour is added. No oil is added.
+
+Rules for this page: Reva is a hybrid, so do not call the chilli desi, native or heritage. Do not write Reshampatti, Gholar, Bhavnagari or Kashmiri on this page. Those are other chillies.
 
 ### Cumin powder
 
-1. **Grown.** The cumin is grown on our partner's farm at Sankrola, Junagadh district, Gujarat. The seed is bought from the government Krishi centre near that farm. [[ANKUR: name of the variety]]
-2. **Cleaned.** [[ANKUR: how the seed is cleaned and sorted]]
-3. **Ground.** [[ANKUR: on stone or by machine, roasted or not]]
-4. **Packed with its batch.** Every pack carries a batch code and the date it was packed.
+1. **Grown.** The cumin is of two varieties: Gujarat Cumin 4 (GC-4) and Gujarat Cumin 5 (GC-5). Both were developed by Sardarkrushinagar Dantiwada Agricultural University (SDAU) in Gujarat. The cumin is grown on our partner's farm at Sankrola, Junagadh district, Gujarat. The seed is bought from the government Krishi centre near that farm.
+2. **Sieved by hand.** The seed is sieved by hand on wire-mesh sieves (chalno) to take out straw, twigs, stones and clods of soil.
+3. **Winnowed in the wind.** Then it is winnowed in the wind (upanvu): the light chaff and dust blow away, and the cumin falls straight down.
+4. **Ground raw on stone.** The cumin is not roasted. It is ground slowly on a stone chakki (ghanti), in small lots, so the powder stays cool and keeps its aroma.
+5. **Packed with its batch.** Every pack carries a batch code and the date it was packed.
 
 ### Ghee
 
-1. **The milk.** The milk is from our Gir cows and desi cows.
-2. **Set to curd.** The milk is set to curd. [[ANKUR: with a starter, in what vessel, for how long]]
-3. **Churned by hand.** The curd is churned by hand to bring out the butter.
-4. **Heated slowly.** The butter is heated slowly over a fire of dried cow dung cakes until it becomes ghee. [[ANKUR: in what vessel]]
-5. **Packed in tins.** The ghee is packed in 5 kg, 10 kg and 15 kg tins (dabbas).
+Lead: "We make ghee in limited quantity by the bilona method. Today it is made on our partner's farm at Sankrola, Junagadh district, Gujarat, from the milk of the Gir cows kept there."
+
+1. **Milk boiled and cooled.** Whole milk is boiled, then cooled until it is lukewarm, about 38 to 42 °C.
+2. **A little curd mixed in.** A little of the previous day's curd (melvan, or jaman) is mixed in: about 1 to 2 teaspoons for each litre of milk.
+3. **Set overnight in a clay pot.** The milk sets overnight in an unglazed clay pot (matka, or handi), for 8 to 12 hours. In summer it takes 6 to 8 hours. In winter it takes 10 to 14 hours, and the pot is wrapped in a thick cotton cloth.
+4. **Churned by hand before sunrise.** Early the next morning the curd is churned by hand with a wooden ravai until the butter (makhan) comes out.
+5. **Heated slowly.** The butter is heated slowly in an unglazed clay pot, over a chulha fire of dried cow dung cakes, until it becomes ghee.
+6. **Packed in tins.** The ghee is packed in 5 kg, 10 kg and 15 kg tins (dabbas).
+
+Rules for this page: the cows at Sankrola are our partner's, so do not write "our Gir cows" for this ghee. Ghee at Pinjal is expected by March 2027; write it as expected until Ankur says it has started. Write nothing on what ghee does for health.
 
 Prices are given by Ankur. Do not fill them in.
 
@@ -196,7 +210,7 @@ These lines are in the database. They were read on the live site on 3 December 2
 |---|---|---|---|
 | `/groundnut-oil/` and the oil product page | "Girnar 4 groundnuts from our farm in Wada, pressed in small batches…", "grown at HariLeaf Farms in Wada, Palghar", "From our own farm, HariLeaf Farms in Wada, Palghar" | "grown at our Guj farms" | Change to "our partner's farm in Gujarat" |
 | `/groundnuts/` and the raw groundnut product page | "Girnar 4, grown in Wada, Palghar", "We grow it on our farm in Wada, Palghar", "Grown, dried and sorted on our farm." | "grown at our Guj farms" | Change to "our partner's farm in Gujarat" |
-| `/turmeric/`, `/spices/` | "Turmeric from our farm", "Boiled and sun-cured on our farm" | The turmeric is from the Gujarat farm | Change "our farm" to "our partner's farm in Gujarat". A visitor reads "our farm" as Wada, because the foot of the page says "Farm: Wada" |
+| `/turmeric/`, `/spices/` | "Turmeric from our farm", "Boiled and sun-cured on our farm" | Turmeric is grown on both farms (sixth set of answers) | "Turmeric from our farm" becomes "Turmeric from our farm in Wada and our partner's farm in Gujarat". "Boiled and sun-cured on our farm" becomes "Boiled and sun-cured on the farm". Before the sixth set this row said to write the partner's farm only |
 | `/spices/` | "Red chilli from our farm is coming soon." | Chilli is from the Gujarat farm | Change to "Red chilli from our partner's farm in Gujarat is coming soon." |
 | `/dals-pulses/` | "Tur, urad, moong and masoor dal from our farm in Wada, Palghar: …" | "in Gujarat farm and at our Pinjal farm" | Change to "from our farm in Wada (Palghar) and our partner's farm in Gujarat" |
 
@@ -275,17 +289,58 @@ How it is written:
 - The farm is still called "our partner's farm". A test on each site keeps that.
 - Left as they are, with "our partner's farm in Gujarat": the line under the main heading of the shop's home page, the line under "Shop the pantry", the comparison table and the default page description. The foot of the same page names the place.
 - Not written anywhere: the farm as an address of the company. The company's own addresses stay Pinjal and Mumbai.
-- The shop's `/about/` still says "We grow … along with turmeric" under "A farm in Wada, Palghar". By Ankur's answers the turmeric on sale is from Sankrola, and the turmeric sown at Pinjal is expected from February 2027. That line is not changed. Ankur can say if it should be.
+- The shop's `/about/` still says "We grow … along with turmeric" under "A farm in Wada, Palghar". Settled by the sixth set of answers: turmeric is grown on both farms, so the line is correct as it stands.
 - Product pages in the database: Nishit writes the short form the first time a page names the farm (update for Nishit, part 3, job 7).
+
+### Sixth set of answers (3 December 2026): turmeric, dals, chilli, cumin and ghee
+
+Ankur answered the ten open questions one by one and asked for one update of both sites when he was done. He also asked for more detail on the ghee and for a picture card of it.
+
+| Subject | Ankur's words | What is written |
+|---|---|---|
+| Turmeric | "we have turmeric from Gujarat farm and from Pinjal, Wada farm both. Both Salem, for now both available and more quantities will come by Feb 2027". Steps: "boiled, dried in the sun for about two weeks, ground on a stone chakki - yes" | "It is grown on our farm in Wada and on our partner's farm at Sankrola, Junagadh district, Gujarat. Turmeric from both farms is available now." "We expect more turmeric from February 2027." This replaces the earlier reading, that the turmeric came only from the partner's farm |
+| Dals | "Each dal is grown at Pinjal and also in Sankrola farm of Gujarat" | "Each of the four is grown on both farms" |
+| Chilli variety | Reva, "a modern commercial F1 hybrid chilli variety (developed by Gujarat-based Sagar Biotech)". On the word hybrid: "OK but do mention its developed by Gujarat-based Sagar Biotech" | "the Reva variety, a hybrid chilli developed by Sagar Biotech of Gujarat". Seed sellers list it as Sagar Reva F1 hybrid chilli. It is never called desi, native or heritage |
+| Chillies of earlier seasons | Reshampatti and Gholar (Bhavnagari). "yes do mention" | One line on `/our-process/`: "In earlier seasons we also grew Reshampatti and Gholar (Bhavnagari)." Not on the product page: they are not what is sold now |
+| Chilli drying | "15 to 20 days in traditional open-yard setups before grinding into chilli powder" | "dried whole in the sun for 15 to 20 days, in an open yard" |
+| Chilli stems and seeds | "stems (dithiya) are always removed first, while seeds are either kept in or only partially removed depending on how spicy we want to make" | "The stems are removed. The seeds are kept in, or partly removed, to set how hot the powder is." |
+| Colour and oil | First: "no artificial colour, oil is option". Then: "we will never add oil" | "No colour is added. No oil is added." The food standard lets a maker add edible oil to chilli powder only when the label says so. With no oil added, nothing is needed on the label for it |
+| Cumin variety | "Gujarat Cumin-4 (GC-4), Gujarat Cumin-5 (GC-5) - Developed by Sardarkrushinagar Dantiwada Agricultural University (SDAU)" | Written as he gave it. Both are on SDAU's list of varieties |
+| Cumin cleaning | Sieved by hand on wire-mesh sieves (chalno); winnowed in the wind (upanvu) | Two steps, in those words |
+| Cumin grinding | On a stone mill (chakki, ghanti), slowly. "cumin : ground raw" | "The cumin is not roasted. It is ground slowly on a stone chakki (ghanti), in small lots, so the powder stays cool and keeps its aroma." |
+| Ghee, where | "ghee is currently made a Sankrola and in next 3 months we will also start preparing at Pinjal". "Gir cows only at Sankrola, at Pinjal we have Gir cows and desi cows both" | "Today it is made on our partner's farm at Sankrola, Junagadh district, Gujarat, from the milk of the Gir cows kept there." Pinjal is written as expected by March 2027. The cows at Sankrola are not called "our cows" |
+| Ghee, curd step | Whole milk boiled and cooled to lukewarm, about 38 to 42 °C. A little of the previous day's curd (melvan, jaman), 1 to 2 teaspoons a litre. Unglazed clay pot (matka, handi). 8 to 12 hours overnight; 6 to 8 in summer; 10 to 14 in winter with the pot wrapped in thick cotton cloth. Churned before sunrise with a wooden ravai. "curd numbers at our farm our own practice" | Steps 1 to 4 of the ghee story |
+| Ghee, vessel for the butter | "unglazed earthen clay pot (mitti ka matka or handi)" | "heated slowly in an unglazed clay pot, over a chulha fire of dried cow dung cakes" |
+
+Left out of the pages, and why:
+
+- Lines on what a food does for the body (digestion and the like), and praise words in the pasted answers ("pure desi", "gold standard", "authentic", "traditional"). The sites say what is done, not what it does for health.
+- General advice that is not our process (grinding cumin at home in a mixer; what boutique shops do).
+- "Grown widely in Saurashtra" for the Reva chilli. It was not checked.
+- Two lines Ankur was offered and has not answered: "The clay pot holds the warmth through the night", and the word "danedar" for the grain of the ghee.
+
+The new card and the changed card:
+
+- **"Bilona ghee"** (`haribhari-10-bilona-ghee.png`): six steps, drawn from the same source as the other cards. Its text is the key `ghee` in `src/lib/product-cards.ts` in both repositories. It says "Made on our partner's farm at Sankrola, Junagadh district, Gujarat." When ghee is also made at Pinjal, the card must change.
+- **"Our practice"** (`haribhari-9-our-practice.png`): the ghee line was "Milk of our Gir cows and desi cows. Churned by hand by the bilona method." It is now "Curd set in a clay pot. Churned by hand by the bilona method." Today's ghee is made on the partner's farm, so "our cows" was not correct. Ankur was told before the card was changed.
+
+Where it is:
+
+- harileaf.org: live on 3 December 2026 (commit `7348f41`). `/how-we-farm/` has the turmeric lines, the ghee steps and the ghee card. `/produce/` has the turmeric lines. `/about/` has the changed card. Checked after the publish in a clean browser: 12 pages at 1366, 390 and 320 px, each with status 200, its styles, no failed file and no sideways scroll.
+- Found in that check, and not caused by it: on a phone 320 px wide the home page scrolled 6 px sideways. Cause: the number "2 orchards" was set at 30 px in a card about 72 px wide, so the word "orchards" stuck out. Fixed in commit `87a4dfb`: below 640 px the numbers are 24 px and the cards have less padding.
+- Shop: pull request 13 (https://github.com/harileaf/haribhari/pull/13). Merged on 3 December 2026, on Ankur's yes (merge commit `9f15ff8`). Live. Checks on this computer: 361 unit tests, the type check, the build and a new end-to-end test for `/our-process/` all pass.
+- Tests keep the facts on both sites: both farms for turmeric (and dals on the shop), where the ghee is made, no "our cows" for the partner's farm, the chilli named a hybrid, the cumin varieties.
+- Nishit: the turmeric lines of the product pages change again (update for Nishit, part 3, job 3). The steps for the chilli, cumin and ghee product pages are in section 6.
 
 ### Still open
 
 1. **Raw groundnuts.** The number of packs of 250 g, 500 g and 1 kg in stock. Ankur will check and reply. Nothing changes on the page until then.
-2. **Ghee.** The vessel. The quantity a month. Where the cows are kept: Pinjal or the Gujarat farm. When ghee goes on sale on the site, and the price (Ankur gives prices).
-3. **Dals.** Which dal comes from which farm.
-4. **Chilli and cumin.** The name of each variety. How they are dried and ground.
-5. **The vision card.** Ankur gave no separate vision sentence. The card uses his second sentence ("you as consumer pay for nutrient, we value per gram nutrient per 1 rupee"). If he has another sentence for the vision, the card is changed.
-6. **Order emails of the shop.** haribhari.com is not set up to send mail (`Email addresses and enquiry forms.md`, part 2).
+2. **Ghee.** The quantity a month. When ghee goes on sale on the site, and the price (Ankur gives prices).
+3. **Two farms, one product.** Answered on 3 December 2026: a pack of turmeric or dal names both farms, because a lot cannot be traced to one of them. The home page tile and the dals story say so. Pull request 13 of the shop was merged on 3 December 2026 and is live.
+4. **Red chilli powder.** For the pack on sale: seeds kept in, or partly removed. Pack sizes and the price.
+5. **Cumin powder.** Pack sizes and the price.
+6. **The vision card.** Ankur gave no separate vision sentence. The card uses his second sentence ("you as consumer pay for nutrient, we value per gram nutrient per 1 rupee"). If he has another sentence for the vision, the card is changed.
+7. **Order emails of the shop.** haribhari.com is not set up to send mail (`Email addresses and enquiry forms.md`, part 2).
 
 ---
 
@@ -294,12 +349,13 @@ How it is written:
 1. Done: pull requests 7, 8, 9 and 10 are merged and live (3 December 2026).
 2. Done: both sites show one email address on every page.
 3. Done: both sites name the place of the Gujarat farm (shop pull request 11, merged and live). Done: pull request 12, the fix for three shop pages that scrolled sideways on a 320 px phone screen, merged and live.
-4. Nishit checks whether order emails have failed, and verifies haribhari.com in Resend (`Email addresses and enquiry forms.md`, part 2).
-5. Nishit corrects the product page lines listed at the end of section 6. Raw groundnuts stay "Sold out" until Ankur gives the stock.
-6. Ankur answers the open points in section 7.
-7. Nishit enters the dal steps in the admin pages when a dal goes on sale. Chilli and cumin wait for the variety names. Ghee gets a product page when Ankur says it is on sale.
-8. One article for `/learn/` on each of these: how bilona ghee is made; cold-pressed and wood-pressed oil; what "milled once" means.
-9. In Search Console, ask Google to read these pages again: harileaf.org `/about/`, `/produce/`, `/how-we-farm/`; haribhari.com `/our-process/`, `/about/`.
+4. Done on harileaf.org: Ankur's sixth set of answers and the card "Bilona ghee" (commits `7348f41` and `87a4dfb`). Done on the shop too: pull request 13 with the same answers, merged on 3 December 2026 and live.
+5. Nishit checks whether order emails have failed, and verifies haribhari.com in Resend (`Email addresses and enquiry forms.md`, part 2).
+6. Nishit corrects the product page lines listed at the end of section 6. Raw groundnuts stay "Sold out" until Ankur gives the stock.
+7. Ankur answers the open points in section 7.
+8. Nishit enters the steps of section 6 in the admin pages when a dal, the red chilli powder, the cumin powder or the ghee goes on sale. Ankur says when, and gives the price.
+9. One article for `/learn/` on each of these: how bilona ghee is made; cold-pressed and wood-pressed oil; what "milled once" means.
+10. In Search Console, ask Google to read these pages again: harileaf.org `/about/`, `/produce/`, `/how-we-farm/`; haribhari.com `/our-process/`, `/about/`.
 
 ---
 
