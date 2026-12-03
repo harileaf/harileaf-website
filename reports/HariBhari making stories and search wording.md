@@ -247,14 +247,14 @@ harileaf.org now names "our partner's farm in Gujarat" for turmeric, cumin, chil
 | Point | Ankur's answer | What was done |
 |---|---|---|
 | Pull requests 8 and 9, and the copy of the reports on GitHub | "all your recommendations are accepted" | Pull request 8 merged and live, then pull request 9. The reports went to the branch `docs/seo-reports` |
-| Raw groundnut pack sizes | "packaging for groundnuts accepted" | The pack sizes stay 250 g, 500 g and 1 kg. The number of packs in stock is still open |
+| Raw groundnut pack sizes | "packaging for groundnuts accepted" | The pack sizes stay 250 g, 500 g and 1 kg. On the stock he wrote later: "keep groundnut as it is - will check and reply later". The page stays "Sold out" until then |
 | The Gujarat farm's PGS-India certificate and FSSAI licence | "PGS cerfiticate and FSSAI for Gujarat farm you can bypass no need to hold, we will print on our packaging" | No work waits for this point any more. The details go on the pack. The sites say nothing about that farm's licence or certificate (section 10) |
-| Email addresses | "replace with harileafagritech@gmail.com on both website" | harileaf.org: done and live. Shop Privacy page: pull request 10. The sender of order emails cannot be a Gmail address (`Email addresses and enquiry forms.md`) |
+| Email addresses | "replace with harileafagritech@gmail.com on both website" | harileaf.org: done and live. Shop Privacy page: pull request 10, merged and live after his "yes merge". The sender of order emails cannot be a Gmail address (`Email addresses and enquiry forms.md`) |
 | Enquiry forms on harileaf.org | "Other pages inquiry also should come at harileafagritech@gmail.com" | The four forms use one key, so they send to one inbox. A test from each form settles it (the same note, part 3) |
 
 ### Still open
 
-1. **Raw groundnuts.** The number of packs of 250 g, 500 g and 1 kg in stock.
+1. **Raw groundnuts.** The number of packs of 250 g, 500 g and 1 kg in stock. Ankur will check and reply. Nothing changes on the page until then.
 2. **Ghee.** The vessel. The quantity a month. Where the cows are kept: Pinjal or the Gujarat farm. When ghee goes on sale on the site, and the price (Ankur gives prices).
 3. **Dals.** Which dal comes from which farm.
 4. **Chilli and cumin.** The name of each variety. How they are dried and ground.
@@ -265,10 +265,10 @@ harileaf.org now names "our partner's farm in Gujarat" for turmeric, cumin, chil
 
 ## 8. Order of work
 
-1. Done: pull requests 7, 8 and 9 are merged and live (3 December 2026).
-2. Pull request 10 (https://github.com/harileaf/haribhari/pull/10): the shop's Privacy page shows the Gmail address.
+1. Done: pull requests 7, 8, 9 and 10 are merged and live (3 December 2026).
+2. Done: both sites show one email address on every page.
 3. Nishit checks whether order emails have failed, and verifies haribhari.com in Resend (`Email addresses and enquiry forms.md`, part 2).
-4. Nishit corrects the product page lines listed at the end of section 6, and sets the stock of raw groundnuts when Ankur gives the number of packs.
+4. Nishit corrects the product page lines listed at the end of section 6. Raw groundnuts stay "Sold out" until Ankur gives the stock.
 5. Ankur answers the open points in section 7.
 6. Nishit enters the dal steps in the admin pages when a dal goes on sale. Chilli and cumin wait for the variety names. Ghee gets a product page when Ankur says it is on sale.
 7. One article for `/learn/` on each of these: how bilona ghee is made; cold-pressed and wood-pressed oil; what "milled once" means.

@@ -55,8 +55,7 @@ The food rules allow only what we can prove. Investors also check these points.
 1. **Red chilli and cumin:** the name of each variety, and how they are dried and ground.
 2. **Dals:** which dal is grown on which farm.
 3. **Ghee:** the vessel used, the quantity made in a month, and where the cows are kept.
-4. **Raw groundnuts:** how many packs of 250 g, 500 g and 1 kg are in stock.
-5. **Photos:** manure, land preparation for Patasha muskmelon, and raw groundnuts.
+4. **Photos:** manure, land preparation for Patasha muskmelon, and raw groundnuts.
 
 ## One caution
 

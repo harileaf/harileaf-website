@@ -1,18 +1,19 @@
 # Update for Nishit, 3 December 2026
 
-Status: NOT READY. One placeholder is open, for Ankur (part 3, job 1). Read part 7 first: it is about order emails.
+Status: READY TO SEND. Read part 7 first: it is about order emails.
 
 ## 1. What is live now
 
 Checked on 3 December 2026 in a clean browser, after the last publish. All 18 pages of the shop menu and all 12 pages of harileaf.org open with their styles and with no failed file.
 
-**haribhari.com** (pull requests 6, 7, 8 and 9 are merged)
+**haribhari.com** (pull requests 6 to 10 are merged)
 
 - `/our-process/` tells how each food is made, step by step: rice, turmeric, groundnut oil, dals, mangoes, ghee, chilli and cumin.
 - `/shop/`, `/rice/`, `/spices/`, `/oils-oilseeds/`, `/dals-pulses/` and `/produce/` each show the product card of that group, with every word of the card as text.
 - `/about/` has four new cards: our objective, our vision, our approach, our practice.
 - `/our-process/` and `/oils-oilseeds/` name where the groundnuts and the dals are grown (pull request 9).
 - Pages that come from the shop's page cache now tell the browser to ask again each time (pull request 8, part 6).
+- The Privacy page shows `harileafagritech@gmail.com` in place of `privacy@haribhari.com` (pull request 10). Every page of the shop now shows only that address.
 
 **harileaf.org**
 
@@ -20,10 +21,6 @@ Checked on 3 December 2026 in a clean browser, after the last publish. All 18 pa
 - `/how-we-farm/` has the section "How each food is made".
 - `/about/` has the same four new cards.
 - Every page shows `harileafagritech@gmail.com`. `contact@harileaf.org` is no longer on any page.
-
-**Open pull request**
-
-- Pull request 10: the shop's Privacy page shows `harileafagritech@gmail.com` in place of `privacy@haribhari.com`.
 
 ## 2. Facts Ankur confirmed on 3 December
 
@@ -44,7 +41,7 @@ Use these when you write product text.
 
 ## 3. Your jobs in the admin pages
 
-1. **Raw groundnuts: stock.** The shop shows "Sold out". Ankur accepted the pack sizes on the page: 250 g, 500 g and 1 kg. Enter the stock of each size. [[ANKUR: how many packs of 250 g, 500 g and 1 kg are in stock]]
+1. **Raw groundnuts: leave as they are.** The shop shows "Sold out", with packs of 250 g, 500 g and 1 kg. Ankur's words of 3 December: "keep groundnut as it is - will check and reply later". Do not change the stock or the pack sizes until he gives the numbers.
 2. **`/groundnut-oil/` and `/groundnuts/`, and the two product pages under `/oils-oilseeds/`.** They say the groundnuts are grown in Wada. Change them to the Gujarat farm:
    - "Girnar 4 groundnuts from our farm in Wada, pressed in small batches…" becomes "Girnar 4 groundnuts from our partner's farm in Gujarat, pressed in small batches…"
    - "grown at HariLeaf Farms in Wada, Palghar" becomes "grown on our partner's farm in Gujarat"
@@ -124,7 +121,8 @@ A page can take days or weeks to show in Google. We cannot promise a rank.
 
 ## Check before sending
 
-- Open placeholder: one, for Ankur (the number of packs of raw groundnuts in stock). Jobs 2 to 6 of part 3 do not depend on it.
+- Open placeholders: none.
+- Part 3, job 1: nothing to do until Ankur gives the stock of raw groundnuts.
 - Part 7, point 1 is a conclusion from the DNS records. Nishit confirms it in `/admin`.
-- The reports named in part 9 are on the GitHub branch `docs/seo-reports`.
+- This file and the reports named in part 9 are on GitHub: repository `harileaf/harileaf-website`, branch `docs/seo-reports`, folder `reports/`. That copy was updated on 3 December 2026, after pull request 10 was merged.
 - No attachment.

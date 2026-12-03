@@ -12,8 +12,8 @@ Ankur's instruction of that day, in his words: "replace with harileafagritech@gm
 | haribhari.com | The Privacy page (4 places) | `privacy@haribhari.com` | `harileafagritech@gmail.com` |
 
 - harileaf.org: live on 3 December 2026 (commit `4c8147e`).
-- haribhari.com: pull request 10, https://github.com/harileaf/haribhari/pull/10. It passed its checks on 3 December 2026 and waits for Ankur's yes to merge.
-- Checked in a clean browser on 3 December 2026: all 12 pages of harileaf.org show only `harileafagritech@gmail.com`. On haribhari.com, 17 of the 18 menu pages show only that address. The Privacy page still shows `privacy@haribhari.com` until pull request 10 is live.
+- haribhari.com: live on 3 December 2026 (pull request 10, https://github.com/harileaf/haribhari/pull/10).
+- Checked in a clean browser on 3 December 2026, after both changes: 12 pages of harileaf.org and 19 pages of haribhari.com show only `harileafagritech@gmail.com`. No page shows an address at `harileaf.org` or `haribhari.com`.
 
 ## 2. Order emails of the shop
 
