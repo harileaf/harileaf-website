@@ -51,6 +51,12 @@ One thing to know. It is a rule, not a fault. The cart, checkout, order and revi
 - On a desktop the three photos beside a wide photo load a sharper file (commit `f860ea3`).
 - `/how-we-farm/`, the rice card: "It dries in the sun, then is threshed and winnowed by hand. The grain is then dried in the sun again." (commit `864f417`, fact 21).
 
+**Print designs for the farm (not on the websites)**
+
+- On 3 December 2026 Ankur asked for a farm gate board, three warning boards for the electric fence, and a staff T-shirt. The designs are on `main` of `harileaf/harileaf-website`, in the folder `print-designs/` (commit `3a579c2`). They are print files. No page of harileaf.org or of the shop changed. The site was checked after the publish: 12 pages of harileaf.org at 1366, 390 and 320 px (36 loads, 375 images). Every page opened with its styles, and no page scrolls sideways. One thing was seen once: a photo of the photo strip on `/our-farm/` came back with error 500, while the check asked for about 100 strip photos in the same second. The same photo then loaded 18 times out of 18. No file of the site changed in this commit, so it does not come from the print designs. If a visitor ever reports a missing photo in the strip, look at `/api/photos/image` first.
+- The designs are not final. Ankur must first confirm the Marathi and Hindi wording, and say whether the GSTIN goes on the gate board. `reports/Farm gate board, fence warning board and staff T-shirt.md` has every detail and the open points.
+- No photo on either site was changed to show the new shirt. When the staff have the shirts (Ankur's date: about 17 December 2026), new photos can take the place of the cutting photo (fact 19).
+
 ## 2. Facts Ankur confirmed on 3 December
 
 Use these when you write product text.
@@ -165,12 +171,15 @@ A page can take days or weeks to show in Google. We cannot promise a rank.
 
 `reports/Farm photos used on both websites.md`: every farm photo, its page and its source file. `reports/photo-tools/`: the two scripts that crop, correct and export the photos.
 
+`reports/Farm gate board, fence warning board and staff T-shirt.md`: the three print designs, where the files are, what is on each, and what Ankur must still confirm. The files are in `print-designs/` on `main`.
+
 ## Check before sending
 
 - Open placeholders: none.
 - Part 3, job 1: nothing to do until Ankur gives the stock of raw groundnuts.
 - Part 1: no pull request of the shop is open. Pull requests 13, 14 and 15 were merged on 3 December 2026, on Ankur's yes.
 - Part 1: one decision is open for Ankur. Should visits to the cart and checkout pages be counted? Today the shop's own rule keeps every outside script off those pages.
+- Part 1, print designs: eight points are open for Ankur before anything is printed. They are in part 7 of `Farm gate board, fence warning board and staff T-shirt.md`. The GSTIN on the board is a tax point, and the fence machine is a legal and safety point.
 - Part 7, point 1 is a conclusion from the DNS records. Nishit confirms it in `/admin`.
-- This file and the reports named in part 9 are on GitHub: repository `harileaf/harileaf-website`, branch `docs/seo-reports`, folder `reports/`. That copy is updated after each yes from Ankur. This version covers the work up to pull request 15 (merged) and commit `864f417` of harileaf.org.
+- This file and the reports named in part 9 are on GitHub: repository `harileaf/harileaf-website`, branch `docs/seo-reports`, folder `reports/`. That copy is updated after each yes from Ankur. This version covers the work up to pull request 15 (merged) and commit `3a579c2` of harileaf.org (the print designs).
 - No attachment.

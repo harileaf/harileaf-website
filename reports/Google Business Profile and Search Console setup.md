@@ -272,7 +272,7 @@ Decided by the owners on 30 November 2026:
 
 Still open:
 
-1. The signboard at the farm gate. It must be up before the video is recorded.
+1. The signboard at the farm gate. It must be up before the video is recorded. It was designed on 3 December 2026: 6 ft by 3 ft, "HariBhari" in Marathi and in English, the company name under it. The print file is in `print-designs/gate-board/` on `main`. The details and what Ankur must still confirm are in `Farm gate board, fence warning board and staff T-shirt.md`.
 2. The trade mark should cover the name HariBhari, since that is the name on the packs and the profile.
 
 The steps in Parts 3, 4 and 5 are also written as ready-made instructions for a browser assistant. That file holds the partners' email addresses, so it is kept outside the website folder, in the company documents folder under `google-setup`. In Analytics the three partners are added once, at the account, with the role "Administrator".
