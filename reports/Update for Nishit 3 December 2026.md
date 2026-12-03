@@ -6,7 +6,7 @@ Status: READY TO SEND. Read part 7 first: it is about order emails.
 
 Checked on 3 December 2026 in a clean browser, after the last publish. All 18 pages of the shop menu and all 12 pages of harileaf.org open with their styles and with no failed file.
 
-**haribhari.com** (pull requests 6 to 10 are merged)
+**haribhari.com** (pull requests 6 to 11 are merged)
 
 - `/our-process/` tells how each food is made, step by step: rice, turmeric, groundnut oil, dals, mangoes, ghee, chilli and cumin.
 - `/shop/`, `/rice/`, `/spices/`, `/oils-oilseeds/`, `/dals-pulses/` and `/produce/` each show the product card of that group, with every word of the card as text.
@@ -14,6 +14,11 @@ Checked on 3 December 2026 in a clean browser, after the last publish. All 18 pa
 - `/our-process/` and `/oils-oilseeds/` name where the groundnuts and the dals are grown (pull request 9).
 - Pages that come from the shop's page cache now tell the browser to ask again each time (pull request 8, part 6).
 - The Privacy page shows `harileafagritech@gmail.com` in place of `privacy@haribhari.com` (pull request 10). Every page of the shop now shows only that address.
+- The shop names the place of our partner's farm in Gujarat (pull request 11, fact 13): the foot of every page, the "Two farms" tile on the home page, `/about/`, `/our-process/`, the "Cumin and red chilli" card on `/spices/` and "The groundnuts" card on `/oils-oilseeds/`. Live on 3 December 2026.
+
+**Open pull request**
+
+- Pull request 12 (https://github.com/harileaf/haribhari/pull/12): on a phone screen 320 px wide, `/oils-oilseeds/`, `/dals-pulses/` and `/produce/` scroll sideways by up to 29 px. The nutrition table of the product card is wider than the screen. Screens of 360 px and wider do not have the fault. The fix makes the table scroll inside the card. It waits for Ankur's yes to merge.
 
 **harileaf.org**
 
@@ -21,6 +26,7 @@ Checked on 3 December 2026 in a clean browser, after the last publish. All 18 pa
 - `/how-we-farm/` has the section "How each food is made".
 - `/about/` has the same four new cards.
 - Every page shows `harileafagritech@gmail.com`. `contact@harileaf.org` is no longer on any page.
+- `/how-we-farm/` and `/produce/` name the place of our partner's farm in Gujarat (fact 13). Live on 3 December 2026.
 
 ## 2. Facts Ankur confirmed on 3 December
 
@@ -38,6 +44,7 @@ Use these when you write product text.
 10. Raw groundnuts are in stock. The pack sizes stay as they are: 250 g, 500 g and 1 kg.
 11. The FSSAI and PGS-India details of the Gujarat farm go on the pack, not on the sites.
 12. One email address on both sites: `harileafagritech@gmail.com`.
+13. Our partner's farm in Gujarat is at Sankrola village, Bhesan taluka, Junagadh district, Gujarat, PIN 362020. It is in the Saurashtra region. In product text write "our partner's farm at Sankrola, Junagadh district, Gujarat".
 
 ## 3. Your jobs in the admin pages
 
@@ -59,6 +66,7 @@ Use these when you write product text.
    2. Split, not polished. The dal is split. After splitting it is not buffed with oil or water.
    3. Packed with its batch. Every pack carries a batch code and the date it was packed.
 6. **Ghee, red chilli powder, cumin powder.** Do not make product pages yet. Ghee waits for Ankur's word that it is on sale. Chilli and cumin wait for the names of the varieties.
+7. **The place of the Gujarat farm.** In jobs 2, 3 and 4, the first time a page names that farm, write "our partner's farm at Sankrola, Junagadh district, Gujarat" in place of "our partner's farm in Gujarat". After that, "our partner's farm in Gujarat" is enough on the same page. Keep the words "our partner's farm" each time. Do not write Rajkot or Vadiya: the census lists Sankrola under Bhesan taluka of Junagadh district.
 
 After you save a change in the admin pages, the page on the site shows it within a minute or two.
 
@@ -123,6 +131,7 @@ A page can take days or weeks to show in Google. We cannot promise a rank.
 
 - Open placeholders: none.
 - Part 3, job 1: nothing to do until Ankur gives the stock of raw groundnuts.
+- Pull request 12 of the shop waits for Ankur's yes to merge.
 - Part 7, point 1 is a conclusion from the DNS records. Nishit confirms it in `/admin`.
 - This file and the reports named in part 9 are on GitHub: repository `harileaf/harileaf-website`, branch `docs/seo-reports`, folder `reports/`. That copy was updated on 3 December 2026, after pull request 10 was merged.
 - No attachment.

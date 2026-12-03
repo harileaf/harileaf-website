@@ -164,7 +164,7 @@ The making steps on the shop's product pages are in the database. Rice, turmeric
 
 ### Red chilli powder
 
-1. **Grown.** The chillies are grown on our partner's farm in Gujarat. The seed is bought from the government Krishi centre near that farm. [[ANKUR: name of the variety]]
+1. **Grown.** The chillies are grown on our partner's farm at Sankrola, Junagadh district, Gujarat. The seed is bought from the government Krishi centre near that farm. [[ANKUR: name of the variety]]
 2. **Dried whole in the sun.** The red chillies are dried whole in the sun. [[ANKUR: for how many days]]
 3. **Ground slowly on stone.** They are ground slowly on stone, in small lots. [[ANKUR: with or without stems and seeds]]
 4. **Packed with its batch.** Every pack carries a batch code and the date it was packed.
@@ -173,7 +173,7 @@ What we do not do: [[ANKUR: confirm "no added colour, no oil"]]
 
 ### Cumin powder
 
-1. **Grown.** The cumin is grown on our partner's farm in Gujarat. The seed is bought from the government Krishi centre near that farm. [[ANKUR: name of the variety]]
+1. **Grown.** The cumin is grown on our partner's farm at Sankrola, Junagadh district, Gujarat. The seed is bought from the government Krishi centre near that farm. [[ANKUR: name of the variety]]
 2. **Cleaned.** [[ANKUR: how the seed is cleaned and sorted]]
 3. **Ground.** [[ANKUR: on stone or by machine, roasted or not]]
 4. **Packed with its batch.** Every pack carries a batch code and the date it was packed.
@@ -252,6 +252,32 @@ harileaf.org now names "our partner's farm in Gujarat" for turmeric, cumin, chil
 | Email addresses | "replace with harileafagritech@gmail.com on both website" | harileaf.org: done and live. Shop Privacy page: pull request 10, merged and live after his "yes merge". The sender of order emails cannot be a Gmail address (`Email addresses and enquiry forms.md`) |
 | Enquiry forms on harileaf.org | "Other pages inquiry also should come at harileafagritech@gmail.com" | The four forms use one key, so they send to one inbox. A test from each form settles it (the same note, part 3) |
 
+### Fifth answer (3 December 2026): the place of the Gujarat farm
+
+Ankur's words: "Our Gujarat Farm location, lets update wherever applicable on both websites: Sankrola, Vadiya, Greater Rajkot District, Bhesan in the Junagadh / Saurashtra region of Gujarat". Then: "PIN code 362020".
+
+What the record says:
+
+- The 2011 census lists Sankrola as a village of Bhesan taluka, in Junagadh district. PIN 362020 is listed for it. Junagadh district is in the Saurashtra region.
+- Vadiya is a town in Amreli district. Rajkot is a different district; its town Jetpur is the town nearest to Sankrola. So "Vadiya" and "Greater Rajkot District" are not written on the sites. Ankur can say if the farm is in more than one village.
+
+How it is written:
+
+| Form | Words | Where |
+|---|---|---|
+| Full, once on each site | "our partner's farm at Sankrola village, Bhesan taluka, Junagadh district, Gujarat, in the Saurashtra region (PIN 362020)" | harileaf.org `/how-we-farm/` (turmeric). Shop `/about/` |
+| Short | "our partner's farm at Sankrola, Junagadh district, Gujarat" | harileaf.org `/how-we-farm/` (oil); `/produce/` has the full place without the PIN. Shop `/our-process/`, `/about/`, the cumin and chilli card, the groundnuts card |
+| Next to Wada | "our farm in Wada (Palghar) and our partner's farm in Sankrola (Junagadh, Gujarat)" | Shop: foot of every page, the "Two farms" tile on the home page |
+
+- harileaf.org: live on 3 December 2026 (commit `a8a374f`). The place is one fact in `src/lib/facts.ts`. Checked after the publish in a clean browser: 12 pages, no problem.
+- Shop: pull request 11 (https://github.com/harileaf/haribhari/pull/11), merged and live on 3 December 2026 after his "yes for both". Checked after the publish in a clean browser: 19 pages open with their styles and no failed file, and the foot of each names Sankrola. The home tile, `/about/`, `/our-process/` and the groundnuts card show the new words.
+- Found in that check, and not caused by it: on a phone screen 320 px wide, `/oils-oilseeds/`, `/dals-pulses/` and `/produce/` scroll sideways by up to 29 px. The nutrition table of the product card is wider than the screen. The fix is pull request 12 (https://github.com/harileaf/haribhari/pull/12). It waits for Ankur's yes.
+- The farm is still called "our partner's farm". A test on each site keeps that.
+- Left as they are, with "our partner's farm in Gujarat": the line under the main heading of the shop's home page, the line under "Shop the pantry", the comparison table and the default page description. The foot of the same page names the place.
+- Not written anywhere: the farm as an address of the company. The company's own addresses stay Pinjal and Mumbai.
+- The shop's `/about/` still says "We grow … along with turmeric" under "A farm in Wada, Palghar". By Ankur's answers the turmeric on sale is from Sankrola, and the turmeric sown at Pinjal is expected from February 2027. That line is not changed. Ankur can say if it should be.
+- Product pages in the database: Nishit writes the short form the first time a page names the farm (update for Nishit, part 3, job 7).
+
 ### Still open
 
 1. **Raw groundnuts.** The number of packs of 250 g, 500 g and 1 kg in stock. Ankur will check and reply. Nothing changes on the page until then.
@@ -267,12 +293,13 @@ harileaf.org now names "our partner's farm in Gujarat" for turmeric, cumin, chil
 
 1. Done: pull requests 7, 8, 9 and 10 are merged and live (3 December 2026).
 2. Done: both sites show one email address on every page.
-3. Nishit checks whether order emails have failed, and verifies haribhari.com in Resend (`Email addresses and enquiry forms.md`, part 2).
-4. Nishit corrects the product page lines listed at the end of section 6. Raw groundnuts stay "Sold out" until Ankur gives the stock.
-5. Ankur answers the open points in section 7.
-6. Nishit enters the dal steps in the admin pages when a dal goes on sale. Chilli and cumin wait for the variety names. Ghee gets a product page when Ankur says it is on sale.
-7. One article for `/learn/` on each of these: how bilona ghee is made; cold-pressed and wood-pressed oil; what "milled once" means.
-8. In Search Console, ask Google to read these pages again: harileaf.org `/about/`, `/produce/`, `/how-we-farm/`; haribhari.com `/our-process/`, `/about/`.
+3. Done: both sites name the place of the Gujarat farm (shop pull request 11, merged and live). Open: pull request 12, the fix for three shop pages that scroll sideways on a 320 px phone screen. It waits for Ankur's yes.
+4. Nishit checks whether order emails have failed, and verifies haribhari.com in Resend (`Email addresses and enquiry forms.md`, part 2).
+5. Nishit corrects the product page lines listed at the end of section 6. Raw groundnuts stay "Sold out" until Ankur gives the stock.
+6. Ankur answers the open points in section 7.
+7. Nishit enters the dal steps in the admin pages when a dal goes on sale. Chilli and cumin wait for the variety names. Ghee gets a product page when Ankur says it is on sale.
+8. One article for `/learn/` on each of these: how bilona ghee is made; cold-pressed and wood-pressed oil; what "milled once" means.
+9. In Search Console, ask Google to read these pages again: harileaf.org `/about/`, `/produce/`, `/how-we-farm/`; haribhari.com `/our-process/`, `/about/`.
 
 ---
 
