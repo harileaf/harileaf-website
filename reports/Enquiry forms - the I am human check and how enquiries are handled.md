@@ -1,7 +1,14 @@
 # Enquiry forms: the "I am human" check, and how enquiries are handled
 
 Date: 6 December 2026
-Status: plan only. No code is changed. It waits for the owner's yes.
+Status on 13 December 2026:
+
+- The owner approved this plan on 12 December ("yes for both points").
+- harileaf.org: the box is live on the four forms and checked in a clean browser (commit `0f98c81`).
+- haribhari.com: the owner said yes to merge on 13 December. Shop pull request 19 is merged and live. The box was checked on the live `/contact/` and `/international/` at 320, 360 and 1366 px.
+- Web3Forms dashboard: hCaptcha is not switched on yet. The owner or Nishit can now switch it on as the "Block Spam" choice. Then a person sends one test enquiry from each of the six forms.
+- Privacy pages: the owner approved the wording on 13 December. It is live on harileaf.org (commit `c9a48db`). On the shop it is pull request 22, which waits for the owner's "yes to merge".
+- The steps of the build are in `reports/Enquiry forms - build plan for the I am human check.md`.
 
 ## 1. Decision so far
 
@@ -34,17 +41,18 @@ Facts read from the code and the live pages:
 On each of the six forms, and on the hidden waitlist form:
 
 1. A box "I am human" appears above the Send button. The visitor ticks it once.
-2. If the visitor presses Send without the tick, a line near the button says so. The typed text stays in the form.
-3. The page loads one script from `web3forms.com`. It draws the box.
+2. If the visitor presses Send without the tick, a line under the box says `Please tick "I am human" before you send.` The typed text stays in the form.
+3. The page loads hCaptcha's own script (`js.hcaptcha.com`) when the form comes near the screen, and the site draws the box. The first plan named the script from `web3forms.com`. That script draws the box only when a page is loaded in full, and both sites move from page to page without a full load. This is the way the Web3Forms documents show for React sites.
 4. The honey trap stays. It costs nothing.
+5. Added during the build: if the box could not load (a blocker, a slow line), the form is not sent and a line says to wait and try again, or to reach us by WhatsApp or email. With JavaScript off, a line says the form needs JavaScript and names WhatsApp, phone and email.
 
 In the Web3Forms account:
 
-5. One setting is switched on: hCaptcha as the "Block Spam" choice for our form. From then on Web3Forms wants a valid tick with every enquiry.
+6. One setting is switched on: hCaptcha as the "Block Spam" choice for our form. From then on Web3Forms wants a valid tick with every enquiry.
 
 On the two privacy pages:
 
-6. One sentence that names hCaptcha. The wording needs the owner's yes, because it is a legal text.
+7. One sentence that names hCaptcha. The wording needs the owner's yes, because it is a legal text.
 
 Nothing else changes: the fields, the inbox, the subject lines and the "Thank you" line stay the same. Shop orders, cart, checkout, payments, "Notify me" and `/admin` are not touched.
 
@@ -111,7 +119,7 @@ This answers questions 6 to 9 in one piece of work. It is a decision for the own
 - The monthly limit of the plan. Their price page could not be read.
 - What Web3Forms shows a visitor when the tick is missing. Their documents do not say. It is tested during the work.
 - Whether Web3Forms can send an acknowledgement email, and on which plan.
-- The wording of the privacy sentence.
+- The wording of the privacy sentence. (Approved by the owner on 13 December 2026.)
 
 ## 9. WhatsApp message for the partners (draft)
 
