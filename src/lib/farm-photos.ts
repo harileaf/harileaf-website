@@ -144,6 +144,23 @@ export const FARM_PHOTOS = {
     alt: 'A bend of the Pinjal river with sandbanks and wooded hills, and cattle grazing on the near bank',
     caption: 'The Pinjal river, with cattle grazing on its bank.',
   },
+  // Muskmelon sowing, December 2026. The owner, 13 December 2026: our own farm at Pinjal, the seed is
+  // the Patasha hybrid variety, and the plastic mulch may be shown.
+  'muskmelon-beds-power-tiller': {
+    width: 1200, height: 900, widths: [480, 800, 1200],
+    alt: 'A worker drives a power tiller that shapes raised beds in dry soil at Pinjal, with trees and a hill behind',
+    caption: 'Bed preparation: a power tiller shapes the raised beds.',
+  },
+  'muskmelon-nursery-trays': {
+    width: 1200, height: 900, widths: [480, 800, 1200],
+    alt: 'Trays of young muskmelon seedlings laid on the ground under a green shade net at the farm nursery',
+    caption: 'Nursery: Patasha hybrid muskmelon seedlings grow in trays under a shade net.',
+  },
+  'muskmelon-beds-mulched': {
+    width: 1040, height: 780, widths: [480, 800, 1040],
+    alt: 'Long rows of raised beds covered with silver plastic mulch, with planting holes, at Pinjal',
+    caption: 'Planting: the beds are covered with plastic mulch, with a hole for each seedling.',
+  },
 } as const satisfies Record<string, FarmPhoto>;
 
 export type FarmPhotoName = keyof typeof FARM_PHOTOS;

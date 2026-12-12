@@ -30,6 +30,24 @@ const riceSeason: { name: FarmPhotoName; wide?: boolean }[] = [
   { name: 'paddy-drying-in-sun', wide: true },
   { name: 'paddy-grain-close-up' },
 ];
+// Muskmelon sowing, December 2026: three photos in one row on a wide screen.
+const muskmelonSowing: { name: FarmPhotoName; wide?: boolean }[] = [
+  { name: 'muskmelon-beds-power-tiller' },
+  { name: 'muskmelon-nursery-trays' },
+  { name: 'muskmelon-beds-mulched' },
+];
+const seasons = [
+  {
+    title: 'One rice season at Pinjal, from the flooded plot to the grain',
+    intro: `${riceSeason.length} photos from our own farm, in the order the work is done.`,
+    photos: riceSeason,
+  },
+  {
+    title: 'Muskmelon sowing at Pinjal, December 2026',
+    intro: 'The seed is the Patasha hybrid variety. The seedlings are raised in our nursery and planted out into mulched beds.',
+    photos: muskmelonSowing,
+  },
+];
 const SIZES_WIDE = '(min-width: 1280px) 814px, (min-width: 1024px) 64vw, (min-width: 640px) 92vw, 100vw';
 // One column on a wide screen. Beside a wide photo the box is as tall as that photo (taller than 4:3),
 // so the photo is shown wider than its box and the browser must fetch a wider file.
@@ -76,15 +94,12 @@ const LG_BESIDE_WIDE = '(min-width: 1280px) 564px, (min-width: 1024px) 43vw';
     </div>
   </Block>
 
-  <Block
-    label="In photos"
-    title="One rice season at Pinjal, from the flooded plot to the grain"
-    intro={`${riceSeason.length} photos from our own farm, in the order the work is done.`}
-  >
+  {seasons.map(({ title, intro, photos }) => (
+  <Block label="In photos" {title} {intro}>
     <ol class="season grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-      {riceSeason.map(({ name, wide }, i) => {
-        const last = i === riceSeason.length - 1;
-        const besideWide = Boolean(riceSeason[i - 1]?.wide);
+      {photos.map(({ name, wide }, i) => {
+        const last = i === photos.length - 1;
+        const besideWide = Boolean(photos[i - 1]?.wide);
         // The last photo fills the row on a tablet.
         const sizes = wide
           ? SIZES_WIDE
@@ -108,6 +123,7 @@ const LG_BESIDE_WIDE = '(min-width: 1280px) 564px, (min-width: 1024px) 43vw';
       })}
     </ol>
   </Block>
+  ))}
 
   <Block
     id="how-it-is-made"
