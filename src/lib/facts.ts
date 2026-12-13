@@ -34,20 +34,29 @@ export const OFFICE = 'Borivali, Mumbai, Maharashtra, India';
 export const GUJARAT_FARM_PLACE = 'Sankrola village, Bhesan taluka, Junagadh district, Gujarat';
 export const GUJARAT_FARM_SHORT = 'Sankrola, Junagadh district, Gujarat';
 export const GUJARAT_FARM_PIN = '362020';
+// TODO (owner, 14 Dec 2026): the Gujarat farm area in acres, the lease type and term, and the full crop list are
+// not given yet. Add them here and on the pages only when the owner gives them; do not guess.
+export const GUJARAT_FARM_CROPS = 'Turmeric (Salem variety), tur, urad, moong and masoor dals, cumin, red chilli and groundnuts';
+export const GUJARAT_FARM_VILLAGE = 'Sankrola village, Junagadh district, Gujarat';
+export const GUJARAT_FARM_BRIEF = 'Sankrola, Junagadh, Gujarat';
+/** Both farms, in the same words as haribhari.com. */
+export const FARMS_SHORT = 'Wada (Palghar) and Sankrola (Junagadh, Gujarat)';
+/** The two company email addresses (owner, 14 Dec 2026). Both are shown on the site; the Gmail one is the inbox we track. */
+export const EMAILS = ['harileafagritech@gmail.com', 'contact@harileaf.org'] as const;
 
 export const LINES = {
   farm: 'Our farm is at Pinjal village, Wada, Palghar district, Maharashtra. It is 60 acres on a registered 10-year lease, of which 45 acres are cultivable.',
-  gujarat: 'We are in the process of leasing farm land from farmers in Gujarat.',
+  gujarat: 'Our second farm is at Sankrola village, Bhesan taluka, Junagadh district, Gujarat. We grow turmeric, dals, cumin, red chilli and groundnuts there, and make our cold-pressed groundnut oil and bilona ghee there.',
   soil: 'We test our soil and plan nutrients for each crop. Our aim is produce with good nutrient, vitamin and mineral content.',
   labReports: 'Lab test reports are shared on request.',
   drip: 'We irrigate with drip. Sensors in the soil measure moisture and temperature and tell us when a plot needs water.',
   drones: 'We have used drones to spray Jeevamrut and other natural sprays.',
   water: 'Precision farming with drip irrigation can save up to 50% of water compared with flood irrigation.',
   naturalFarming: 'Two of our fruit orchards are already under natural farming, and we are moving the others to it.',
-  organic: 'We are moving the farm to organic methods.',
+  movingToNatural: 'We are moving the farm at Pinjal to natural farming methods.',
   pgs: 'PGS-India organic certification: applied, approval awaited.',
   fssai: 'FSSAI registration: applied, approval awaited.',
-  team: 'Our team includes experienced agronomists who practise natural and organic farming. Details of the team are shared on request.',
+  team: 'Our team includes experienced agronomists who practise natural farming. Details of the team are shared on request.',
   buyers: 'BigBasket and Reliance Fresh buy fresh produce in Wada directly from farmers, so our farm has organised buyers close by. We have supplied them.',
   ask: 'Investment details and our pitch deck are shared on request.',
 } as const;

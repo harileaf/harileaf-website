@@ -27,7 +27,7 @@ describe('our farm in Gujarat', () => {
     const typed = pages.filter(({ text }) => /Sankrola|Bhesan/.test(text)).map(({ file }) => file);
     expect(typed).toEqual([]);
     const users = pages.filter(({ text }) => /\{GUJARAT_FARM_(PLACE|SHORT)\}/.test(text)).map(({ file }) => file);
-    expect(users.sort()).toEqual(['how-we-farm.astro', 'produce.astro']);
+    expect(users.sort()).toEqual(['contact.astro', 'how-we-farm.astro', 'our-farm.astro', 'produce.astro']);
   });
 
   it("is called our farm, never our partner's farm (owner, 13 Dec 2026)", () => {

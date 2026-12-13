@@ -8,11 +8,11 @@ import FactTable from '../components/blocks/FactTable.astro';
 import LinkButton from '../components/blocks/LinkButton.astro';
 import PhotoStrip from '../components/produce/PhotoStrip.astro';
 import FarmPhoto from '../components/blocks/FarmPhoto.astro';
-import { CROP_GROUPS, LINES } from '../lib/facts';
+import { CROP_GROUPS, FARMS_SHORT, GUJARAT_FARM_CROPS, GUJARAT_FARM_PIN, GUJARAT_FARM_PLACE, GUJARAT_FARM_VILLAGE } from '../lib/facts';
 
-const title = 'Our Farm at Pinjal, Wada, Palghar, Maharashtra | HariLeaf';
+const title = `Our Farms in ${FARMS_SHORT} | HariLeaf`;
 const description =
-  '60 acres on a registered 10-year lease at Pinjal village, Wada, Palghar district, Maharashtra. 45 acres are cultivable. See the crops we grow.';
+  `60 acres on a registered 10-year lease at Pinjal village, Wada, Palghar district, Maharashtra. 45 acres are cultivable. Our second farm is at ${GUJARAT_FARM_VILLAGE}.`;
 
 const cropPhotos = ['mango-tree-orchard', 'chikoo-tree-orchard', 'methi-beds-drip'] as const;
 
@@ -25,13 +25,21 @@ const facts = [
   { name: 'Soil', value: 'Tested, with a nutrient plan for each crop' },
   { name: 'Natural farming', value: 'Two fruit orchards today. The others are being moved to it' },
 ];
+
+// TODO (owner, 14 Dec 2026): the Gujarat farm area in acres, the lease type and term, and the full crop list are
+// not given yet. Add them here and on the pages only when the owner gives them; do not guess.
+const sankrola = [
+  { name: 'Place', value: `${GUJARAT_FARM_PLACE}, India (PIN ${GUJARAT_FARM_PIN})` },
+  { name: 'Crops', value: GUJARAT_FARM_CROPS },
+  { name: 'Made there', value: 'Cold-pressed groundnut oil, and bilona ghee from the milk of the Gir cows kept on the farm' },
+];
 ---
 
 <PageLayout {title} {description} path="/our-farm/" crumb="Our Farm">
   <PageHero
-    label="Our farm"
+    label="Our farms"
     title="Our farm at Pinjal, Wada, Palghar district"
-    intro="The farm is 60 acres on a registered 10-year lease, of which 45 acres are cultivable. Everything we say on this site about growing, testing and technology happens here."
+    intro={`The farm is 60 acres on a registered 10-year lease, of which 45 acres are cultivable. Our second farm is at ${GUJARAT_FARM_VILLAGE}.`}
   >
     <LinkButton href="/contact/">Arrange a farm visit</LinkButton>
     <LinkButton href="/how-we-farm/" variant="secondary">How we farm</LinkButton>
@@ -76,11 +84,8 @@ const facts = [
     </div>
   </Block>
 
-  <Block tint label="More land" title="Where we go next" narrow>
-    <div class="space-y-4 text-lg text-on-surface-variant leading-relaxed">
-      <p>{LINES.gujarat}</p>
-      <p>We will name each new farm on this page when its lease is signed.</p>
-    </div>
+  <Block tint label="Our second farm" title={`Our farm at ${GUJARAT_FARM_VILLAGE}`} narrow>
+    <FactTable rows={sankrola} />
   </Block>
 
   <PhotoStrip headline="Photos from the farm at Pinjal" />

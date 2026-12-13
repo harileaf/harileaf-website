@@ -8,28 +8,28 @@ import FactTable from '../components/blocks/FactTable.astro';
 import LinkButton from '../components/blocks/LinkButton.astro';
 import EnquiryForm from '../components/forms/EnquiryForm.astro';
 import Field from '../components/forms/Field.astro';
-import { LINES } from '../lib/facts';
+import { FARMS_SHORT, GUJARAT_FARM_BRIEF, LINES } from '../lib/facts';
 
 const title = 'For Investors | HariLeaf Agritech, Maharashtra, India';
 const description =
-  'Harileaf Agri Tech LLP is raising funds for organic, precision and natural farming, farm research and bulk export. Pitch deck shared on request.';
+  'Harileaf Agri Tech LLP is raising funds for natural and precision farming, farm research and bulk export. Pitch deck shared on request.';
 
 const stand = [
   { name: 'Farming at Pinjal', value: '60 acres on a registered 10-year lease, 45 acres cultivable', status: 'now' as const },
+  { name: `Farm at ${GUJARAT_FARM_BRIEF}`, value: 'Turmeric, dals, cumin, red chilli and groundnuts; cold-pressed oil and bilona ghee', status: 'now' as const },
   { name: 'Soil testing, drip, soil sensors', value: 'In use on the farm', status: 'now' as const },
   { name: 'Natural farming', value: 'Two fruit orchards. The others are being moved to it', status: 'now' as const },
   { name: 'Sales to homes', value: 'Through our brand HariBhari, at haribhari.com', status: 'now' as const },
   { name: 'Natural farming consultancy', value: 'Offered to owners of farm land, with farm care under agreement', status: 'now' as const },
   { name: 'PGS-India organic certification', value: 'Approval awaited', status: 'applied' as const },
   { name: 'FSSAI registration', value: 'Approval awaited', status: 'applied' as const },
-  { name: 'More land in Gujarat', value: 'Leasing from farmers', status: 'process' as const },
   { name: 'Disease-spotting sensors', value: 'For trees, branches and crops', status: 'planned' as const },
   { name: 'Processed food', value: 'In bulk', status: 'planned' as const },
   { name: 'Bulk export', value: 'Fruits, vegetables, grains and processed food', status: 'planned' as const },
 ];
 
 const funds = [
-  { title: 'Farming', text: 'Organic, sustainable and precision farming on the land we hold, and on more land as we lease it.' },
+  { title: 'Farming', text: `Natural, sustainable and precision farming on our farms in ${FARMS_SHORT}, and on more land as we lease it.` },
   { title: 'Research', text: 'Research on farm technology, and low-cost tools that solve real problems for farms in India.' },
   { title: 'Bulk production', text: 'Fruits, vegetables, grains and processed food grown and packed in bulk.' },
   { title: 'Markets', text: 'Our own home buyers through HariBhari, wholesale buyers in India, and bulk export.' },
@@ -69,6 +69,7 @@ const funds = [
     <div class="grid gap-6 md:grid-cols-3">
       <Card title="Land held for 10 years" href="/our-farm/" linkLabel="Our farm">
         <p>{LINES.farm}</p>
+        <p>{LINES.gujarat}</p>
       </Card>
       <Card title="Buyers close by" href="/produce/" linkLabel="Bulk supply">
         <p>{LINES.buyers}</p>

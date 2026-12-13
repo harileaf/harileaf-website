@@ -7,7 +7,7 @@ import Block from '../components/blocks/Block.astro';
 import EnquiryForm from '../components/forms/EnquiryForm.astro';
 import Field from '../components/forms/Field.astro';
 import contactJson from '../content/contact-page.json';
-import { FARM_PLACE } from '../lib/facts';
+import { FARM_PLACE, GUJARAT_FARM_PLACE } from '../lib/facts';
 
 const { hero, form, contactInfo: info, seo } = contactJson;
 const title = seo.metaTitle;
@@ -97,8 +97,9 @@ const waLabels = ['first number', 'second number'];
             <dd class="mt-1">{info.location.line1}<br />{info.location.line2}</dd>
           </div>
           <div>
-            <dt class="font-bold text-on-surface">Farm</dt>
+            <dt class="font-bold text-on-surface">Farms</dt>
             <dd class="mt-1">{FARM_PLACE}, India</dd>
+            <dd class="mt-1">{GUJARAT_FARM_PLACE}, India</dd>
             <dd class="mt-1 text-sm">Please contact us before you visit, so that someone is there to show you the farm.</dd>
           </div>
         </dl>

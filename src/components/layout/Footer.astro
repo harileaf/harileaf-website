@@ -5,7 +5,7 @@
  */
 import footerJson from '../../content/footer.json';
 import siteJson from '../../content/site-settings.json';
-import { FARM_PLACE, GSTIN, LEGAL_NAME, OFFICE, SHOP_URL } from '../../lib/facts';
+import { EMAILS, FARM_PLACE, FARMS_SHORT, GSTIN, GUJARAT_FARM_SHORT, LEGAL_NAME, OFFICE, SHOP_URL } from '../../lib/facts';
 
 const copyright = footerJson.copyrightText ?? `© 2026 ${LEGAL_NAME}.`;
 const legalLinks = footerJson.legalLinks ?? [];
@@ -40,12 +40,14 @@ const link = 'text-sm text-[#3F4946] underline-offset-4 hover:underline focus-vi
         <img src={logoSrc} alt={siteName} width="140" height="40" class="h-10 w-auto" loading="lazy" />
       </a>
       <p class="max-w-sm text-sm leading-relaxed text-[#3F4946]">
-        {LEGAL_NAME} farms at {FARM_PLACE}, India. HariBhari is our brand for home buyers.
+        {LEGAL_NAME} has farms in {FARMS_SHORT}, India. HariBhari is our brand for home buyers.
       </p>
       <address class="max-w-sm text-sm not-italic leading-relaxed text-[#3F4946]">
         Main office and distribution point: {OFFICE}<br />
-        Farm: {FARM_PLACE}, India<br />
-        <a href={`mailto:${siteJson.email}`} class="underline-offset-4 hover:underline">{siteJson.email}</a>
+        Farms: {FARM_PLACE}; {GUJARAT_FARM_SHORT}<br />
+        {EMAILS.map((e, i) => (
+          <>{i > 0 && <br />}<a href={`mailto:${e}`} class="underline-offset-4 hover:underline [overflow-wrap:anywhere]">{e}</a></>
+        ))}
       </address>
       <p class="text-sm text-[#3F4946]">{copyright} <span class="whitespace-nowrap">GSTIN {GSTIN}</span></p>
     </div>

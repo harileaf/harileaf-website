@@ -7,19 +7,20 @@ import Card from '../components/blocks/Card.astro';
 import FactTable from '../components/blocks/FactTable.astro';
 import LinkButton from '../components/blocks/LinkButton.astro';
 import ProductRangeCard from '../components/blocks/ProductRangeCard.astro';
-import { GSTIN, LINES, OFFICE, SHOP_URL } from '../lib/facts';
+import { FARMS_SHORT, GSTIN, GUJARAT_FARM_VILLAGE, LINES, OFFICE, SHOP_URL } from '../lib/facts';
 import { COMPANY_CARD_ORDER } from '../lib/product-cards';
 
 const title = 'About HariLeaf | Harileaf Agri Tech LLP, Maharashtra';
 const description =
-  'Harileaf Agri Tech LLP farms at Pinjal, Wada, Palghar district, Maharashtra. Read who we are and how HariLeaf and our shop brand HariBhari fit together.';
+  `Harileaf Agri Tech LLP has farms in ${FARMS_SHORT}. Read who we are and how HariLeaf and our shop brand HariBhari fit together.`;
 
 const company = [
   { name: 'Legal name', value: 'Harileaf Agri Tech LLP' },
   { name: 'GST number (GSTIN)', value: GSTIN },
   { name: 'Brand for home buyers', value: 'HariBhari, at haribhari.com' },
   { name: 'Main office and distribution point', value: OFFICE },
-  { name: 'Farm', value: 'Pinjal village, Wada, Palghar district, Maharashtra, India' },
+  { name: 'Farm (Maharashtra)', value: 'Pinjal village, Wada, Palghar district, Maharashtra, India' },
+  { name: 'Farm (Gujarat)', value: `${GUJARAT_FARM_VILLAGE}, India` },
 ];
 ---
 
@@ -27,7 +28,7 @@ const company = [
   <PageHero
     label="About us"
     title="About Harileaf Agri Tech LLP"
-    intro="We are a farming company in Maharashtra, India. We grow food on our farm at Pinjal, we work to make each crop better through soil science and precision farming, and we share what we learn with other land owners."
+    intro={`We are a farming company in India. We grow food on our farms in ${FARMS_SHORT}, we work to make each crop better through soil science and precision farming, and we share what we learn with other land owners.`}
   >
     <LinkButton href="/contact/">Contact us</LinkButton>
     <LinkButton href="/investors/" variant="secondary">For investors</LinkButton>
@@ -37,6 +38,7 @@ const company = [
     <FactTable rows={company} />
     <div class="mt-8 space-y-4 text-lg text-on-surface-variant leading-relaxed">
       <p>{LINES.farm}</p>
+      <p>{LINES.gujarat}</p>
       <p>{LINES.team}</p>
     </div>
   </Block>
@@ -86,7 +88,7 @@ const company = [
   <Block label="Looking ahead" title="Work with farms in other countries" narrow>
     <div class="space-y-4 text-lg text-on-surface-variant leading-relaxed">
       <p>We want to work with farms in other countries and take part in farm projects abroad.</p>
-      <p>Our agronomists can share their knowledge of organic and sustainable farming through farm visits and online consultancy.</p>
+      <p>Our agronomists can share their knowledge of natural and sustainable farming through farm visits and online consultancy.</p>
     </div>
     <div class="mt-8">
       <LinkButton href="/contact/" variant="secondary">Write to us about a project</LinkButton>
