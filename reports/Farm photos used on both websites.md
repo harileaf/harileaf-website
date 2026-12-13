@@ -191,8 +191,26 @@ You named these, but the 11 folders have no photo of them. Send the folder and I
 | Subject | Where it would go |
 |---|---|
 | Organic manure making | harileaf.org `/natural-farming/` |
-| Land preparation for Patasha muskmelon | harileaf.org `/our-farm/` and `/produce/` |
 | Raw groundnuts | harileaf.org `/produce/`, and the groundnut oil pages of the shop |
+
+## Muskmelon sowing, December 2026 (added 13 December 2026)
+
+Folder: `D:\Agriculture\Products\muskmelon\muskmelon-sowing` (5 WhatsApp photos and one 13-second video, 5 December 2026).
+
+Ankur, 13 December 2026: the field and the nursery are on our own farm at Pinjal, Wada (the "Vada" sticker in the video is only the taluka name); the seed is the Patasha hybrid variety; the plastic mulch may be shown.
+
+| Photo | Where |
+|---|---|
+| Power tiller shaping the beds | harileaf.org `/how-we-farm/`, row "Muskmelon sowing at Pinjal, December 2026" |
+| Seedling trays under the shade net | harileaf.org `/how-we-farm/`, same row |
+| Beds under silver plastic mulch (cropped: the torn black sheet and the loose drip pipe in the front are left out) | harileaf.org `/how-we-farm/`, same row; shop `/produce/muskmelon` beside "The variety" (shop pull request 23, merged and live 13 December 2026) |
+
+Not used, and why:
+- The puja on the sowing day: the seed company's name is readable on the packets. It can be used if the packets are cropped or blurred.
+- The worker's lunch (bhakri and usal): it does not show the farm or the crop. Better for Instagram.
+- The video: a nearly still picture of the puja with Instagram text burnt in (the Hindi line has a spelling error, "उम्मीदो" for "उम्मीदों"), and the sound may be Instagram music.
+
+Open: the shop's muskmelon text (in the admin pages) says the melons are sown "at the end of winter". This year's sowing was in early December.
 
 ## Confirmed by Ankur on 2 December 2026
 

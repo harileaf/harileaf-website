@@ -9,7 +9,7 @@ State on 13 December 2026:
 - Task 1 (harileaf.org) is done and live, commit `0f98c81`. Checked in a clean browser on the live site at 320, 360 and 1366 px, and all 12 menu pages opened.
 - Task 2 (haribhari.com) is done and live. The owner said yes to merge on 13 December, and shop pull request 19 was merged (merge commit `adc901c`). The live `/contact/` and `/international/` were checked in a clean browser at 320, 360 and 1366 px with the same results as on the local server. All 41 menu and product pages opened. The waitlist form is not on a live page, so it was checked by the unit test and the build only.
 - Task 3 can start now: the owner or Nishit switches on hCaptcha in the Web3Forms dashboard, then a person sends one test enquiry from each of the six forms.
-- Privacy sentence: approved on 13 December. Live on harileaf.org (commit `c9a48db`). Shop pull request 22 waits for the owner's "yes to merge".
+- Privacy sentence: approved on 13 December. Live on harileaf.org (commit `c9a48db`). On haribhari.com through shop pull request 22, merged and live on 13 December.
 
 **Goal:** every enquiry form on harileaf.org and haribhari.com shows the hCaptcha box "I am human" above the Send button, and the form is not sent until the box is ticked.
 
@@ -83,4 +83,4 @@ Then: the shop's unit tests, `astro check`, build, the same look in a real brows
 
 ## Still needs the owner's yes
 
-- The merge of shop pull request 22 (the sentence that names hCaptcha on the shop's privacy page). The owner approved the wording on 13 December; the merge needs its own yes.
+- Nothing on the code side. Shop pull request 22 (the sentence that names hCaptcha on the shop's privacy page) was merged on 13 December and is live.
