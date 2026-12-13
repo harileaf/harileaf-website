@@ -46,3 +46,19 @@ Steps 1 to 4 are done by the owner or Nishit in Gmail and in the Web3Forms dashb
 - **Enquiry forms:** Web3Forms can add a copy (the `ccemail` field) only on a paid plan. The free way is a Gmail filter that forwards Web3Forms emails to `contact@harileaf.org`. Gmail first sends a code to `contact@harileaf.org` to confirm the forwarding address; the owner reads it in Zoho and types it in. Paying for Web3Forms instead is the owner's decision.
 - The Gmail filter for website emails therefore uses `contact@harileaf.org` as the shop sender.
 - Both repositories now hold no other company address. Made-up customers in tests use reserved `example.com` addresses, which can never be real mailboxes.
+
+## Gmail settings done on 14 December 2026 (about 01:00 IST)
+
+- **Filter A, shop emails:** from `contact@harileaf.org` or the old orders address: never send to Spam. Applied to 6 existing conversations.
+- **Filter B, enquiry forms:** from `notify@web3forms.com`: never send to Spam. Applied to 10 existing conversations. Web3Forms adds a different tag after "notify+" on each email; this filter still matches all of them.
+- **Forwarding:** every incoming email is copied to the owner's personal Gmail, and the copy stays in this inbox (owner's choice). Spam is not forwarded.
+- **Not done yet:** `contact@harileaf.org` is not a forwarding address, so website enquiries do not reach it. Order notes do reach it, because the shop copies them there itself (pull request 27).
+- **The "I am human" check:** both websites' forms already contain the hCaptcha box (`EnquiryForm.astro` on harileaf.org, `HumanCheck.astro` on the shop). The switch in the Web3Forms dashboard is still off. After the owner switches it on, a person sends one test enquiry from each site.
+- **The old orders address:** since pull request 27 (14 December 2026) the shop no longer sends from it. Filter A still names it, which does no harm and covers older emails.
+
+### To get enquiry copies into contact@harileaf.org
+
+1. In Gmail: Settings > Forwarding and POP/IMAP > "Add a forwarding address" > `contact@harileaf.org`.
+2. Gmail sends a confirmation code to that Zoho mailbox. The owner opens Zoho Mail, reads the code and enters it in Gmail. (Gmail allows one "forward all" address, but a filter may forward to any confirmed address.)
+3. Keep the "forward all" setting as it is.
+4. Edit Filter B: also tick "Forward it to" `contact@harileaf.org`.
