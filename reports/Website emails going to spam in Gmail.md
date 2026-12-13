@@ -1,0 +1,48 @@
+# Website emails going to spam in Gmail
+
+13 December 2026. The owner sees many emails from the websites in the Spam folder of harileafagritech@gmail.com. I cannot open that inbox, so this note is based on the code and the public mail records. The first step is to find out which kind of email lands in Spam.
+
+## Two kinds of website email
+
+| Kind | Sent by | Comes from | Subject looks like |
+|---|---|---|---|
+| Enquiry forms on both sites (contact, bulk, international, waitlist) | Web3Forms | Web3Forms' own address (`notify@web3forms.com` or similar) | the form's subject line |
+| Shop emails: new-order note to us, order emails to customers, "notify me" | Resend | `HariBhari <contact@harileaf.org>` (since 14 December 2026) | "Order HB-... confirmed — HariBhari", "New order ..." |
+
+## What the public records show (checked 13 December 2026)
+
+- **harileaf.org:**
+  - Resend's signing record (`resend._domainkey`) is in place, so shop mail is signed for harileaf.org.
+  - Mail for harileaf.org is handled by Zoho (`mx.zoho.in`), and the SPF record allows Zoho.
+  - DMARC is `p=none`, which only reports and blocks nothing.
+- **haribhari.com:** no SPF and no DMARC record. The shop does not send from this domain today, so this is no problem now. It must be fixed before mail moves to `orders@haribhari.com`.
+
+My reading: the shop emails are set up correctly, so the likely cause is the enquiry-form emails. They come from Web3Forms' shared address, which Gmail often treats with suspicion. Bot enquiries make it worse: until the "I am human" check is switched on in the Web3Forms dashboard, bots can send junk through the forms, and Gmail learns to treat all mail from that sender as spam.
+
+## What to do
+
+1. **Look at three or four of the spam emails and note the sender address.** That tells us which kind it is.
+2. **Mark the real ones "Not spam"** (open the email, then press "Not spam" at the top).
+3. **Add a Gmail filter so these never go to Spam again.** In Gmail, open Settings, then "Filters and blocked addresses", then "Create a new filter":
+   - In "From", type the sender address seen in step 1. For both kinds at once: `notify@web3forms.com OR contact@harileaf.org`. If the Web3Forms address in step 1 is different, use that one.
+   - Press "Create filter", tick **"Never send it to Spam"**, and also tick "Also apply filter to matching conversations".
+4. **Switch on the "I am human" check in the Web3Forms dashboard** ("Block Spam", hCaptcha), as planned in "Enquiry forms - the I am human check and how enquiries are handled.md". The code is already live on both sites. This stops the bot enquiries.
+5. Decided 14 December 2026: enquiries keep going to the Gmail address, with a copy to `contact@harileaf.org`. Both addresses are shown on both websites.
+
+## Mailboxes (owner, 14 December 2026, and the public records)
+
+- The owner says Zoho has one mailbox, `contact@harileaf.org`. There is no separate enquiry address. Only the Zoho admin page can list mailboxes; the Chrome prompt below reads that list.
+- haribhari.com has no mail records at all (no MX), so no address at haribhari.com can receive mail, `order@` or `orders@` included. The `orders@haribhari.com` in the shop code is only a comment about a later move.
+- Before 14 December 2026 the shop sent from a separate orders address on harileaf.org that had no mailbox. It now sends from `contact@harileaf.org`. Customer replies go to the customer-care address set in `/admin`.
+
+Steps 1 and 2 were done by the owner on 14 December 2026. Steps 3 and 4 go through the Chrome prompt in the chat of that day.
+
+Steps 1 to 4 are done by the owner or Nishit in Gmail and in the Web3Forms dashboard. I do not log in to those.
+
+## Two addresses only, and a copy of every website email (owner, 14 December 2026)
+
+- The company has two email addresses: `harileafagritech@gmail.com`, the one inbox to track, and `contact@harileaf.org`. Both are shown on both websites (owner, 14 December 2026; harileaf.org commit `421d20a`, shop pull request 27). Every email from the websites to us goes to both: the shop's order notes by a copy in the code (pull request 27, merged 14 December 2026); website enquiries through Web3Forms by a Gmail forwarding filter, because the Web3Forms copy field is a paid feature.
+- **Shop emails:** shop pull request 27 sends from `contact@harileaf.org` and copies the new-order note to it. Merged and live on 14 December 2026.
+- **Enquiry forms:** Web3Forms can add a copy (the `ccemail` field) only on a paid plan. The free way is a Gmail filter that forwards Web3Forms emails to `contact@harileaf.org`. Gmail first sends a code to `contact@harileaf.org` to confirm the forwarding address; the owner reads it in Zoho and types it in. Paying for Web3Forms instead is the owner's decision.
+- The Gmail filter for website emails therefore uses `contact@harileaf.org` as the shop sender.
+- Both repositories now hold no other company address. Made-up customers in tests use reserved `example.com` addresses, which can never be real mailboxes.
