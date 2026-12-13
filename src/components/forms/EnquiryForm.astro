@@ -3,7 +3,7 @@
  * EnquiryForm — a form that sends its fields to the company inbox through Web3Forms.
  * The fields go in the slot (see Field.astro). After sending, Web3Forms returns the
  * visitor to the same page with ?success=true, and form-sent.ts shows the banner.
- * Above the button is the "I am human" box (hCaptcha); human-check.ts draws it.
+ * Above the button is the "I am human" box (Cloudflare Turnstile); human-check.ts draws it.
  *
  * Props:
  *   subject     — subject line of the email the company receives
@@ -42,9 +42,9 @@ const back = new URL(`${path}?success=true`, Astro.site ?? 'https://harileaf.org
 
   <slot />
 
-  <!-- The "I am human" box (hCaptcha). human-check.ts draws it and stops a form sent without the tick. -->
+  <!-- The "I am human" box (Cloudflare Turnstile). human-check.ts draws it and stops a form sent before the check is done. -->
   <div>
-    <div class="h-captcha min-h-[78px]" data-captcha="true"></div>
+    <div class="min-h-[65px]" data-human-check-box></div>
     <noscript>
       <p class="text-sm text-on-surface-variant">This form needs JavaScript. You can also reach us by WhatsApp, phone or email.</p>
     </noscript>

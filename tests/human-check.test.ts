@@ -1,21 +1,22 @@
 /**
- * The "I am human" box (hCaptcha) on the enquiry forms. The owner chose it on 6 December 2026
- * for every form, because the hidden honey trap stops only simple bots.
+ * The "I am human" box on the enquiry forms. The owner chose a box on 6 December 2026 for every
+ * form, because the hidden honey trap stops only simple bots; on 14 December 2026 he moved it from
+ * hCaptcha to Cloudflare Turnstile, because the picture puzzles were too hard for customers.
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { HCAPTCHA_ONLOAD, HCAPTCHA_SCRIPT, HCAPTCHA_SITEKEY, HUMAN_CHECK_LINES, boxSize, humanCheck } from '../src/lib/human-check';
+import { HUMAN_CHECK_LINES, HUMAN_CHECK_ONLOAD, HUMAN_CHECK_SCRIPT, HUMAN_CHECK_SITEKEY, boxSize, humanCheck } from '../src/lib/human-check';
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
 describe('the size of the box', () => {
-  it('is the normal box where 303 px or more are free', () => {
-    expect(boxSize(303)).toBe('normal');
+  it('is the normal box where 300 px or more are free', () => {
+    expect(boxSize(300)).toBe('normal');
     expect(boxSize(640)).toBe('normal');
   });
 
   it('is the small box on a narrow phone, so the page does not scroll sideways', () => {
-    expect(boxSize(302)).toBe('compact');
+    expect(boxSize(299)).toBe('compact');
     expect(boxSize(256)).toBe('compact');
   });
 });
@@ -36,22 +37,21 @@ describe('the state of the check when the visitor presses Send', () => {
   });
 
   it('has a line of text for each state that stops the form', () => {
-    expect(HUMAN_CHECK_LINES['not-ticked']).toBe('Please tick "I am human" before you send.');
+    expect(HUMAN_CHECK_LINES['not-ticked']).toBe('Please wait until the box shows "Success" (or tick it if it asks), then press Send again.');
     expect(HUMAN_CHECK_LINES['not-loaded']).toContain('WhatsApp or email');
   });
 });
 
-describe('the hCaptcha script', () => {
-  it('comes from hCaptcha and leaves the drawing to our own script', () => {
-    const url = new URL(HCAPTCHA_SCRIPT);
-    expect(url.origin + url.pathname).toBe('https://js.hcaptcha.com/1/api.js');
+describe('the Turnstile script', () => {
+  it('comes from Cloudflare and leaves the drawing to our own script', () => {
+    const url = new URL(HUMAN_CHECK_SCRIPT);
+    expect(url.origin + url.pathname).toBe('https://challenges.cloudflare.com/turnstile/v0/api.js');
     expect(url.searchParams.get('render')).toBe('explicit');
-    expect(url.searchParams.get('recaptchacompat')).toBe('off');
-    expect(url.searchParams.get('onload')).toBe(HCAPTCHA_ONLOAD);
+    expect(url.searchParams.get('onload')).toBe(HUMAN_CHECK_ONLOAD);
   });
 
-  it('uses a site key in the form of a UUID', () => {
-    expect(HCAPTCHA_SITEKEY).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
+  it('uses the Turnstile site key of the shop, which both websites share', () => {
+    expect(HUMAN_CHECK_SITEKEY).toBe('0x4AAAAAAGYNUfRd5_XIyDNa');
   });
 });
 
@@ -60,7 +60,7 @@ describe('the enquiry form', () => {
   const inside = form.slice(form.indexOf('<form'), form.indexOf('</form>'));
 
   it('has the box inside the form, above the Send button', () => {
-    const box = inside.indexOf('data-captcha="true"');
+    const box = inside.indexOf('data-human-check-box');
     expect(box).toBeGreaterThan(-1);
     expect(box).toBeLessThan(inside.indexOf('type="submit"'));
   });
