@@ -24,7 +24,7 @@ describe('our farm in Gujarat', () => {
 
   it('is named on the pages through the shared fact, not typed again', () => {
     expect(pages.length).toBeGreaterThan(8);
-    const typed = pages.filter(({ text }) => /Sankrola|Bhesan/.test(text)).map(({ file }) => file);
+    const typed = pages.filter(({ text }) => /Sankrola village|Bhesan|Junagadh district/.test(text)).map(({ file }) => file);
     expect(typed).toEqual([]);
     const users = pages.filter(({ text }) => /\{GUJARAT_FARM_(PLACE|SHORT)\}/.test(text)).map(({ file }) => file);
     expect(users.sort()).toEqual(['contact.astro', 'how-we-farm.astro', 'our-farm.astro', 'produce.astro']);

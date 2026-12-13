@@ -18,7 +18,7 @@ const base = Astro.site ?? new URL('https://harileaf.org');
 const numbers = [
   { value: '2 farms', label: `In ${FARMS_SHORT}` },
   { value: '60 acres', label: 'Farm at Pinjal, Wada, Palghar district' },
-  { value: '45 acres', label: 'Cultivable at Pinjal' },
+  { value: '40 acres', label: 'Cultivable at Pinjal' },
   { value: '10 years', label: 'Registered lease at Pinjal' },
 ];
 
@@ -101,6 +101,7 @@ const plan = [
         <h3 class="text-2xl font-bold text-on-primary">Where we stand on certificates</h3>
         <ul class="mt-4 space-y-2 leading-relaxed text-on-primary/90">
           <li>{LINES.pgs}</li>
+          <li>{LINES.npop}</li>
           <li>{LINES.fssai}</li>
         </ul>
         <p class="mt-4 leading-relaxed text-on-primary/90">We show each certificate on this site when it is issued, and not before.</p>

@@ -12,14 +12,14 @@ import { CROP_GROUPS, FARMS_SHORT, GUJARAT_FARM_CROPS, GUJARAT_FARM_PIN, GUJARAT
 
 const title = `Our Farms in ${FARMS_SHORT} | HariLeaf`;
 const description =
-  `60 acres on a registered 10-year lease at Pinjal village, Wada, Palghar district, Maharashtra. 45 acres are cultivable. Our second farm is at ${GUJARAT_FARM_VILLAGE}.`;
+  `60 acres on a registered 10-year lease at Pinjal village, Wada, Palghar district, Maharashtra. 40 acres are cultivable. Our second farm is at ${GUJARAT_FARM_VILLAGE}.`;
 
 const cropPhotos = ['mango-tree-orchard', 'chikoo-tree-orchard', 'methi-beds-drip'] as const;
 
 const facts = [
   { name: 'Place', value: 'Pinjal village, Wada taluka, Palghar district, Maharashtra, India' },
   { name: 'Total area', value: '60 acres' },
-  { name: 'Cultivable area', value: '45 acres' },
+  { name: 'Cultivable area', value: '40 acres' },
   { name: 'Land', value: 'Registered 10-year lease' },
   { name: 'Irrigation', value: 'Drip, guided by sensors in the soil' },
   { name: 'Soil', value: 'Tested, with a nutrient plan for each crop' },
@@ -30,16 +30,19 @@ const facts = [
 // not given yet. Add them here and on the pages only when the owner gives them; do not guess.
 const sankrola = [
   { name: 'Place', value: `${GUJARAT_FARM_PLACE}, India (PIN ${GUJARAT_FARM_PIN})` },
+  { name: 'Net house', value: 'A green net house' },
   { name: 'Crops', value: GUJARAT_FARM_CROPS },
-  { name: 'Made there', value: 'Cold-pressed groundnut oil, and bilona ghee from the milk of the Gir cows kept on the farm' },
+  { name: 'Cows', value: 'Our own cows, for milk and hand-churned ghee' },
+  { name: 'Made there', value: 'Cold-pressed groundnut oil' },
 ];
+const sankrolaPhotos = ['sankrola-net-house-rows', 'sankrola-drip-field', 'sankrola-red-chilli-drying', 'sankrola-power-tiller'] as const;
 ---
 
 <PageLayout {title} {description} path="/our-farm/" crumb="Our Farm">
   <PageHero
     label="Our farms"
     title="Our farm at Pinjal, Wada, Palghar district"
-    intro={`The farm is 60 acres on a registered 10-year lease, of which 45 acres are cultivable. Our second farm is at ${GUJARAT_FARM_VILLAGE}.`}
+    intro={`The farm is 60 acres on a registered 10-year lease, of which 40 acres are cultivable. Our second farm is at ${GUJARAT_FARM_VILLAGE}.`}
   >
     <LinkButton href="/contact/">Arrange a farm visit</LinkButton>
     <LinkButton href="/how-we-farm/" variant="secondary">How we farm</LinkButton>
@@ -86,6 +89,11 @@ const sankrola = [
 
   <Block tint label="Our second farm" title={`Our farm at ${GUJARAT_FARM_VILLAGE}`} narrow>
     <FactTable rows={sankrola} />
+    <div class="mt-10 grid gap-6 sm:grid-cols-2">
+      {sankrolaPhotos.map((name) => (
+        <FarmPhoto {name} sizes="(min-width: 944px) 436px, (min-width: 640px) 46vw, 100vw" imgClass="aspect-[4/3]" />
+      ))}
+    </div>
   </Block>
 
   <PhotoStrip headline="Photos from the farm at Pinjal" />

@@ -161,6 +161,19 @@ export const FARM_PHOTOS = {
     alt: 'Long rows of raised beds covered with silver plastic mulch, with planting holes, at Pinjal',
     caption: 'Planting: the beds are covered with plastic mulch, with a hole for each seedling.',
   },
+  // Our farm at Sankrola, Junagadh district, Gujarat. Photos of 8 December 2026 (owner, 14 Dec 2026).
+  'sankrola-net-house-rows': { width: 800, height: 600, widths: [480, 800],
+    alt: 'Rows of young plants on beds covered with plastic mulch, trained up strings, inside the net house at Sankrola',
+    caption: 'The net house at Sankrola: young plants on mulched beds, trained up strings.' },
+  'sankrola-drip-field': { width: 1200, height: 900, widths: [480, 800, 1200],
+    alt: 'A sown field with black drip lines running out from a white main pipe at Sankrola',
+    caption: 'Drip lines run across a sown field.' },
+  'sankrola-red-chilli-drying': { width: 800, height: 600, widths: [480, 800],
+    alt: 'Heaps of red chillies spread out on sheets to dry at the Sankrola farm',
+    caption: 'Red chillies spread out to dry.' },
+  'sankrola-power-tiller': { width: 1200, height: 900, widths: [480, 800, 1200],
+    alt: 'A power tiller standing in a freshly ploughed field at Sankrola',
+    caption: 'A power tiller prepares the field.' },
 } as const satisfies Record<string, FarmPhoto>;
 
 export type FarmPhotoName = keyof typeof FARM_PHOTOS;

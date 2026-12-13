@@ -6,7 +6,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { EMAILS, FARMS_SHORT, GUJARAT_FARM_BRIEF, GUJARAT_FARM_VILLAGE, LINES } from '../src/lib/facts';
+import { EMAILS, FARMS_SHORT, GUJARAT_FARM_BRIEF, GUJARAT_FARM_CROPS, GUJARAT_FARM_VILLAGE, LINES } from '../src/lib/facts';
 
 const read = (rel: string): string => readFileSync(fileURLToPath(new URL(`../src/${rel}`, import.meta.url)), 'utf8');
 const SRC = fileURLToPath(new URL('../src', import.meta.url));
@@ -32,13 +32,31 @@ describe('owner facts, 14 December 2026', () => {
     expect(read('pages/our-farm.astro')).toContain('label="Our second farm"');
   });
 
-  it('lists the three new registrations and keeps PGS-India and FSSAI as applied', () => {
+  it('gives Pinjal 40 cultivable acres of 60, everywhere', () => {
+    expect(LINES.farm).toContain('60 acres on a registered 10-year lease, of which 40 acres are cultivable');
+    const old = siteFiles.filter(({ text }) => /45 acres|45 acres cultivable/.test(text)).map(({ f }) => f);
+    expect(old).toEqual([]);
+    expect(readFileSync(fileURLToPath(new URL('../public/llms.txt', import.meta.url)), 'utf8')).not.toMatch(/45 acres|organic(?! certification)/);
+  });
+
+  it('shows the Sankrola net house, crops, own cows and photos', () => {
+    expect(GUJARAT_FARM_CROPS).toBe('Turmeric, red chilli, groundnut, ginger, cumin, cucumber, corn, Patasha muskmelon, wheat, ragi, bajra and other millets, and leafy vegetables');
+    const farm = read('pages/our-farm.astro');
+    expect(farm).toContain("{ name: 'Net house', value: 'A green net house' }");
+    expect(farm).toContain("{ name: 'Cows', value: 'Our own cows, for milk and hand-churned ghee' }");
+    expect(farm).toMatch(/sankrolaPhotos = \['sankrola-net-house-rows', 'sankrola-drip-field', 'sankrola-red-chilli-drying', 'sankrola-power-tiller'\]/);
+  });
+
+  it('lists the three new registrations and the certificates by farm', () => {
     const reg = read('pages/registrations.astro');
     expect(reg).toContain("{ name: 'LLPIN', value: 'ACT-6090' }");
     expect(reg).toContain("{ name: 'DPIIT Startup Recognition', value: 'Certificate No. DIPP251292' }");
     expect(reg).toContain("{ name: 'Udyam (MSME) Registration', value: 'UDYAM-MH-18-0507550' }");
-    expect(reg).toMatch(/PGS-India organic certification', value: 'Approval awaited', status: 'applied'/);
-    expect(reg).toMatch(/FSSAI registration', value: 'Approval awaited', status: 'applied'/);
+    expect(reg).toContain("{ name: 'PGS-India organic certification', value: 'Sankrola farm: certified · Pinjal farm: application to be filed' }");
+    expect(reg).toContain("{ name: 'NPOP certification', value: 'Sankrola farm: applied', status: 'applied' as const }");
+    expect(reg).toContain("{ name: 'FSSAI', value: 'Sankrola farm: registered' }");
+    // Pinjal produce is never called organic: no "certified" next to Pinjal.
+    expect(`${reg}\n${LINES.pgs}`).not.toMatch(/Pinjal farm:? certified/i);
   });
 
   it('shows both company email addresses and no other', () => {

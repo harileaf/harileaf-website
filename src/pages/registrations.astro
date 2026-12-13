@@ -9,7 +9,7 @@ import { GSTIN, LEGAL_NAME } from '../lib/facts';
 
 const title = 'Registrations and Certificates: Status | HariLeaf';
 const description =
-  'Harileaf Agri Tech LLP: GSTIN, LLPIN, DPIIT Startup Recognition and Udyam (MSME) numbers. PGS-India organic certification and FSSAI: applied.';
+  'Harileaf Agri Tech LLP: GSTIN, LLPIN, DPIIT Startup Recognition and Udyam (MSME) numbers, and the status of PGS-India, NPOP and FSSAI by farm.';
 
 // Registrations the company holds today. The GST number is the owner's fact of 3 December 2026.
 const registered = [
@@ -21,9 +21,11 @@ const registered = [
   { name: 'Udyam (MSME) Registration', value: 'UDYAM-MH-18-0507550' },
 ];
 
+// Owner, 14 Dec 2026. TODO: the FSSAI number of the Sankrola farm is not given yet; add it as "registered, No. ...".
 const rows = [
-  { name: 'PGS-India organic certification', value: 'Approval awaited', status: 'applied' as const },
-  { name: 'FSSAI registration', value: 'Approval awaited', status: 'applied' as const },
+  { name: 'PGS-India organic certification', value: 'Sankrola farm: certified · Pinjal farm: application to be filed' },
+  { name: 'NPOP certification', value: 'Sankrola farm: applied', status: 'applied' as const },
+  { name: 'FSSAI', value: 'Sankrola farm: registered' },
 ];
 
 const held = [
@@ -48,7 +50,7 @@ const held = [
     </div>
   </Block>
 
-  <Block tint label="Applied for" title="Applications in progress" narrow>
+  <Block tint label="By farm" title="Food safety and farm certification" narrow>
     <FactTable {rows} />
     <div class="mt-8 space-y-4 text-on-surface-variant leading-relaxed">
       <p>"Applied" means the application is filed and we are waiting for approval.</p>
