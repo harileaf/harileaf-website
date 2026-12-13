@@ -26,7 +26,7 @@ async function sign(payload: Record<string, unknown>, opts: { kid?: string; key?
 const good = () => ({
   aud: [cfg.aud],
   iss: `https://${cfg.teamDomain}`,
-  email: 'nishit@harileaf.org',
+  email: 'harileafagritech@gmail.com',
   exp: sec(NOW) + 600,
   nbf: sec(NOW) - 10,
   iat: sec(NOW) - 10,
@@ -48,8 +48,8 @@ const verify = (token: string, now = NOW) =>
 
 describe('verifyAccessJwt', () => {
   it('returns the email for a valid token (aud as array or string)', async () => {
-    expect(await verify(await sign(good()))).toEqual({ email: 'nishit@harileaf.org' });
-    expect(await verify(await sign({ ...good(), aud: cfg.aud }))).toEqual({ email: 'nishit@harileaf.org' });
+    expect(await verify(await sign(good()))).toEqual({ email: 'harileafagritech@gmail.com' });
+    expect(await verify(await sign({ ...good(), aud: cfg.aud }))).toEqual({ email: 'harileafagritech@gmail.com' });
   });
 
   it('rejects wrong claims, a bad signature, an unknown kid, a non-RS256 alg and garbage', async () => {
@@ -64,7 +64,7 @@ describe('verifyAccessJwt', () => {
     expect(await verify('')).toBeNull();
     const t = await sign(good());
     const [h, , s] = t.split('.');
-    expect(await verify(`${h}.${b64url(JSON.stringify({ ...good(), email: 'attacker@x.com' }))}.${s}`)).toBeNull();
+    expect(await verify(`${h}.${b64url(JSON.stringify({ ...good(), email: 'attacker@example.com' }))}.${s}`)).toBeNull();
   });
 
   it('accepts an allow-listed service token', async () => {

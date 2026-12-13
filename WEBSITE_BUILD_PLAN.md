@@ -2357,7 +2357,7 @@ SECTION 2 — FORM + CONTACT INFO (2-column):
     - Row 1 (grid grid-cols-1 md:grid-cols-2 gap-6):
       - "FULL NAME" — label: text-xs font-bold uppercase tracking-widest text-on-surface-variant
         - Input: bg-surface-container-lowest, border-outline-variant/30, rounded-lg, px-4 py-3, focus:ring-2 focus:ring-primary/40, placeholder "John Doe"
-      - "EMAIL ADDRESS" — same label style, input type=email, placeholder "john@company.com"
+      - "EMAIL ADDRESS" — same label style, input type=email, placeholder "name@example.com"
     - "SUBJECT" — select dropdown with options: General Inquiry, Partnership Opportunities, Technical Support, Media & Press
       - Same input styling as text fields
     - "YOUR MESSAGE" — textarea, 5 rows, placeholder "How can we help your harvest?"
@@ -2375,7 +2375,7 @@ SECTION 2 — FORM + CONTACT INFO (2-column):
     2. EMAIL:
        - Icon: w-12 h-12 rounded-lg bg-secondary-fixed, Material Symbol "mail" text-secondary
        - Title: "Email"
-       - Details: "hello@harileaf.agri" + "press@harileaf.agri"
+       - Details: "harileafagritech@gmail.com"
     3. WHATSAPP:
        - Icon: w-12 h-12 rounded-lg bg-emerald-100, WhatsApp SVG icon (text-emerald-600)
        - Title: "WhatsApp"
@@ -2432,7 +2432,7 @@ Complete the SEO infrastructure for the HariLeaf website:
    - Read siteSettings from Keystatic for defaults
 
 2. Update src/components/seo/JsonLd.astro to output valid JSON-LD for:
-   - Organization: name "HariLeaf AgriTech", url, logo (/images/brand/logo.png), address (Level 24, Green Spire Plaza, Singapore 018982), contactPoint (hello@harileaf.agri), sameAs (social links from site settings)
+   - Organization: name "HariLeaf AgriTech", url, logo (/images/brand/logo.png), address (Level 24, Green Spire Plaza, Singapore 018982), contactPoint (harileafagritech@gmail.com), sameAs (social links from site settings)
    - WebSite: name, url, potentialAction (SearchAction)
    - BreadcrumbList: dynamic breadcrumbs array
    - FAQPage: for FAQ sections if used
@@ -2957,13 +2957,9 @@ DOMAIN SETUP:
 
 EMAIL SETUP (Option A — Free, receive only):
 
-1. Cloudflare → Email → Email Routing → Enable for domain
-2. Create routing rules:
-   - hello@yourdomain.com → your personal email
-   - contact@yourdomain.com → your personal email
-   - press@yourdomain.com → your personal email
-3. Cloudflare auto-adds MX and TXT DNS records
-4. Test: send email to hello@yourdomain.com → verify it arrives
+Replaced (owner, 14 December 2026): the company has two email addresses only,
+harileafagritech@gmail.com (the one shown on both websites) and contact@harileaf.org
+(Zoho mail for harileaf.org). No other address is set up or shown.
 
 EMAIL UPGRADE (Option B — Free send + receive):
 - Keep Cloudflare Email Routing for receiving
@@ -2976,7 +2972,7 @@ Verify:
 - [ ] http://yourdomain.com → redirects to https
 - [ ] https://www.yourdomain.com → redirects to non-www
 - [ ] SSL padlock shows in browser
-- [ ] Email: hello@yourdomain.com → arrives in inbox
+- [ ] Email: a test enquiry arrives at harileafagritech@gmail.com
 ```
 
 ---
@@ -2997,7 +2993,7 @@ SITE AVAILABILITY:
 CONTENT VERIFICATION:
 - [ ] No "lorem ipsum" or placeholder text remaining
 - [ ] All images load (no broken images)
-- [ ] Company info correct: "HariLeaf AgriTech", Singapore address, hello@harileaf.agri
+- [ ] Company info correct: "HariLeaf AgriTech", Singapore address, harileafagritech@gmail.com
 - [ ] All navigation links work (Technology, Solutions & Farms, About, Contact + Get Started CTA)
 - [ ] Footer links work (Privacy Policy, Terms of Service, Contact Us, Sustainability Report)
 - [ ] All internal links work

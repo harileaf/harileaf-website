@@ -525,7 +525,7 @@ Payment status moves independently: `unpaid → authorized → paid → refund_p
 - **Damaged / wrong item** (most common for food): the customer replies to the delivered email or contacts support with a photo. The admin chooses **Replace** (a new zero-value replacement order linked to the original) or **Refund**, with a reason.
 - **Return / RTO**: the admin action "Receive return" restores non-perishable stock after inspection; perishable lines are written off. The dashboard shows the monthly RTO count and value.
 
-### Emails (Resend, from `orders@harileaf.org`)
+### Emails (Resend, from `contact@harileaf.org`)
 
 | To | Trigger |
 |---|---|
