@@ -59,6 +59,12 @@ describe('owner facts, 14 December 2026', () => {
     expect(`${reg}\n${LINES.pgs}`).not.toMatch(/Pinjal farm:? certified/i);
   });
 
+  it('shows the WhatsApp numbers themselves on the contact page, not "first number"', () => {
+    const c = read('pages/contact.astro');
+    expect(c).not.toMatch(/first number|second number/);
+    expect(c).toContain("{phones[i]?.shown ?? 'Open WhatsApp'}");
+  });
+
   it('shows both company email addresses and no other', () => {
     expect([...EMAILS]).toEqual(['harileafagritech@gmail.com', 'contact@harileaf.org']);
     expect(read('content/contact-page.json')).toContain('"contact@harileaf.org"');

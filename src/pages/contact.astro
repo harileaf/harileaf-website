@@ -17,7 +17,6 @@ const canonical = new URL('/contact/', Astro.site ?? 'https://harileaf.org').hre
 const phones = [info.whatsapp.number, info.whatsapp.number2].filter(Boolean).map((n) => ({ shown: n, href: `tel:${n.replace(/\s/g, '')}` }));
 // One WhatsApp link for each number, in the same order.
 const waLinks = [info.whatsapp.link, info.whatsapp.link2].filter(Boolean);
-const waLabels = ['first number', 'second number'];
 ---
 
 <PageLayout {title} {description} path="/contact/" crumb="Contact" noIndex={seo.noIndex}>
@@ -70,15 +69,13 @@ const waLabels = ['first number', 'second number'];
             <dd class="mt-1">
               {waLinks.length > 1 ? (
                 <>
-                  <span>WhatsApp:</span>
-                  <span class="whitespace-nowrap">
-                    {waLinks.map((href, i) => (
-                      <>
-                        {i > 0 && <span class="mx-2 text-outline" aria-hidden="true">|</span>}
-                        <a {href} target="_blank" rel="noopener noreferrer" aria-label={`Open WhatsApp chat with ${phones[i]?.shown ?? waLabels[i]}`} class="font-bold text-primary underline-offset-4 hover:underline">{waLabels[i]}</a>
-                      </>
-                    ))}
-                  </span>
+                  <span class="block">WhatsApp:</span>
+                  {waLinks.map((href, i) => (
+                    <>
+                      {i > 0 && <span class="mx-2 hidden text-outline min-[350px]:inline" aria-hidden="true">|</span>}
+                      <a {href} target="_blank" rel="noopener noreferrer" aria-label={`Open WhatsApp chat with ${phones[i]?.shown ?? 'us'}`} class="block w-fit whitespace-nowrap font-bold text-primary underline-offset-4 hover:underline min-[350px]:inline">{phones[i]?.shown ?? 'Open WhatsApp'}</a>
+                    </>
+                  ))}
                 </>
               ) : (
                 <a href={info.whatsapp.link} target="_blank" rel="noopener noreferrer" class="font-bold text-primary underline-offset-4 hover:underline">Open WhatsApp</a>
