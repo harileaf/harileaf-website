@@ -9,7 +9,7 @@
  *  - Do not write "organic produce" or "certified". The certificate is applied for, not issued.
  *  - Do not write "tie-up" for a buyer without a signed agreement.
  *  - Do not name a farm location other than Pinjal, Wada, Palghar district, Maharashtra,
- *    and our partner's farm at Sankrola (PARTNER_FARM_PLACE below).
+ *    and our farm at Sankrola, Gujarat (GUJARAT_FARM_PLACE below).
  *  - Do not promise yield or income.
  */
 
@@ -26,14 +26,14 @@ export const FARM_PLACE = 'Pinjal village, Wada, Palghar district, Maharashtra';
 export const OFFICE = 'Borivali, Mumbai, Maharashtra, India';
 
 /**
- * Our partner's farm in Gujarat (owner, 3 December 2026). The land belongs to a partner
- * and its lease to the company is in progress, so a page calls it "our partner's farm",
- * never "our farm". Cumin, red chilli, groundnuts and the cold-pressed oil come from it, and the ghee
+ * Our farm in Gujarat. The owner gave its place on 3 December 2026. Until 13 December 2026
+ * the pages called it "our partner's farm"; that day the owner confirmed it is ours now
+ * ("right its ours now"), so a page calls it "our farm", never "our partner's farm". Cumin, red chilli, groundnuts and the cold-pressed oil come from it, and the ghee
  * is made there today. Turmeric and the dals are grown there and at Pinjal.
  */
-export const PARTNER_FARM_PLACE = 'Sankrola village, Bhesan taluka, Junagadh district, Gujarat';
-export const PARTNER_FARM_SHORT = 'Sankrola, Junagadh district, Gujarat';
-export const PARTNER_FARM_PIN = '362020';
+export const GUJARAT_FARM_PLACE = 'Sankrola village, Bhesan taluka, Junagadh district, Gujarat';
+export const GUJARAT_FARM_SHORT = 'Sankrola, Junagadh district, Gujarat';
+export const GUJARAT_FARM_PIN = '362020';
 
 export const LINES = {
   farm: 'Our farm is at Pinjal village, Wada, Palghar district, Maharashtra. It is 60 acres on a registered 10-year lease, of which 45 acres are cultivable.',

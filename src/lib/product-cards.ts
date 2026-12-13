@@ -278,7 +278,7 @@ export const PRODUCT_CARDS = {
       { name: 'Heated slowly', detail: 'The butter is heated in a clay pot, over a fire of dried cow dung cakes, until it becomes ghee.' },
       { name: 'Packed in tins', detail: 'In 5 kg, 10 kg and 15 kg tins (dabbas).' },
     ],
-    extra: "Made on our partner's farm at Sankrola, Junagadh district, Gujarat.",
+    extra: "Made on our farm at Sankrola, Junagadh district, Gujarat.",
   },
 } as const satisfies Record<string, ProductCard>;
 

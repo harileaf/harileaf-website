@@ -7,7 +7,7 @@ import Card from '../components/blocks/Card.astro';
 import LinkButton from '../components/blocks/LinkButton.astro';
 import FarmPhoto from '../components/blocks/FarmPhoto.astro';
 import ProductRangeCard from '../components/blocks/ProductRangeCard.astro';
-import { LINES, PARTNER_FARM_PIN, PARTNER_FARM_PLACE, PARTNER_FARM_SHORT, SHOP_URL } from '../lib/facts';
+import { LINES, GUJARAT_FARM_PIN, GUJARAT_FARM_PLACE, GUJARAT_FARM_SHORT, SHOP_URL } from '../lib/facts';
 import { FARM_PHOTOS, type FarmPhotoName } from '../lib/farm-photos';
 
 const title = 'How We Farm: Soil Tests, Drip and Natural Methods | HariLeaf';
@@ -140,7 +140,7 @@ const LG_BESIDE_WIDE = '(min-width: 1280px) 564px, (min-width: 1024px) 43vw';
         </ol>
       </Card>
       <Card title="Turmeric: boiled, sun-cured, stone-ground" href={`${SHOP_URL}turmeric/`} linkLabel="Turmeric at the shop">
-        <p>The turmeric is the Salem variety. It is grown on our farm at Pinjal and on our partner's farm at {PARTNER_FARM_PLACE}, in the Saurashtra region (PIN {PARTNER_FARM_PIN}).</p>
+        <p>The turmeric is the Salem variety. It is grown on both our farms: at Pinjal and at {GUJARAT_FARM_PLACE}, in the Saurashtra region (PIN {GUJARAT_FARM_PIN}).</p>
         <ol class="list-decimal space-y-1 pl-5">
           <li>The rhizomes are dug about nine months after planting.</li>
           <li>The fingers are boiled until just soft.</li>
@@ -151,7 +151,7 @@ const LG_BESIDE_WIDE = '(min-width: 1280px) 564px, (min-width: 1024px) 43vw';
         <p>Turmeric from both farms is available now. We expect more from February 2027.</p>
       </Card>
       <Card title="Groundnut oil: pressed cold" href={`${SHOP_URL}groundnut-oil/`} linkLabel="Groundnut oil at the shop">
-        <p>The cold-pressed oil comes from our partner's farm at {PARTNER_FARM_SHORT}.</p>
+        <p>The cold-pressed oil comes from our farm at {GUJARAT_FARM_SHORT}.</p>
         <ol class="list-decimal space-y-1 pl-5">
           <li>Girnar 4 groundnuts are dried in the sun, shelled, cleaned and sorted.</li>
           <li>A steel screw expeller presses the kernels slowly, in small batches. The seed and the press are not heated, and no solvent is used.</li>
@@ -167,7 +167,7 @@ const LG_BESIDE_WIDE = '(min-width: 1280px) 564px, (min-width: 1024px) 43vw';
         <p>No carbide is used.</p>
       </Card>
       <Card title="Ghee: the bilona method">
-        <p>We make ghee in limited quantity by the bilona method. Today it is made on our partner's farm at {PARTNER_FARM_SHORT}, from the milk of the Gir cows kept there.</p>
+        <p>We make ghee in limited quantity by the bilona method. Today it is made on our farm at {GUJARAT_FARM_SHORT}, from the milk of the Gir cows kept there.</p>
         <ol class="list-decimal space-y-1 pl-5">
           <li>Whole milk is boiled, then cooled until it is lukewarm, about 38 to 42 °C.</li>
           <li>A little of the previous day's curd (melvan) is mixed in: 1 to 2 teaspoons for each litre.</li>
