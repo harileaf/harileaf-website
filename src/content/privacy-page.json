@@ -18,7 +18,7 @@
     {
       "id": "how-the-forms-work",
       "title": "How the forms work",
-      "body": "Forms on this site are sent through Web3Forms, a form service. It passes your message to our email inbox. Each enquiry form has an \"I am human\" box from hCaptcha, a service that tells people from automated programs. When the box loads, hCaptcha receives your IP address and details about your browser. If you write to us by email, phone or WhatsApp, we receive your message through that service."
+      "body": "Forms on this site are sent through Web3Forms, a form service. It passes your message to our email inbox. If you write to us by email, phone or WhatsApp, we receive your message through that service."
     },
     {
       "id": "how-we-use-it",
