@@ -62,3 +62,35 @@ Steps 1 to 4 are done by the owner or Nishit in Gmail and in the Web3Forms dashb
 2. Gmail sends a confirmation code to that Zoho mailbox. The owner opens Zoho Mail, reads the code and enters it in Gmail. (Gmail allows one "forward all" address, but a filter may forward to any confirmed address.)
 3. Keep the "forward all" setting as it is.
 4. Edit Filter B: also tick "Forward it to" `contact@harileaf.org`.
+
+## Test of 14 December 2026 (owner)
+
+The owner sent one enquiry from harileaf.org and one from haribhari.com. Both reached the harileafagritech@gmail.com inbox, not Spam, and both were forwarded to his personal Gmail. Still open: the copy to `contact@harileaf.org` (steps above).
+
+## Plain enquiry forms, no captcha (owner, 14 December 2026)
+
+**Why:** hCaptcha was switched on and worked, but visitors got hard picture puzzles (for example "pick the items that need electricity"). On the free Web3Forms plan the puzzle level cannot be changed. The owner chose not to buy Web3Forms Pro for now and decided to remove every check, then count how many enquiries arrive.
+
+**What changed (live on 14 December 2026):**
+- harileaf.org (Contact, Investors, Natural farming, Bulk produce) and haribhari.com (Contact, International, Rice and Spices waitlist, bulk wood-pressed oil form): no "I am human" box and no hidden spam trap. The privacy pages no longer name hCaptcha.
+- Web3Forms dashboard > HariLeaf form > Settings > Spam & Security: "Captcha Protection" is "None".
+- Not changed: checkout, "find your order" and the product-page "Notify me" box on haribhari.com still use Cloudflare Turnstile on our own server. They are not enquiry forms and do not go to the inbox.
+- Test: the owner sent one enquiry from each site on 14 December. Both arrived in the inbox, and no captcha was shown.
+
+**Checks still left between a visitor and the inbox:**
+1. The browser asks for the required fields (name, message and so on).
+2. Web3Forms "Advanced Spam Filter" stays on. It cannot be switched off on the free plan (the dashboard asks for Pro). The dashboard counts what it drops under "Total Spam Blocked" (2 on 14 December).
+3. Gmail Filter B keeps mail from `notify@web3forms.com` out of Spam.
+
+**Limit:** the free plan allows 250 submissions a month and resets on the 1st. On 14 December, 14 of 250 were used.
+
+**How to count enquiries:**
+- Gmail (harileafagritech@gmail.com): search `from:notify@web3forms.com harileaf.org` for harileaf.org and `from:notify@web3forms.com HariBhari` for haribhari.com. Each subject names its form, for example "Contact enquiry — harileaf.org", "Investor enquiry — harileaf.org", "Contact — HariBhari", "International enquiry — HariBhari", "Rice Waitlist — HariBhari".
+- Or in the Web3Forms dashboard: HariLeaf > Submissions, and "Total Spam Blocked" on the Dashboard page.
+- Suggested: write down the count per site once a week, together with how many were spam.
+
+**If spam starts arriving:** tell the developer. The options already studied are:
+- hCaptcha again: one dashboard switch plus a code change. Free, but has puzzles.
+- Cloudflare Turnstile, checked by our own Cloudflare code: free, no picture puzzles, but more work.
+- Turnstile through Web3Forms Pro: paid.
+- ALTCHA: free, no puzzles, but it needs the same own-server work as Turnstile and gives weaker protection.
