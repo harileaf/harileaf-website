@@ -52,9 +52,9 @@ describe('owner facts, 14 December 2026', () => {
     expect(reg).toContain("{ name: 'LLPIN', value: 'ACT-6090' }");
     expect(reg).toContain("{ name: 'DPIIT Startup Recognition', value: 'Certificate No. DIPP251292' }");
     expect(reg).toContain("{ name: 'Udyam (MSME) Registration', value: 'UDYAM-MH-18-0507550' }");
-    expect(reg).toContain("{ name: 'PGS-India organic certification', value: 'Sankrola farm: certified · Pinjal farm: application to be filed' }");
+    expect(reg).toContain("{ name: 'PGS-India organic certification', value: 'Sankrola farm: chillies certified PGS-India Green (in conversion), certificate No. 20260123092746, valid to 23 January 2027 · Pinjal farm: application to be filed' }");
     expect(reg).toContain("{ name: 'NPOP certification', value: 'Sankrola farm: applied', status: 'applied' as const }");
-    expect(reg).toContain("{ name: 'FSSAI', value: 'Sankrola farm: registered' }");
+    expect(reg).toContain("{ name: 'FSSAI', value: 'Sankrola farm: registered, No. 20726011000084, valid to 22 February 2027' }");
     // Pinjal produce is never called organic: no "certified" next to Pinjal.
     expect(`${reg}\n${LINES.pgs}`).not.toMatch(/Pinjal farm:? certified/i);
   });

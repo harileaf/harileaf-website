@@ -7,7 +7,8 @@
  *
  * Wording rules that go with these facts:
  *  - Never call Pinjal produce "organic": its PGS-India application is still to be filed. The Sankrola farm
- *    holds PGS-India certification (owner, 14 Dec 2026); the word "organic" stays inside the name
+ *    holds a PGS-India Green scope certificate for chillies only (in conversion, read 15 Dec 2026); the word
+ *    "organic" stays inside the name
  *    "PGS-India organic certification" only (tests/owner-facts-14-dec.test.ts).
  *  - Do not write "tie-up" for a buyer without a signed agreement.
  *  - Do not name a farm location other than Pinjal, Wada, Palghar district, Maharashtra,
@@ -56,9 +57,9 @@ export const LINES = {
   water: 'Precision farming with drip irrigation can save up to 50% of water compared with flood irrigation.',
   naturalFarming: 'Two of our fruit orchards are already under natural farming, and we are moving the others to it.',
   movingToNatural: 'We are moving the farm at Pinjal to natural farming methods.',
-  pgs: 'PGS-India organic certification: Sankrola farm certified; Pinjal farm application to be filed.',
+  pgs: 'PGS-India organic certification: chillies at the Sankrola farm are certified PGS-India Green, the first year of conversion (certificate No. 20260123092746, valid to 23 January 2027). Other crops and the Pinjal farm are to follow.',
   npop: 'NPOP certification: Sankrola farm applied, approval awaited.',
-  fssai: 'FSSAI: Sankrola farm registered.',
+  fssai: 'FSSAI: Sankrola farm registered, No. 20726011000084.',
   team: 'HariLeaf is run by five partners: four from computers and software, and an agronomist with a Masters in Agriculture.',
   buyers: 'BigBasket and Reliance Fresh buy fresh produce in Wada directly from farmers, so our farm has organised buyers close by. We have supplied them.',
   ask: 'Investment details and our pitch deck are shared on request.',
