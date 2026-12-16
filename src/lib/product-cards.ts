@@ -49,7 +49,7 @@ export interface ProductCard {
 }
 
 /** The date the cards were made. Stock on the cards is the stock on this date. */
-export const CARDS_DATE = '30 November 2026';
+export const CARDS_DATE = '16 December 2026';
 
 export const STATUS_LABEL: Readonly<Record<CardStatus, string>> = {
   now: 'In stock',
@@ -136,10 +136,10 @@ export const PRODUCT_CARDS = {
     alt: 'HariBhari card for dals and pulses: urad, tur, moong and masoor dal, with a nutrition table for 100 g of raw dal',
     caption: 'Urad, tur, moong and masoor dal.',
     items: [
-      { name: 'Urad dal', detail: 'Black gram', status: 'coming' },
-      { name: 'Tur dal', detail: 'Pigeon pea', status: 'coming' },
-      { name: 'Moong dal', detail: 'Green gram', status: 'coming' },
-      { name: 'Masoor dal', detail: 'Red lentil', status: 'coming' },
+      { name: 'Urad dal', detail: 'Black gram', status: 'now' },
+      { name: 'Tur dal', detail: 'Pigeon pea', status: 'now' },
+      { name: 'Moong dal', detail: 'Green gram', status: 'now' },
+      { name: 'Masoor dal', detail: 'Red lentil', status: 'now' },
     ],
     table: {
       title: 'In 100 g of raw dal',
@@ -166,7 +166,7 @@ export const PRODUCT_CARDS = {
       { name: 'Turmeric powder', detail: 'Salem variety. 100 g, 250 g and 500 g', status: 'now' },
       { name: 'Whole turmeric fingers', detail: '250 g and 500 g', status: 'now' },
       { name: 'Cumin powder', status: 'coming' },
-      { name: 'Red chilli powder', status: 'coming' },
+      { name: 'Red chilli powder', status: 'now' },
     ],
     extra: 'Planned for later: black pepper, hing, elaichi, dalchini, lavang, dhania, saunf, methi, rai, ajwain, tej patta, jaiphal, sonth and chakra phool.',
     table: {
