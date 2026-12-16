@@ -106,13 +106,13 @@ export const PRODUCT_CARDS = {
     ...size,
     file: 'haribhari-rice-grains',
     title: 'Rice and grains',
-    alt: 'HariBhari card for rice and grains: Karjat 3 rice, Kolam rice from Wada, red rice, Indrayani and Suvarna rice, with a nutrition table for 100 g of raw rice',
-    caption: 'Karjat 3, Kolam and red rice: cut by hand, dried in the sun and milled once.',
+    alt: 'HariBhari card for rice and grains: Karjat 3 rice, Kolam rice from Wada, red rice, Indrayani and Suvarna rice, unpolished and polished, with a nutrition table for 100 g of raw rice',
+    caption: 'Karjat 3, Kolam, red, Indrayani and Suvarna rice: cut by hand, dried in the sun and milled once.',
     items: [
-      { name: 'Karjat 3 rice', detail: '1 kg and 5 kg. 3,500 kg this season', status: 'now' },
-      { name: 'Kolam rice from Wada', detail: '1 kg and 5 kg. Only 150 kg this season', status: 'now' },
-      { name: 'Red rice', detail: '1 kg and 5 kg', status: 'now' },
-      { name: 'Indrayani rice, Suvarna rice', status: 'coming' },
+      { name: 'Karjat 3 rice', detail: 'Unpolished and polished. 1 kg to 20 kg', status: 'now' },
+      { name: 'Kolam rice from Wada', detail: 'Unpolished and polished. 1 kg to 20 kg', status: 'now' },
+      { name: 'Red rice', detail: 'Unpolished and polished. 1 kg to 20 kg', status: 'now' },
+      { name: 'Indrayani rice, Suvarna rice', status: 'now' },
     ],
     table: {
       title: 'In 100 g of raw rice',
@@ -126,7 +126,7 @@ export const PRODUCT_CARDS = {
       ],
       note: 'Rice with the bran left on has more fibre, magnesium and B vitamins.',
     },
-    made: 'Karjat 3, Kolam and red rice are cut by hand, dried in the sun and milled once. Karjat 3 was bred for the Konkan by the rice station at Karjat.',
+    made: 'All our rice is cut by hand, dried in the sun and milled once. Our polished rice is then polished at a local mill in Pinjal, Wada.',
     source: `${IFCT} The tables list rice by milling, not by variety. They are not tests of our batches.`,
   },
   dals: {
