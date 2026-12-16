@@ -83,7 +83,7 @@ export const PRODUCT_CARDS = {
     alt: 'HariBhari card for edible oils and oilseeds: cold-pressed and wood-pressed groundnut oil and raw Girnar 4 groundnuts, with a nutrition table for 100 g',
     caption: 'Groundnut oil and raw Girnar 4 groundnuts.',
     items: [
-      { name: 'Groundnut oil, cold-pressed', detail: '1 kg, 5 kg and 15 kg containers', status: 'coming' },
+      { name: 'Groundnut oil, cold-pressed', detail: '1 L bottle; 5 L, 10 L and 15 L tins', status: 'now' },
       { name: 'Groundnut oil, wood-pressed', detail: 'Made when you ask for it', status: 'coming' },
       { name: 'Raw groundnuts', detail: 'Girnar 4 variety, 200 kg this season', status: 'now' },
     ],
@@ -276,7 +276,7 @@ export const PRODUCT_CARDS = {
       { name: 'Set in a clay pot', detail: 'The milk sets overnight in an unglazed clay pot (matka), for 8 to 12 hours.' },
       { name: 'Churned by hand', detail: 'Before sunrise, the curd is churned with a wooden ravai until the butter comes out.' },
       { name: 'Heated slowly', detail: 'The butter is heated in a clay pot, over a fire of dried cow dung cakes, until it becomes ghee.' },
-      { name: 'Packed in tins', detail: 'In 5 kg, 10 kg and 15 kg tins (dabbas).' },
+      { name: 'Packed in bottles and tins', detail: '500 ml and 1 L bottles; 5 L, 10 L and 15 L tins (dabbas).' },
     ],
     extra: "Made on our farm at Sankrola, Junagadh district, Gujarat.",
   },
