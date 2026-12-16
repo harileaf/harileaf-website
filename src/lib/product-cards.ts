@@ -276,7 +276,7 @@ export const PRODUCT_CARDS = {
       { name: 'Set in a clay pot', detail: 'The milk sets overnight in an unglazed clay pot (matka), for 8 to 12 hours.' },
       { name: 'Churned by hand', detail: 'Before sunrise, the curd is churned with a wooden ravai until the butter comes out.' },
       { name: 'Heated slowly', detail: 'The butter is heated in a clay pot, over a fire of dried cow dung cakes, until it becomes ghee.' },
-      { name: 'Packed in bottles and tins', detail: '500 ml and 1 L bottles; 5 L, 10 L and 15 L tins (dabbas).' },
+      { name: 'Packed in jars and tins', detail: '500 ml and 1 L jars; 5 L, 10 L and 15 L tins (dabbas).' },
     ],
     extra: "Made on our farm at Sankrola, Junagadh district, Gujarat.",
   },
