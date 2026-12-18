@@ -126,7 +126,7 @@ export const PRODUCT_CARDS = {
       ],
       note: 'Rice with the bran left on has more fibre, magnesium and B vitamins.',
     },
-    made: 'All our rice is cut by hand, dried in the sun and milled once. Our polished rice is then polished at a local mill in Pinjal, Wada.',
+    made: 'All our rice is cut by hand, dried in the sun and milled once. Our polished rice is then polished at a local mill on the Pinjal-Gharghao road near Pinjal, 4 km from our village.',
     source: `${IFCT} The tables list rice by milling, not by variety. They are not tests of our batches.`,
   },
   dals: {

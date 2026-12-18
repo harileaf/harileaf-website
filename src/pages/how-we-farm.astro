@@ -36,7 +36,17 @@ const muskmelonSowing: { name: FarmPhotoName; wide?: boolean }[] = [
   { name: 'muskmelon-nursery-trays' },
   { name: 'muskmelon-beds-mulched' },
 ];
-const seasons = [
+// At the mill, 17 December 2026: three photos in one row, then two short clips without sound.
+const milling: { name: FarmPhotoName; wide?: boolean }[] = [
+  { name: 'rice-mill-paddy-pit' },
+  { name: 'rice-mill-machines' },
+  { name: 'rice-milled-in-hand' },
+];
+const millVideos = [
+  { file: 'rice-mill-paddy-into-mill', caption: 'Our paddy poured into the mill pit (15 seconds, no sound).' },
+  { file: 'rice-mill-machines-running', caption: 'The mill machines at work (10 seconds, no sound).' },
+];
+const seasons: { title: string; intro: string; photos: { name: FarmPhotoName; wide?: boolean }[]; videos?: typeof millVideos }[] = [
   {
     title: 'One rice season at Pinjal, from the flooded plot to the grain',
     intro: `${riceSeason.length} photos from our own farm, in the order the work is done.`,
@@ -46,6 +56,12 @@ const seasons = [
     title: 'Muskmelon sowing at Pinjal, December 2026',
     intro: 'The seed is the Patasha hybrid variety. The seedlings are raised in our nursery and planted out into mulched beds.',
     photos: muskmelonSowing,
+  },
+  {
+    title: 'At the mill near Pinjal, December 2026',
+    intro: 'We mill our paddy at a local mill on the Pinjal-Gharghao road near Pinjal, 4 km from our village. For unpolished rice only the husk comes off. Polished rice is polished at the same mill.',
+    photos: milling,
+    videos: millVideos,
   },
 ];
 const SIZES_WIDE = '(min-width: 1280px) 814px, (min-width: 1024px) 64vw, (min-width: 640px) 92vw, 100vw';
@@ -93,7 +109,7 @@ const LG_BESIDE_WIDE = '(min-width: 1280px) 564px, (min-width: 1024px) 43vw';
     </div>
   </Block>
 
-  {seasons.map(({ title, intro, photos }) => (
+  {seasons.map(({ title, intro, photos, videos }) => (
   <Block label="In photos" {title} {intro}>
     <ol class="season grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
       {photos.map(({ name, wide }, i) => {
@@ -121,6 +137,26 @@ const LG_BESIDE_WIDE = '(min-width: 1280px) 564px, (min-width: 1024px) 43vw';
         );
       })}
     </ol>
+    {videos && (
+      <div class="mt-10 grid gap-6 sm:grid-cols-2">
+        {videos.map(({ file, caption }) => (
+          <figure>
+            <video
+              class="w-full aspect-video rounded-2xl bg-surface-container object-cover"
+              src={`/videos/${file}.mp4`}
+              poster={`/videos/${file}-poster.webp`}
+              width="848"
+              height="478"
+              controls
+              muted
+              playsinline
+              preload="none"
+            ></video>
+            <figcaption class="mt-2 text-sm text-on-surface-variant">{caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    )}
   </Block>
   ))}
 

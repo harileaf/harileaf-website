@@ -181,6 +181,17 @@ export const FARM_PHOTOS = {
   'sankrola-muskmelon-cut': { width: 1200, height: 900, widths: [480, 800, 1200],
     alt: 'A hand holds a muskmelon cut open into a star shape, with orange flesh and pale seeds, in front of whole melons',
     caption: 'A Patasha muskmelon cut open at Sankrola, 2025 season.' },
+  // At the mill, 17 December 2026 (owner, 18 Dec 2026): a local mill on the Pinjal-Gharghao road near Pinjal,
+  // 4 km from our village. The mill owner agreed to the photos. Photos with faces or other brands' bags were left out.
+  'rice-mill-paddy-pit': { width: 1600, height: 1200, widths: [480, 800, 1200, 1600],
+    alt: 'A cement pit with paddy at the bottom and a sack beside it, under the blue steel frame of a rice mill',
+    caption: 'Our paddy goes into the mill through this pit.' },
+  'rice-mill-machines': { width: 1600, height: 1200, widths: [480, 800, 1200, 1600],
+    alt: 'Blue steel hoppers and chutes of a rice mill above belt-driven motors, with husk on the floor',
+    caption: 'The mill machines. Husking takes off the husk; polishing then takes off the bran.' },
+  'rice-milled-in-hand': { width: 800, height: 600, widths: [480, 800],
+    alt: 'A handful of milled white rice grains held in an open palm',
+    caption: 'Rice from our paddy, fresh from the mill, December 2026.' },
 } as const satisfies Record<string, FarmPhoto>;
 
 export type FarmPhotoName = keyof typeof FARM_PHOTOS;
