@@ -60,7 +60,7 @@ export const LINES = {
   pgs: 'PGS-India organic certification: chillies at the Sankrola farm are certified PGS-India Green, the first year of conversion (certificate No. 20260123092746, valid to 23 January 2027). Other crops and the Pinjal farm are to follow.',
   npop: 'NPOP certification: Sankrola farm applied, approval awaited.',
   fssai: 'FSSAI: Sankrola farm registered, No. 20726011000084.',
-  team: 'HariLeaf is run by five partners: four from computers and software, and an agronomist with a Masters in Agriculture.',
+  team: 'HariLeaf is run by five partners: four from computers and software, and an agronomist trained in natural farming.',
   buyers: 'BigBasket and Reliance Fresh buy fresh produce in Wada directly from farmers, so our farm has organised buyers close by. We have supplied them.',
   ask: 'Investment details and our pitch deck are shared on request.',
 } as const;

@@ -2,7 +2,7 @@
  * The five partners of Harileaf Agri Tech LLP (owner, 14 and 15 Dec 2026).
  * No photos (owner). No phone numbers, emails or home addresses: the company's own
  * contact details are the only ones on the site. A LinkedIn link only where the owner gave one.
- * Sujal Chauhan's university is still to come; add it to `points` when the owner sends it.
+ * Sujal Chauhan: B.Voc in Natural Farming, no Masters (owner, 19 Dec 2026).
  */
 export interface Partner {
   name: string;
@@ -40,7 +40,10 @@ export const PARTNERS: readonly Partner[] = [
   {
     name: 'Sujal Chauhan',
     line: 'Agronomist from Sankrola, Junagadh district, Gujarat.',
-    points: ['Masters in Agriculture'],
+    points: [
+      'Bachelor of Vocation (B.Voc) in Natural Farming, Lokbharati University for Rural Innovation, Sanosara, Gujarat',
+      'Has worked as farm manager at three farms, in charge of daily farm work and keeping costs down',
+    ],
     linkedin: 'https://www.linkedin.com/in/sujal-chauhan-3201b2315/',
   },
 ];
