@@ -244,7 +244,7 @@ export const PRODUCT_CARDS = {
     caption: 'We follow the old methods, not regular commercial processing.',
     items: [
       { name: 'Why', detail: 'Regular commercial processing can destroy nutrients and vitamins in food.' },
-      { name: 'What we do instead', detail: 'We mill once, grind on stone, press cold and churn by hand, in small lots.' },
+      { name: 'What we do instead', detail: 'We grind spices on stone, press oil cold and churn ghee by hand, in small lots.' },
     ],
   },
   practice: {
