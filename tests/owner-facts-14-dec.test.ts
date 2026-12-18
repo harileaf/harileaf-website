@@ -44,7 +44,8 @@ describe('owner facts, 14 December 2026', () => {
     const farm = read('pages/our-farm.astro');
     expect(farm).toContain("{ name: 'Net house', value: 'A green net house' }");
     expect(farm).toContain("{ name: 'Cows', value: 'Our own cows, for milk and hand-churned ghee' }");
-    expect(farm).toMatch(/sankrolaPhotos = \['sankrola-net-house-rows', 'sankrola-drip-field', 'sankrola-red-chilli-drying', 'sankrola-power-tiller'\]/);
+    expect(farm).toMatch(/sankrolaPhotos = \['sankrola-net-house-rows', 'sankrola-drip-field', 'sankrola-red-chilli-drying', 'sankrola-power-tiller'[,\]]/);
+    expect(farm).toContain("'sankrola-muskmelon-harvest', 'sankrola-muskmelon-cut'");
   });
 
   it('lists the three new registrations and the certificates by farm', () => {

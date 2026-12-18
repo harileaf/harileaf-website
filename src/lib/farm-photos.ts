@@ -174,6 +174,13 @@ export const FARM_PHOTOS = {
   'sankrola-power-tiller': { width: 1200, height: 900, widths: [480, 800, 1200],
     alt: 'A power tiller standing in a freshly ploughed field at Sankrola',
     caption: 'A power tiller prepares the field.' },
+  // Patasha muskmelon at Sankrola, 2025 season (owner, 18 Dec 2026: "real photos from previous year from our Sankrola farms").
+  'sankrola-muskmelon-harvest': { width: 1200, height: 900, widths: [480, 800, 1200],
+    alt: 'Whole muskmelons with net-patterned skin stacked among the vines, with two melons cut open to show orange flesh and seeds',
+    caption: 'Patasha hybrid muskmelon at Sankrola, 2025 season.' },
+  'sankrola-muskmelon-cut': { width: 1200, height: 900, widths: [480, 800, 1200],
+    alt: 'A hand holds a muskmelon cut open into a star shape, with orange flesh and pale seeds, in front of whole melons',
+    caption: 'A Patasha muskmelon cut open at Sankrola, 2025 season.' },
 } as const satisfies Record<string, FarmPhoto>;
 
 export type FarmPhotoName = keyof typeof FARM_PHOTOS;
