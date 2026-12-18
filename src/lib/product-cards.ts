@@ -49,7 +49,7 @@ export interface ProductCard {
 }
 
 /** The date the cards were made. Stock on the cards is the stock on this date. */
-export const CARDS_DATE = '16 December 2026';
+export const CARDS_DATE = '18 December 2026';
 
 export const STATUS_LABEL: Readonly<Record<CardStatus, string>> = {
   now: 'In stock',
@@ -163,7 +163,7 @@ export const PRODUCT_CARDS = {
     alt: 'HariBhari card for spices and masalas: turmeric powder, whole turmeric fingers, cumin powder and red chilli powder, with a nutrition table for 100 g',
     caption: 'Turmeric: boiled, dried in the sun and ground slowly on a stone chakki.',
     items: [
-      { name: 'Turmeric powder', detail: 'Salem variety. 100 g, 250 g and 500 g', status: 'now' },
+      { name: 'Turmeric powder', detail: 'Salem variety. 100 g, 250 g, 500 g and 1 kg', status: 'now' },
       { name: 'Whole turmeric fingers', detail: '250 g and 500 g', status: 'now' },
       { name: 'Cumin powder', status: 'coming' },
       { name: 'Red chilli powder', status: 'now' },
