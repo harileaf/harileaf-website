@@ -189,9 +189,10 @@ export const FARM_PHOTOS = {
   'rice-mill-machines': { width: 1600, height: 1200, widths: [480, 800, 1200, 1600],
     alt: 'Blue steel hoppers and chutes of a rice mill above belt-driven motors, with husk on the floor',
     caption: 'The mill machines. Husking takes off the husk; polishing then takes off the bran.' },
-  'rice-milled-in-hand': { width: 800, height: 600, widths: [480, 800],
-    alt: 'A handful of milled white rice grains held in an open palm',
-    caption: 'Rice from our paddy, fresh from the mill, December 2026.' },
+  // Owner, 18 Dec 2026: the hand with the watch holds the unpolished rice; same paddy, Kolam or Karjat 3 (which one is not yet confirmed).
+  'rice-unpolished-polished': { width: 1200, height: 900, widths: [480, 800, 1200],
+    alt: 'Two open hands with milled rice: on the left creamy grains with light brown streaks of bran, on the right whiter grains',
+    caption: 'The same rice after milling: unpolished on the left, polished on the right.' },
 } as const satisfies Record<string, FarmPhoto>;
 
 export type FarmPhotoName = keyof typeof FARM_PHOTOS;
