@@ -11,7 +11,7 @@
     <!-- the company, in both scripts, letters 34 mm high -->
     <text class="sub" x="560" y="630" font-size="47">
       <tspan class="dev" font-weight="700" font-size="46.7">हरीलीफ ॲग्री टेक एलएलपी</tspan>
-      <tspan class="lat" font-weight="700" dx="38">Harileaf Agri Tech LLP</tspan>
+      <tspan class="lat" font-weight="700" dx="38">HariLeaf Agri Tech LLP</tspan>
     </text>
   </g>
 

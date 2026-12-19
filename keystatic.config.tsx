@@ -79,7 +79,7 @@ export default config({
   storage: { kind: 'local' },
 
   ui: {
-    brand: { name: 'Harileaf' },
+    brand: { name: 'HariLeaf' },
     navigation: {
       Pages: ['technologyPage', 'farmsPage', 'contactPage'],
       Global: ['siteSettings', 'navigation', 'footer'],
@@ -254,7 +254,7 @@ export default config({
         ),
         copyrightText: fields.text({
           label: 'Copyright Text',
-          description: 'e.g. © 2026 Harileaf. All rights reserved.',
+          description: 'e.g. © 2026 HariLeaf. All rights reserved.',
           validation: { isRequired: true },
         }),
         legalLinks: fields.array(

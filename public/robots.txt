@@ -1,5 +1,5 @@
 # HariLeaf - https://harileaf.org
-# Company site of Harileaf Agri Tech LLP. The shop is at https://haribhari.com
+# Company site of HariLeaf Agri Tech LLP. The shop is at https://haribhari.com
 # Every search engine and AI assistant may read this site.
 # Only the admin pages and the API are closed.
 

@@ -16,7 +16,7 @@
  *  - Do not promise yield or income.
  */
 
-export const LEGAL_NAME = 'Harileaf Agri Tech LLP';
+export const LEGAL_NAME = 'HariLeaf Agri Tech LLP';
 /**
  * GST registration number of the company. The owner gave it on 3 December 2026 and asked for
  * it on the farm gate board and on both websites. It is the same number as on the shop's

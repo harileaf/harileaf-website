@@ -1,5 +1,5 @@
 /**
- * The five partners of Harileaf Agri Tech LLP (owner, 14 and 15 Dec 2026).
+ * The five partners of HariLeaf Agri Tech LLP (owner, 14 and 15 Dec 2026).
  * No photos (owner). No phone numbers, emails or home addresses: the company's own
  * contact details are the only ones on the site. A LinkedIn link only where the owner gave one.
  * Sujal Chauhan: B.Voc in Natural Farming, no Masters (owner, 19 Dec 2026).

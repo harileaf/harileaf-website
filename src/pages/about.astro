@@ -10,12 +10,12 @@ import ProductRangeCard from '../components/blocks/ProductRangeCard.astro';
 import { FARMS_SHORT, GSTIN, GUJARAT_FARM_VILLAGE, LINES, OFFICE, SHOP_URL } from '../lib/facts';
 import { COMPANY_CARD_ORDER } from '../lib/product-cards';
 
-const title = 'About HariLeaf | Harileaf Agri Tech LLP, Maharashtra';
+const title = 'About HariLeaf | HariLeaf Agri Tech LLP, Maharashtra';
 const description =
-  `Harileaf Agri Tech LLP has farms in ${FARMS_SHORT}. Read who we are and how HariLeaf and our shop brand HariBhari fit together.`;
+  `HariLeaf Agri Tech LLP has farms in ${FARMS_SHORT}. Read who we are and how HariLeaf and our shop brand HariBhari fit together.`;
 
 const company = [
-  { name: 'Legal name', value: 'Harileaf Agri Tech LLP' },
+  { name: 'Legal name', value: 'HariLeaf Agri Tech LLP' },
   { name: 'GST number (GSTIN)', value: GSTIN },
   { name: 'Brand for home buyers', value: 'HariBhari, at haribhari.com' },
   { name: 'Main office and distribution point', value: OFFICE },
@@ -27,7 +27,7 @@ const company = [
 <PageLayout {title} {description} path="/about/" crumb="About">
   <PageHero
     label="About us"
-    title="About Harileaf Agri Tech LLP"
+    title="About HariLeaf Agri Tech LLP"
     intro={`We are a farming company in India. We grow food on our farms in ${FARMS_SHORT}, we work to make each crop better through soil science and precision farming, and we share what we learn with other land owners.`}
   >
     <LinkButton href="/contact/">Contact us</LinkButton>
@@ -46,7 +46,7 @@ const company = [
   <Block label="Two names" title="HariLeaf and HariBhari">
     <div class="grid gap-6 md:grid-cols-2">
       <Card title="HariLeaf: the company" href="/our-farm/" linkLabel="Our farm">
-        <p>HariLeaf is Harileaf Agri Tech LLP. It runs the farm, supplies bulk and wholesale buyers, offers natural farming consultancy and deals with investors. This website, harileaf.org, is the company site.</p>
+        <p>HariLeaf is HariLeaf Agri Tech LLP. It runs the farm, supplies bulk and wholesale buyers, offers natural farming consultancy and deals with investors. This website, harileaf.org, is the company site.</p>
       </Card>
       <Card title="HariBhari: the shop" href={SHOP_URL} linkLabel="Shop at haribhari.com">
         <p>HariBhari is our brand for home buyers. Families buy our farm produce online at haribhari.com, direct from the farm to the kitchen.</p>
