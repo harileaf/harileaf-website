@@ -26,7 +26,8 @@ export const GSTIN = '27AATFH0091H1Z5';
 export const SHOP_URL = 'https://haribhari.com/';
 
 export const FARM_PLACE = 'Pinjal village, Wada, Palghar district, Maharashtra';
-export const OFFICE = 'Borivali, Mumbai, Maharashtra, India';
+/** Office address as the owner gave it (20 Dec 2026), shown in full on both sites. */
+export const OFFICE = 'HariLeaf Agri Tech LLP, 202/C/3, Dattani Nagar, S.V. Road, Kora Kendra Bus Stop, Borivali West, Mumbai 400092, Maharashtra, INDIA';
 
 /**
  * Our farm in Gujarat. The owner gave its place on 3 December 2026. Until 13 December 2026
