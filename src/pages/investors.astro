@@ -8,7 +8,7 @@ import FactTable from '../components/blocks/FactTable.astro';
 import LinkButton from '../components/blocks/LinkButton.astro';
 import EnquiryForm from '../components/forms/EnquiryForm.astro';
 import Field from '../components/forms/Field.astro';
-import { FARMS_SHORT, GUJARAT_FARM_BRIEF, LINES } from '../lib/facts';
+import { FARMS_SHORT, GUJARAT_FARM_BRIEF, GUJARAT_FARM_VILLAGE, LINES } from '../lib/facts';
 
 const title = 'For Investors | HariLeaf Agritech, Maharashtra, India';
 const description =
@@ -42,7 +42,7 @@ const funds = [
   <PageHero
     label="For investors"
     title="A working farm that is ready to grow"
-    intro="Harileaf Agri Tech LLP farms 60 acres at Pinjal, Wada, Palghar district, Maharashtra. We welcome private investors and government programmes in India. This page shows what we have today, what is applied for and what is planned."
+    intro={`Harileaf Agri Tech LLP farms 60 acres at Pinjal, Wada, Palghar district, Maharashtra, and has a second farm at ${GUJARAT_FARM_VILLAGE}. We welcome private investors and government programmes in India. This page shows what we have today, what is applied for and what is planned.`}
   >
     <LinkButton href="#request">Request the pitch deck</LinkButton>
     <LinkButton href="/our-farm/" variant="secondary">See the farm</LinkButton>

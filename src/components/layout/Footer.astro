@@ -1,11 +1,12 @@
 ---
 /**
- * Footer — company name and addresses on the left, page links on the right.
+ * Footer: four short columns, then one bottom line (owner, 20 Dec 2026: neat and readable,
+ * the same shape as haribhari.com). Brand | Pages | Where we are and contact | Links.
  * Background: surface-container-low.
  */
 import footerJson from '../../content/footer.json';
 import siteJson from '../../content/site-settings.json';
-import { EMAILS, FARM_PLACE, FARMS_SHORT, GSTIN, GUJARAT_FARM_SHORT, LEGAL_NAME, OFFICE, SHOP_URL } from '../../lib/facts';
+import { EMAILS, FARM_PLACE, FARMS_SHORT, GSTIN, GUJARAT_FARM_PLACE, LEGAL_NAME, OFFICE, SHOP_URL } from '../../lib/facts';
 
 const copyright = footerJson.copyrightText ?? `© 2026 ${LEGAL_NAME}.`;
 const legalLinks = footerJson.legalLinks ?? [];
@@ -26,43 +27,71 @@ const pages = [
   { label: 'Contact', url: '/contact/' },
 ];
 
+const heading = 'text-xs font-bold uppercase tracking-wider text-[#196A5E] mb-3';
+const body = 'text-sm leading-relaxed text-[#3F4946]';
 const link = 'text-sm text-[#3F4946] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:underline';
 ---
 
-<footer class="w-full bg-[#F1F5EE] py-12">
-  <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-8 md:grid-cols-2">
+<footer class="w-full bg-[#F1F5EE]">
+  <div class="mx-auto max-w-7xl px-8 pt-12 pb-8">
+    <div class="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_1.4fr_0.8fr]">
 
-    <div class="flex flex-col gap-4">
-      <a
-        href="/"
-        class="inline-block self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:rounded-sm"
-        aria-label={`${siteName} — home`}
-      >
-        <img src={logoSrc} alt={siteName} width="140" height="40" class="h-10 w-auto" loading="lazy" />
-      </a>
-      <p class="max-w-sm text-sm leading-relaxed text-[#3F4946]">
-        {LEGAL_NAME} has farms in {FARMS_SHORT}, India. HariBhari is our brand for home buyers.
-      </p>
-      <address class="max-w-sm text-sm not-italic leading-relaxed text-[#3F4946]">
-        Main office and distribution point: {OFFICE}<br />
-        Farms: {FARM_PLACE}; {GUJARAT_FARM_SHORT}<br />
-        {EMAILS.map((e, i) => (
-          <>{i > 0 && <br />}<a href={`mailto:${e}`} class="underline-offset-4 hover:underline [overflow-wrap:anywhere]">{e}</a></>
-        ))}
-      </address>
+      <!-- 1. Brand -->
+      <div class="flex flex-col gap-4">
+        <a
+          href="/"
+          class="inline-block self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:rounded-sm"
+          aria-label={`${siteName} — home`}
+        >
+          <img src={logoSrc} alt={siteName} width="140" height="40" class="h-10 w-auto" loading="lazy" />
+        </a>
+        <p class={`${body} max-w-xs`}>
+          {LEGAL_NAME} has farms in {FARMS_SHORT}, India. HariBhari is our brand for home buyers.
+        </p>
+        <a href={SHOP_URL} rel="noopener" class={`${link} self-start font-bold text-primary`}>Shop at haribhari.com</a>
+      </div>
+
+      <!-- 2. Pages -->
+      <nav aria-label="Pages">
+        <h2 class={heading}>Pages</h2>
+        <ul class="space-y-1.5">
+          {pages.map((p) => <li><a href={p.url} class={link}>{p.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <!-- 3. Where we are, and contact -->
+      <div>
+        <h2 class={heading}>Where we are</h2>
+        <address class={`not-italic ${body}`}>
+          <span class="font-semibold text-[#1F2A27]">Main office and distribution point</span><br />
+          {OFFICE}
+        </address>
+        <p class={`${body} mt-4`}>
+          <span class="font-semibold text-[#1F2A27]">Farms</span><br />
+          {FARM_PLACE}<br />
+          {GUJARAT_FARM_PLACE}
+        </p>
+        <p class={`${body} mt-4`}>
+          <span class="font-semibold text-[#1F2A27]">Email</span><br />
+          {EMAILS.map((e, i) => (
+            <>{i > 0 && <br />}<a href={`mailto:${e}`} class="underline-offset-4 hover:underline [overflow-wrap:anywhere]">{e}</a></>
+          ))}
+        </p>
+      </div>
+
+      <!-- 4. Links -->
+      <nav aria-label="Social and legal links">
+        <h2 class={heading}>More</h2>
+        <ul class="space-y-1.5">
+          {instagram && <li><a href={instagram} target="_blank" rel="noopener noreferrer" class={link}>Instagram</a></li>}
+          {legalLinks.map((l) => <li><a href={l.url} class={link}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Bottom line -->
+    <div class="mt-10 border-t border-[#D5DED8] pt-6">
       <p class="text-sm text-[#3F4946]">{copyright} <span class="whitespace-nowrap">GSTIN {GSTIN}</span></p>
     </div>
-
-    <div class="flex flex-col gap-6 md:items-end">
-      <nav aria-label="Pages" class="grid grid-cols-2 gap-x-10 gap-y-2 md:text-right">
-        {pages.map((p) => <a href={p.url} class={link}>{p.label}</a>)}
-      </nav>
-      <nav aria-label="Shop, social and legal links" class="flex flex-wrap gap-x-6 gap-y-2 md:justify-end">
-        <a href={SHOP_URL} rel="noopener" class={`${link} font-bold text-primary`}>Shop at haribhari.com</a>
-        {instagram && <a href={instagram} target="_blank" rel="noopener noreferrer" class={link}>Instagram</a>}
-        {legalLinks.map((l) => <a href={l.url} class={link}>{l.label}</a>)}
-      </nav>
-    </div>
-
   </div>
 </footer>
