@@ -7,7 +7,7 @@ import Card from '../components/blocks/Card.astro';
 import FactTable from '../components/blocks/FactTable.astro';
 import LinkButton from '../components/blocks/LinkButton.astro';
 import ProductRangeCard from '../components/blocks/ProductRangeCard.astro';
-import { FARMS_SHORT, GSTIN, GUJARAT_FARM_VILLAGE, LINES, OFFICE, SHOP_URL } from '../lib/facts';
+import { BRAND_LINE, FARMS_SHORT, GSTIN, GUJARAT_FARM_VILLAGE, LINES, OFFICE, SHOP_URL, VALUE_LINE } from '../lib/facts';
 import { COMPANY_CARD_ORDER } from '../lib/product-cards';
 
 const title = 'About HariLeaf | HariLeaf Agri Tech LLP, Maharashtra';
@@ -74,6 +74,10 @@ const company = [
     title="Our objective, vision, approach and practice"
     intro="Four cards say what we aim for and how we work. A card opens at full size when you click it. The same words are under each card as text."
   >
+    <p class="mb-10 max-w-3xl border-l-4 border-primary/60 pl-5 text-xl md:text-2xl leading-snug">
+      <span class="block font-bold text-on-surface">{BRAND_LINE}</span>
+      <span class="block text-on-surface-variant">{VALUE_LINE}</span>
+    </p>
     <div class="grid max-w-5xl items-start gap-x-8 gap-y-12 sm:grid-cols-2">
       {COMPANY_CARD_ORDER.map((name) => (
         <ProductRangeCard {name} sizes="(min-width: 1100px) 496px, (min-width: 640px) 46vw, 100vw" />

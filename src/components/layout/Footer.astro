@@ -6,7 +6,7 @@
  */
 import footerJson from '../../content/footer.json';
 import siteJson from '../../content/site-settings.json';
-import { EMAILS, FARM_PLACE, FARMS_SHORT, GSTIN, GUJARAT_FARM_PLACE, LEGAL_NAME, OFFICE, SHOP_URL } from '../../lib/facts';
+import { BRAND_LINE, EMAILS, FARM_PLACE, FARMS_SHORT, GSTIN, GUJARAT_FARM_PLACE, LEGAL_NAME, OFFICE, SHOP_URL, VALUE_LINE } from '../../lib/facts';
 
 const copyright = footerJson.copyrightText ?? `© 2026 ${LEGAL_NAME}.`;
 const legalLinks = footerJson.legalLinks ?? [];
@@ -47,6 +47,10 @@ const link = 'text-sm text-[#3F4946] underline-offset-4 hover:underline focus-vi
         </a>
         <p class={`${body} max-w-xs`}>
           {LEGAL_NAME} has farms in {FARMS_SHORT}, India. HariBhari is our brand for home buyers.
+        </p>
+        <p class={`${body} max-w-xs`}>
+          <span class="font-semibold text-[#1F2A27]">{BRAND_LINE}</span><br />
+          {VALUE_LINE}
         </p>
         <a href={SHOP_URL} rel="noopener" class={`${link} self-start font-bold text-primary`}>Shop at haribhari.com</a>
       </div>

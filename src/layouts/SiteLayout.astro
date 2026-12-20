@@ -14,7 +14,7 @@ import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import siteJson from '../content/site-settings.json';
-import { GSTIN } from '../lib/facts';
+import { BRAND_LINE, GSTIN } from '../lib/facts';
 
 interface Props {
   title?: string;
@@ -37,6 +37,7 @@ const orgSchema = {
   // The GST number. India's GST is a value-added tax, so it goes in the field for a VAT number.
   vatID: GSTIN,
   alternateName: ['HariLeaf', 'HariLeaf Agri Tech LLP'],
+  slogan: BRAND_LINE,
   url: SITE_BASE,
   logo: {
     '@type': 'ImageObject',

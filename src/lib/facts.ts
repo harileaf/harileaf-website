@@ -25,6 +25,14 @@ export const LEGAL_NAME = 'HariLeaf Agri Tech LLP';
 export const GSTIN = '27AATFH0091H1Z5';
 export const SHOP_URL = 'https://haribhari.com/';
 
+/**
+ * Brand lines (owner, 21 Dec 2026, from the Facebook cover). On the websites the first line is the
+ * FSSAI-safe form chosen by the owner: the cover's "Real food ... Complete nutrition" uses "real"
+ * (a Reg 4 term needing evidence) and reads as a nutrition claim. haribhari.com uses the same two lines.
+ */
+export const BRAND_LINE = 'Our own food. True value. Nutrition kept in.';
+export const VALUE_LINE = 'Every rupee should be worthy of its nutrition.';
+
 export const FARM_PLACE = 'Pinjal village, Wada, Palghar district, Maharashtra';
 /** Office address as the owner gave it (20 Dec 2026), shown in full on both sites. */
 export const OFFICE = 'HariLeaf Agri Tech LLP, 202/C/3, Dattani Nagar, S.V. Road, Kora Kendra Bus Stop, Borivali West, Mumbai 400092, Maharashtra, INDIA';

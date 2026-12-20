@@ -8,7 +8,7 @@ import Card from '../components/blocks/Card.astro';
 import LinkButton from '../components/blocks/LinkButton.astro';
 import PhotoStrip from '../components/produce/PhotoStrip.astro';
 import FarmPhoto from '../components/blocks/FarmPhoto.astro';
-import { FARM_PLACE, FARMS_SHORT, GUJARAT_FARM_PLACE, GUJARAT_FARM_VILLAGE, LINES, SHOP_URL } from '../lib/facts';
+import { BRAND_LINE, FARM_PLACE, FARMS_SHORT, GUJARAT_FARM_PLACE, GUJARAT_FARM_VILLAGE, LINES, SHOP_URL, VALUE_LINE } from '../lib/facts';
 
 const title = 'HariLeaf Agritech | Precision and Natural Farming, India';
 const description =
@@ -77,6 +77,7 @@ const plan = [
     label={`HariLeaf Agri Tech LLP · ${FARMS_SHORT}`}
     title="Farming with soil science, precision and natural methods"
     intro={`We farm 60 acres at Pinjal village, Wada, Palghar district, Maharashtra, on a registered 10-year lease, and a second farm of 7 acres at ${GUJARAT_FARM_VILLAGE}, also on a registered 10-year lease. We grow fruits, vegetables, grains and pulses. We are raising funds to grow more, to research farm technology and to export in bulk.`}
+    motto={[BRAND_LINE, VALUE_LINE]}
   >
     <LinkButton href="/investors/">For investors</LinkButton>
     <LinkButton href="/our-farm/" variant="secondary">See our farm</LinkButton>
