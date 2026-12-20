@@ -99,3 +99,10 @@ describe('owner facts, 20 December 2026', () => {
     expect(readFileSync(fileURLToPath(new URL('../public/llms.txt', import.meta.url)), 'utf8')).toContain('7 acres on a registered 10-year lease, all cultivable');
   });
 });
+
+describe('owner facts, 20 December 2026: Pinjal gaushalas', () => {
+  it('says Pinjal has 4 gaushalas, home to 100 retired cows', () => {
+    expect(LINES.farm).toContain('It has 4 gaushalas, home to 100 retired cows.');
+    for (const f of ['pages/index.astro', 'pages/our-farm.astro', 'pages/investors.astro']) expect([f, read(f).includes('4 gaushalas, home to 100 retired cows')]).toEqual([f, true]);
+  });
+});

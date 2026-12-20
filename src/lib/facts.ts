@@ -48,7 +48,7 @@ export const FARMS_SHORT = 'Wada (Palghar) and Sankrola (Junagadh, Gujarat)';
 export const EMAILS = ['harileafagritech@gmail.com', 'contact@harileaf.org'] as const;
 
 export const LINES = {
-  farm: 'Our farm is at Pinjal village, Wada, Palghar district, Maharashtra. It is 60 acres on a registered 10-year lease, of which 40 acres are cultivable.',
+  farm: 'Our farm is at Pinjal village, Wada, Palghar district, Maharashtra. It is 60 acres on a registered 10-year lease, of which 40 acres are cultivable. It has 4 gaushalas, home to 100 retired cows.',
   gujarat: 'Our second farm is at Sankrola village, Bhesan taluka, Junagadh district, Gujarat. It is 7 acres on a registered 10-year lease, and all 7 acres are cultivable. It has a green net house. We grow turmeric, red chilli, groundnut, ginger, cumin, cucumber, corn, Patasha muskmelon, wheat, ragi, bajra and other millets, and leafy vegetables there. Our own cows give milk, and we churn their curd by hand into ghee.',
   soil: 'We test our soil and plan nutrients for each crop. Our aim is produce with good nutrient, vitamin and mineral content.',
   labReports: 'Lab test reports are shared on request.',
