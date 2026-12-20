@@ -55,8 +55,8 @@ describe('where turmeric and ghee come from', () => {
 
   it('says the ghee is made on our farm in Gujarat today, and at Pinjal only as a plan', () => {
     const text = page('how-we-farm.astro');
-    expect(text).toContain("Today it is made on our farm at {GUJARAT_FARM_SHORT}, from the milk of the Gir cows kept there.");
-    // "our Gir cows" is true only of Pinjal, and ghee at Pinjal has not started.
+    expect(text).toContain("Today it is made on our farm at {GUJARAT_FARM_SHORT}, from the milk of our own Gir cows there.");
+    // The Sankrola cows are our own (owner, 20 Dec 2026). Ghee at Pinjal has not started: only the plan line names Pinjal's cows.
     const ours = text.split('\n').filter((line) => /\bour (Gir|desi) cows/i.test(line));
     expect(ours).toHaveLength(1);
     expect(ours[0]).toMatch(/We expect to start making ghee at Pinjal/);
