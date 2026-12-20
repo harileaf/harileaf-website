@@ -15,12 +15,12 @@ import FarmPhoto from '../components/blocks/FarmPhoto.astro';
 import ProductRangeCard from '../components/blocks/ProductRangeCard.astro';
 import { DEFAULT_PRODUCE } from '../lib/cms';
 import { groupProduce } from '../lib/produce-groups';
-import { LINES, GUJARAT_FARM_PLACE, SHOP_URL } from '../lib/facts';
+import { FARMS_SHORT, LINES, GUJARAT_FARM_PLACE, SHOP_URL } from '../lib/facts';
 import { CARDS_DATE, PRODUCT_CARD_ORDER } from '../lib/product-cards';
 
-const title = 'Bulk Farm Produce from Wada, Palghar, Maharashtra | HariLeaf';
+const title = `Bulk Farm Produce from ${FARMS_SHORT} | HariLeaf`;
 const description =
-  'Rice, millets, pulses, mangoes, chikoo, melons, vegetables and flowers grown at Wada, Palghar district, Maharashtra. Bulk and wholesale enquiries welcome.';
+  'Rice, millets, pulses, mangoes, chikoo, melons, vegetables and flowers from Wada, Palghar district, Maharashtra, and groundnut, cumin, red chilli and turmeric from Sankrola, Junagadh, Gujarat. Bulk and wholesale enquiries welcome.';
 
 const groups = groupProduce(DEFAULT_PRODUCE);
 const cropPhotos = ['raw-mangoes-crate-hay', 'chikoo-fruit-on-tree', 'paddy-in-hand', 'methi-bunch'] as const;
@@ -29,7 +29,7 @@ const cropPhotos = ['raw-mangoes-crate-hay', 'chikoo-fruit-on-tree', 'paddy-in-h
 <PageLayout {title} {description} path="/produce/" crumb="Bulk Supply">
   <PageHero
     label="Bulk and wholesale supply"
-    title="Bulk farm produce from Wada, Palghar district"
+    title="Bulk farm produce from Wada and Sankrola"
     intro={`We grow grains, pulses, fruits, vegetables and flowers on our farm at Pinjal village, Wada, Palghar district, Maharashtra, and on our second farm at ${GUJARAT_FARM_PLACE}. We supply them in bulk to wholesale buyers, shops and processors.`}
   >
     <LinkButton href="#bulk-request">Send a bulk enquiry</LinkButton>
