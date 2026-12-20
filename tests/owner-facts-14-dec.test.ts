@@ -24,7 +24,12 @@ describe('owner facts, 14 December 2026', () => {
 
   it('shows the Sankrola farm on the home, investors, about and our-farm pages', () => {
     expect(read('pages/index.astro')).not.toMatch(/process of leasing land/);
-    expect(read('pages/index.astro')).toContain("{ value: '2 farms', label: `In ${FARMS_SHORT}` }");
+    // Owner, 20 Dec 2026: the home page shows both farms side by side, not Pinjal alone.
+    const home = read('pages/index.astro');
+    expect(home).toContain('2 farms</span>');
+    expect(home).toContain('In {FARMS_SHORT}');
+    expect(home).toContain('place: FARM_PLACE');
+    expect(home).toContain('place: GUJARAT_FARM_PLACE');
     const inv = read('pages/investors.astro');
     expect(inv).toContain("{ name: `Farm at ${GUJARAT_FARM_BRIEF}`");
     expect(inv).not.toContain('More land in Gujarat');

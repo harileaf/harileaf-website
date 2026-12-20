@@ -8,18 +8,42 @@ import Card from '../components/blocks/Card.astro';
 import LinkButton from '../components/blocks/LinkButton.astro';
 import PhotoStrip from '../components/produce/PhotoStrip.astro';
 import FarmPhoto from '../components/blocks/FarmPhoto.astro';
-import { FARMS_SHORT, GUJARAT_FARM_VILLAGE, LINES, SHOP_URL } from '../lib/facts';
+import { FARM_PLACE, FARMS_SHORT, GUJARAT_FARM_PLACE, GUJARAT_FARM_VILLAGE, LINES, SHOP_URL } from '../lib/facts';
 
 const title = 'HariLeaf Agritech | Precision and Natural Farming, India';
 const description =
   `HariLeaf Agri Tech LLP has farms in ${FARMS_SHORT}: 60 leased acres at Pinjal, with soil testing, drip irrigation and natural farming.`;
 const base = Astro.site ?? new URL('https://harileaf.org');
 
-const numbers = [
-  { value: '2 farms', label: `In ${FARMS_SHORT}` },
-  { value: '60 acres', label: 'Farm at Pinjal, Wada, Palghar district' },
-  { value: '40 acres', label: 'Cultivable at Pinjal' },
-  { value: '10 years', label: 'Registered lease at Pinjal' },
+// Both farms side by side (owner, 20 Dec 2026: the home page showed only Pinjal).
+// Sankrola has no land area yet: add a `numbers` row for it only when the owner gives the acres.
+const farms = [
+  {
+    eyebrow: 'Farm 1 · Maharashtra',
+    name: 'Pinjal, Wada',
+    place: FARM_PLACE,
+    numbers: [
+      { value: '60 acres', label: 'Total land' },
+      { value: '40 acres', label: 'Cultivable' },
+      { value: '10 years', label: 'Registered lease' },
+    ],
+    facts: [
+      { label: 'We grow', value: 'Rice, dals, turmeric, millets, mangoes, chikoo, melons, vegetables and flowers' },
+      { label: 'How', value: 'Soil testing, drip irrigation with soil sensors, and two fruit orchards under natural farming' },
+    ],
+  },
+  {
+    eyebrow: 'Farm 2 · Gujarat',
+    name: 'Sankrola, Junagadh',
+    place: GUJARAT_FARM_PLACE,
+    numbers: [],
+    facts: [
+      { label: 'We grow', value: 'Groundnut (Girnar 4), cumin, red chilli, turmeric, dals, ginger, millets and Patasha muskmelon' },
+      { label: 'Made here', value: 'Cold-pressed groundnut oil, and ghee from the milk of the Gir cows kept on the farm' },
+      { label: 'Net house', value: 'A green net house' },
+      { label: 'Certificate', value: 'Chillies: PGS-India Green, the first year of conversion' },
+    ],
+  },
 ];
 
 const plan = [
@@ -61,22 +85,47 @@ const plan = [
     />
   </PageHero>
 
-  <!-- The farm in numbers -->
-  <section class="px-6 pb-16">
-    <dl class="mx-auto grid max-w-7xl grid-cols-2 gap-4 lg:grid-cols-4">
-      {numbers.map((n) => (
-        <div class="rounded-xl border border-outline-variant/20 bg-surface-container-lowest p-4 sm:p-6">
-          <dt class="text-sm text-on-surface-variant">{n.label}</dt>
-          <dd class="mt-2 text-2xl font-extrabold tracking-tight text-primary sm:text-3xl">{n.value}</dd>
-        </div>
-      ))}
-    </dl>
+  <!-- Our two farms -->
+  <section class="px-6 pb-16" aria-labelledby="two-farms">
+    <div class="mx-auto max-w-7xl">
+      <h2 id="two-farms" class="text-sm text-on-surface-variant">
+        <span class="text-2xl font-extrabold tracking-tight text-primary sm:text-3xl">2 farms</span>
+        <span class="ml-2">In {FARMS_SHORT}</span>
+      </h2>
+      <div class="mt-4 grid gap-4 lg:grid-cols-2">
+        {farms.map((farm) => (
+          <article class="rounded-xl border border-outline-variant/20 bg-surface-container-lowest p-5 sm:p-6">
+            <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">{farm.eyebrow}</p>
+            <h3 class="mt-1 text-xl font-bold text-on-surface sm:text-2xl">{farm.name}</h3>
+            <p class="mt-1 text-sm text-on-surface-variant">{farm.place}</p>
+            {farm.numbers.length > 0 && (
+              <dl class="mt-5 grid grid-cols-3 gap-3">
+                {farm.numbers.map((n) => (
+                  <div>
+                    <dt class="text-sm text-on-surface-variant">{n.label}</dt>
+                    <dd class="mt-1 text-xl font-extrabold tracking-tight text-primary sm:text-3xl">{n.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <dl class="mt-5 space-y-3 border-t border-outline-variant/20 pt-4 text-sm leading-relaxed">
+              {farm.facts.map((f) => (
+                <div class="grid grid-cols-[6.5rem_1fr] gap-3">
+                  <dt class="font-semibold text-on-surface">{f.label}</dt>
+                  <dd class="text-on-surface-variant">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+        ))}
+      </div>
+    </div>
   </section>
 
   <Block tint label="What we do" title="A working farm, run with method">
     <div class="grid gap-6 md:grid-cols-3">
       <Card title="We grow food" href="/produce/" linkLabel="See what we grow">
-        <p>Rice, millets, dals and pulses, mangoes, chikoo, melons, vegetables and flowers, grown at Pinjal and supplied in bulk.</p>
+        <p>Rice, mangoes, chikoo, vegetables and flowers at Pinjal; groundnut, cumin and red chilli at Sankrola; turmeric, dals and millets on both farms. Supplied in bulk.</p>
       </Card>
       <Card title="We farm with method" href="/how-we-farm/" linkLabel="See how we farm">
         <p>We test our soil and plan nutrients for each crop. We irrigate with drip. Two of our fruit orchards are already under natural farming.</p>
