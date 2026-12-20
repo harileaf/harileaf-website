@@ -181,6 +181,13 @@ export const FARM_PHOTOS = {
   'sankrola-muskmelon-cut': { width: 1200, height: 900, widths: [480, 800, 1200],
     alt: 'A hand holds a muskmelon cut open into a star shape, with orange flesh and pale seeds, in front of whole melons',
     caption: 'A Patasha muskmelon cut open at Sankrola, 2025 season.' },
+  // Wood press at Sankrola, first test batch of wood-pressed groundnut oil (owner, 20 Dec 2026). Frames from the owner's video.
+  'sankrola-wood-press-loaded': { width: 800, height: 600, widths: [480, 800],
+    alt: 'Red-skinned groundnut kernels heaped in the bowl of a wooden oil press around its wooden pestle',
+    caption: 'Groundnuts loaded into the wooden press at Sankrola, first test batch, December 2026.' },
+  'sankrola-wood-press-running': { width: 800, height: 600, widths: [480, 800],
+    alt: 'The wooden pestle of the press turning through crushed groundnut paste',
+    caption: 'The wooden press crushing groundnuts slowly into oil.' },
   // At the mill, 17 December 2026 (owner, 18 Dec 2026): a local mill on the Pinjal-Gharghao road near Pinjal,
   // 4 km from our village. The mill owner agreed to the photos. Photos with faces or other brands' bags were left out.
   'rice-mill-paddy-pit': { width: 1600, height: 1200, widths: [480, 800, 1200, 1600],
