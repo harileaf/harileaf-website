@@ -91,3 +91,11 @@ describe('owner facts, 14 December 2026', () => {
     expect(bad).toEqual([]);
   });
 });
+
+describe('owner facts, 20 December 2026', () => {
+  it('gives Sankrola 7 acres, all cultivable, on a registered 10-year lease', () => {
+    expect(LINES.gujarat).toContain('It is 7 acres on a registered 10-year lease, and all 7 acres are cultivable.');
+    for (const f of ['pages/index.astro', 'pages/our-farm.astro', 'pages/investors.astro', 'pages/registrations.astro']) expect([f, read(f).includes('7 acres')]).toEqual([f, true]);
+    expect(readFileSync(fileURLToPath(new URL('../public/llms.txt', import.meta.url)), 'utf8')).toContain('7 acres on a registered 10-year lease, all cultivable');
+  });
+});

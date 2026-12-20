@@ -5,7 +5,7 @@ import PageHero from '../components/blocks/PageHero.astro';
 import Block from '../components/blocks/Block.astro';
 import FactTable from '../components/blocks/FactTable.astro';
 import LinkButton from '../components/blocks/LinkButton.astro';
-import { GSTIN, LEGAL_NAME } from '../lib/facts';
+import { GSTIN, GUJARAT_FARM_BRIEF, LEGAL_NAME } from '../lib/facts';
 
 const title = 'Registrations and Certificates: Status | HariLeaf';
 const description =
@@ -29,7 +29,7 @@ const rows = [
 ];
 
 const held = [
-  { name: 'Farm land', value: 'Registered 10-year lease, 60 acres at Pinjal, Wada, Palghar district, Maharashtra' },
+  { name: 'Farm land', value: `Registered 10-year lease, 60 acres at Pinjal, Wada, Palghar district, Maharashtra · Registered 10-year lease, 7 acres at ${GUJARAT_FARM_BRIEF}` },
   { name: 'Lab test reports', value: 'Shared on request' },
 ];
 ---

@@ -12,7 +12,7 @@ import { CROP_GROUPS, FARMS_SHORT, GUJARAT_FARM_CROPS, GUJARAT_FARM_PIN, GUJARAT
 
 const title = `Our Farms in ${FARMS_SHORT} | HariLeaf`;
 const description =
-  `60 acres on a registered 10-year lease at Pinjal village, Wada, Palghar district, Maharashtra. 40 acres are cultivable. Our second farm is at ${GUJARAT_FARM_VILLAGE}.`;
+  `60 acres on a registered 10-year lease at Pinjal village, Wada, Palghar district, Maharashtra. 40 acres are cultivable. Our second farm, at ${GUJARAT_FARM_VILLAGE}, is 7 acres on a registered 10-year lease, all cultivable.`;
 
 const cropPhotos = ['mango-tree-orchard', 'chikoo-tree-orchard', 'methi-beds-drip'] as const;
 
@@ -26,10 +26,12 @@ const facts = [
   { name: 'Natural farming', value: 'Two fruit orchards today. The others are being moved to it' },
 ];
 
-// TODO (owner, 14 Dec 2026): the Gujarat farm area in acres, the lease type and term, and the full crop list are
-// not given yet. Add them here and on the pages only when the owner gives them; do not guess.
+// Sankrola land: owner, 20 Dec 2026.
 const sankrola = [
   { name: 'Place', value: `${GUJARAT_FARM_PLACE}, India (PIN ${GUJARAT_FARM_PIN})` },
+  { name: 'Total area', value: '7 acres' },
+  { name: 'Cultivable area', value: '7 acres' },
+  { name: 'Land', value: 'Registered 10-year lease' },
   { name: 'Net house', value: 'A green net house' },
   { name: 'Crops', value: GUJARAT_FARM_CROPS },
   { name: 'Cows', value: 'Our own cows, for milk and hand-churned ghee' },
@@ -42,7 +44,7 @@ const sankrolaPhotos = ['sankrola-net-house-rows', 'sankrola-drip-field', 'sankr
   <PageHero
     label="Our farms"
     title="Our farm at Pinjal, Wada, Palghar district"
-    intro={`The farm is 60 acres on a registered 10-year lease, of which 40 acres are cultivable. Our second farm is at ${GUJARAT_FARM_VILLAGE}.`}
+    intro={`The farm is 60 acres on a registered 10-year lease, of which 40 acres are cultivable. Our second farm, at ${GUJARAT_FARM_VILLAGE}, is 7 acres on a registered 10-year lease, all cultivable.`}
   >
     <LinkButton href="/contact/">Arrange a farm visit</LinkButton>
     <LinkButton href="/how-we-farm/" variant="secondary">How we farm</LinkButton>

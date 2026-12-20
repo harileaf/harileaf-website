@@ -38,8 +38,7 @@ export const OFFICE = 'HariLeaf Agri Tech LLP, 202/C/3, Dattani Nagar, S.V. Road
 export const GUJARAT_FARM_PLACE = 'Sankrola village, Bhesan taluka, Junagadh district, Gujarat';
 export const GUJARAT_FARM_SHORT = 'Sankrola, Junagadh district, Gujarat';
 export const GUJARAT_FARM_PIN = '362020';
-// TODO (owner, 14 Dec 2026): the Gujarat farm area in acres, the lease type and term, and the FSSAI number
-// are not given yet. Add them here and on the pages only when the owner gives them; do not guess.
+// Land at Sankrola (owner, 20 Dec 2026): 7 acres, all cultivable, on a registered 10-year lease (LINES.gujarat).
 export const GUJARAT_FARM_CROPS = 'Turmeric, red chilli, groundnut, ginger, cumin, cucumber, corn, Patasha muskmelon, wheat, ragi, bajra and other millets, and leafy vegetables';
 export const GUJARAT_FARM_VILLAGE = 'Sankrola village, Junagadh district, Gujarat';
 export const GUJARAT_FARM_BRIEF = 'Sankrola, Junagadh, Gujarat';
@@ -50,7 +49,7 @@ export const EMAILS = ['harileafagritech@gmail.com', 'contact@harileaf.org'] as 
 
 export const LINES = {
   farm: 'Our farm is at Pinjal village, Wada, Palghar district, Maharashtra. It is 60 acres on a registered 10-year lease, of which 40 acres are cultivable.',
-  gujarat: 'Our second farm is at Sankrola village, Bhesan taluka, Junagadh district, Gujarat. It has a green net house. We grow turmeric, red chilli, groundnut, ginger, cumin, cucumber, corn, Patasha muskmelon, wheat, ragi, bajra and other millets, and leafy vegetables there. Our own cows give milk, and we churn their curd by hand into ghee.',
+  gujarat: 'Our second farm is at Sankrola village, Bhesan taluka, Junagadh district, Gujarat. It is 7 acres on a registered 10-year lease, and all 7 acres are cultivable. It has a green net house. We grow turmeric, red chilli, groundnut, ginger, cumin, cucumber, corn, Patasha muskmelon, wheat, ragi, bajra and other millets, and leafy vegetables there. Our own cows give milk, and we churn their curd by hand into ghee.',
   soil: 'We test our soil and plan nutrients for each crop. Our aim is produce with good nutrient, vitamin and mineral content.',
   labReports: 'Lab test reports are shared on request.',
   drip: 'We irrigate with drip. Sensors in the soil measure moisture and temperature and tell us when a plot needs water.',
